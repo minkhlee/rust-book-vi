@@ -1,0 +1,655 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Future và cú pháp async - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="futures-and-the-async-syntax"><a class="header" href="#futures-and-the-async-syntax">Future và cú pháp async</a></h2>
+<p>Các yếu tố then chốt của lập trình bất đồng bộ trong Rust là <em>future</em> và các từ khóa
+<code>async</code> và <code>await</code> của Rust.</p>
+<p><em>Future</em> là một giá trị có thể chưa sẵn sàng lúc này nhưng sẽ sẵn sàng tại một
+thời điểm nào đó trong tương lai. (Khái niệm này xuất hiện trong nhiều ngôn ngữ, đôi khi
+dưới tên khác như <em>task</em> hay <em>promise</em>.) Rust cung cấp trait <code>Future</code>
+làm khối xây dựng để các thao tác async khác nhau có thể được cài đặt bằng
+các cấu trúc dữ liệu khác nhau nhưng với một interface chung. Trong Rust, future là
+các kiểu cài đặt trait <code>Future</code>. Mỗi future giữ thông tin riêng
+về tiến độ đã đạt được và “sẵn sàng” nghĩa là gì.</p>
+<p>Bạn có thể áp dụng từ khóa <code>async</code> cho khối và hàm để chỉ định rằng chúng
+có thể bị ngắt và tiếp tục. Trong một khối async hay hàm async, bạn
+có thể dùng từ khóa <code>await</code> để <em>await một future</em> (tức chờ nó
+sẵn sàng). Bất kỳ điểm nào bạn await một future trong khối hay hàm async đều là
+một chỗ tiềm năng để khối hay hàm đó tạm dừng và tiếp tục. Quá trình
+kiểm tra một future xem giá trị của nó đã có chưa được gọi là <em>polling</em>.</p>
+<p>Một số ngôn ngữ khác, như C# và JavaScript, cũng dùng từ khóa <code>async</code> và <code>await</code>
+cho lập trình async. Nếu quen với các ngôn ngữ đó, bạn
+có thể nhận thấy vài khác biệt đáng kể trong cách Rust xử lý cú pháp. Điều đó
+có lý do chính đáng, như ta sẽ thấy!</p>
+<p>Khi viết Rust async, phần lớn thời gian ta dùng các từ khóa <code>async</code> và <code>await</code>.
+Rust biên dịch chúng thành code tương đương dùng trait <code>Future</code>, giống như
+nó biên dịch vòng lặp <code>for</code> thành code tương đương dùng trait <code>Iterator</code>.
+Tuy nhiên, vì Rust cung cấp trait <code>Future</code>, bạn cũng có thể cài đặt nó cho
+kiểu dữ liệu của riêng mình khi cần. Nhiều hàm ta sẽ thấy
+trong chương này trả về các kiểu có phần cài đặt
+<code>Future</code> riêng. Ta sẽ quay lại định nghĩa của trait ở cuối chương
+và đào sâu hơn cách nó hoạt động, nhưng chừng này chi tiết là đủ để ta
+tiến tiếp.</p>
+<p>Tất cả những điều này có thể hơi trừu tượng, nên hãy viết chương trình async đầu tiên: một
+web scraper nhỏ. Ta sẽ truyền hai URL từ dòng lệnh, fetch cả
+hai concurrent, và trả về kết quả của cái nào xong trước.
+Ví dụ này sẽ có khá nhiều cú pháp mới, nhưng đừng lo—ta sẽ giải thích
+mọi thứ bạn cần biết trong quá trình.</p>
+<h2 id="our-first-async-program"><a class="header" href="#our-first-async-program">Chương trình async đầu tiên</a></h2>
+<p>Để chương này tập trung vào việc học async thay vì xoay xở với các phần
+của hệ sinh thái, chúng tôi đã tạo crate <code>trpl</code> (<code>trpl</code> là viết tắt của “The Rust
+Programming Language”). Nó re-export mọi kiểu, trait, và hàm
+bạn cần, chủ yếu từ các crate <a href="https://crates.io/crates/futures"><code>futures</code></a><!-- ignore --> và
+<a href="https://tokio.rs"><code>tokio</code></a><!-- ignore -->. Crate <code>futures</code> là nơi chính thức
+để Rust thử nghiệm code async, và thực ra là nơi trait <code>Future</code>
+được thiết kế ban đầu. Tokio là async runtime được dùng rộng rãi nhất trong
+Rust hiện nay, đặc biệt cho ứng dụng web. Ngoài kia còn những runtime tuyệt vời
+khác, và chúng có thể phù hợp hơn với mục đích của bạn. Ta dùng crate <code>tokio</code>
+bên dưới cho <code>trpl</code> vì nó được test kỹ và dùng rộng rãi.</p>
+<p>Trong một số trường hợp, <code>trpl</code> cũng đổi tên hoặc bọc các API gốc để bạn
+tập trung vào các chi tiết liên quan đến chương này. Nếu muốn hiểu
+crate làm gì, chúng tôi khuyến khích bạn xem <a href="https://github.com/rust-lang/book/tree/main/packages/trpl">mã nguồn của nó</a>.
+Bạn sẽ thấy mỗi re-export đến từ crate nào, và chúng tôi đã để lại
+comment chi tiết giải thích crate làm gì.</p>
+<p>Tạo một dự án binary mới tên <code>hello-async</code> và thêm crate <code>trpl</code> làm
+dependency:</p>
+<pre><code class="language-console">$ cargo new hello-async
+$ cd hello-async
+$ cargo add trpl
+</code></pre>
+<p>Giờ ta có thể dùng các phần do <code>trpl</code> cung cấp để viết chương trình async
+đầu tiên. Ta sẽ xây một công cụ dòng lệnh nhỏ fetch hai trang web,
+lấy phần tử <code>&lt;title&gt;</code> từ mỗi trang, và in ra tiêu đề của
+trang nào hoàn tất cả quá trình đó trước.</p>
+<h3 id="defining-the-page_title-function"><a class="header" href="#defining-the-page_title-function">Định nghĩa hàm page_title</a></h3>
+<p>Hãy bắt đầu bằng việc viết một hàm nhận một URL trang làm tham số, gửi
+request tới nó, và trả về văn bản của phần tử <code>&lt;title&gt;</code> (xem Listing
+17-1).</p>
+<figure class="listing" id="listing-17-1">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    // TODO: we'll add this next!
+</span><span class="boring">}
+</span><span class="boring">
+</span>use trpl::Html;
+
+async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+    let response = trpl::get(url).await;
+    let response_text = response.text().await;
+    Html::parse(&amp;response_text)
+        .select_first("title")
+        .map(|title| title.inner_html())
+}</code></pre>
+<figcaption><a href="#listing-17-1">Listing 17-1</a>: Định nghĩa một hàm async để lấy phần tử title từ một trang HTML</figcaption>
+</figure>
+<p>Trước tiên, ta định nghĩa một hàm tên <code>page_title</code> và đánh dấu nó bằng từ khóa
+<code>async</code>. Sau đó ta dùng hàm <code>trpl::get</code> để fetch URL được truyền
+vào và thêm từ khóa <code>await</code> để await response. Để lấy văn bản của
+<code>response</code>, ta gọi method <code>text</code> của nó và lại await bằng từ khóa
+<code>await</code>. Cả hai bước này đều bất đồng bộ. Với hàm <code>get</code>, ta phải
+chờ server gửi về phần đầu của response, gồm
+HTTP header, cookie, vân vân, và có thể được gửi tách khỏi
+response body. Đặc biệt nếu body rất lớn, có thể mất chút thời gian
+để tất cả tới nơi. Vì phải chờ <em>toàn bộ</em>
+response tới, method <code>text</code> cũng là async.</p>
+<p>Ta phải await tường minh cả hai future này, vì future trong Rust là
+<em>lazy</em>: chúng không làm gì cho đến khi bạn yêu cầu bằng từ khóa <code>await</code>.
+(Thực ra, Rust sẽ hiện cảnh báo biên dịch nếu bạn không dùng một future.) Điều này
+có thể gợi bạn nhớ phần bàn về iterator trong mục <a href="ch13-02-iterators.html">“Xử lý một dãy
+phần tử bằng iterator”</a><!-- ignore --> ở Chương 13.
+Iterator không làm gì trừ khi bạn gọi method <code>next</code> của chúng—dù trực tiếp hay qua
+vòng lặp <code>for</code> hay các method như <code>map</code> dùng <code>next</code> bên dưới.
+Tương tự, future không làm gì trừ khi bạn yêu cầu tường minh. Tính lazy này
+cho phép Rust tránh chạy code async cho đến khi thực sự cần.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Điều này khác với hành vi ta thấy khi dùng <code>thread::spawn</code>
+trong mục <a href="ch16-01-threads.html#creating-a-new-thread-with-spawn">“Tạo thread mới bằng spawn”</a><!-- ignore -->
+ở Chương 16, nơi closure ta truyền cho thread khác bắt đầu
+chạy ngay lập tức. Nó cũng khác với cách nhiều ngôn ngữ khác
+tiếp cận async. Nhưng điều đó quan trọng để Rust có thể cung cấp các
+đảm bảo hiệu năng của nó, cũng như với iterator.</p>
+</section>
+<p>Khi đã có <code>response_text</code>, ta có thể parse nó thành một instance của kiểu <code>Html</code>
+bằng <code>Html::parse</code>. Thay vì một chuỗi thô, giờ ta có một kiểu dữ liệu
+để làm việc với HTML như một cấu trúc dữ liệu phong phú hơn. Cụ thể, ta có thể
+dùng method <code>select_first</code> để tìm instance đầu tiên của một CSS
+selector cho trước. Bằng cách truyền chuỗi <code>"title"</code>, ta sẽ nhận phần tử <code>&lt;title&gt;</code>
+đầu tiên trong tài liệu, nếu có. Vì có thể không có phần tử nào
+khớp, <code>select_first</code> trả về một <code>Option&lt;ElementRef&gt;</code>. Cuối cùng, ta dùng
+method <code>Option::map</code>, cho ta làm việc với item trong <code>Option</code> nếu nó
+có mặt, và không làm gì nếu không. (Ta cũng có thể dùng biểu thức <code>match</code>
+ở đây, nhưng <code>map</code> đúng idiom hơn.) Trong thân hàm ta đưa cho
+<code>map</code>, ta gọi <code>inner_html</code> trên <code>title</code> để lấy nội dung của nó, là một
+<code>String</code>. Rốt cuộc, ta có một <code>Option&lt;String&gt;</code>.</p>
+<p>Để ý rằng từ khóa <code>await</code> của Rust đứng <em>sau</em> biểu thức bạn đang await,
+không phải trước. Tức là, nó là từ khóa <em>postfix</em>. Điều này có thể khác với
+thói quen của bạn nếu đã dùng <code>async</code> trong ngôn ngữ khác, nhưng trong Rust nó khiến
+các chuỗi method dễ làm việc hơn nhiều. Nhờ vậy, ta có thể đổi
+thân <code>page_title</code> để nối các lời gọi hàm <code>trpl::get</code> và <code>text</code>
+với nhau với <code>await</code> ở giữa, như trong Listing 17-2.</p>
+<figure class="listing" id="listing-17-2">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use trpl::Html;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    // TODO: we'll add this next!
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+</span>    let response_text = trpl::get(url).await.text().await;
+<span class="boring">    Html::parse(&amp;response_text)
+</span><span class="boring">        .select_first("title")
+</span><span class="boring">        .map(|title| title.inner_html())
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-2">Listing 17-2</a>: Nối chuỗi với từ khóa <code>await</code></figcaption>
+</figure>
+<p>Vậy là ta đã viết thành công hàm async đầu tiên! Trước khi thêm
+code vào <code>main</code> để gọi nó, hãy nói thêm một chút về điều ta đã
+viết và ý nghĩa của nó.</p>
+<p>Khi Rust thấy một <em>khối</em> đánh dấu bằng từ khóa <code>async</code>, nó biên dịch khối đó thành một
+kiểu dữ liệu ẩn danh, duy nhất, cài đặt trait <code>Future</code>. Khi Rust thấy
+một <em>hàm</em> đánh dấu bằng <code>async</code>, nó biên dịch hàm đó thành một hàm không async
+có thân là một khối async. Kiểu trả về của hàm async là kiểu của
+kiểu dữ liệu ẩn danh mà trình biên dịch tạo cho khối async đó.</p>
+<p>Do đó, viết <code>async fn</code> tương đương với viết một hàm trả về một
+<em>future</em> của kiểu trả về. Với trình biên dịch, một định nghĩa hàm như
+<code>async fn page_title</code> trong Listing 17-1 gần tương đương với một hàm không async
+được định nghĩa như sau:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span><span class="boring">extern crate trpl; // required for mdbook test
+</span>use std::future::Future;
+use trpl::Html;
+
+fn page_title(url: &amp;str) -&gt; impl Future&lt;Output = Option&lt;String&gt;&gt; {
+    async move {
+        let text = trpl::get(url).await.text().await;
+        Html::parse(&amp;text)
+            .select_first("title")
+            .map(|title| title.inner_html())
+    }
+}
+<span class="boring">}</span></code></pre>
+<p>Hãy đi qua từng phần của phiên bản đã biến đổi:</p>
+<ul>
+<li>Nó dùng cú pháp <code>impl Trait</code> ta đã bàn ở Chương 10 trong
+mục <a href="ch10-02-traits.html#traits-as-parameters">“Dùng trait làm tham số”</a><!-- ignore -->.</li>
+<li>Giá trị trả về cài đặt trait <code>Future</code> với associated type
+<code>Output</code>. Để ý rằng kiểu <code>Output</code> là <code>Option&lt;String&gt;</code>,
+giống kiểu trả về ban đầu của phiên bản <code>async fn</code> của <code>page_title</code>.</li>
+<li>Toàn bộ code được gọi trong thân hàm ban đầu được bọc trong
+một khối <code>async move</code>. Nhớ rằng khối là biểu thức. Cả khối này
+là biểu thức được trả về từ hàm.</li>
+<li>Khối async này tạo ra một giá trị kiểu <code>Option&lt;String&gt;</code>, như vừa
+mô tả. Giá trị đó khớp kiểu <code>Output</code> trong kiểu trả về. Điều này
+giống hệt các khối khác bạn đã thấy.</li>
+<li>Thân hàm mới là một khối <code>async move</code> vì cách nó dùng
+tham số <code>url</code>. (Ta sẽ nói nhiều hơn về <code>async</code> so với <code>async move</code>
+ở phần sau của chương.)</li>
+</ul>
+<p>Giờ ta có thể gọi <code>page_title</code> trong <code>main</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="determining-a-single-pages-title"></a></p>
+<h3 id="executing-an-async-function-with-a-runtime"><a class="header" href="#executing-an-async-function-with-a-runtime">Thực thi một hàm async bằng runtime</a></h3>
+<p>Để bắt đầu, ta sẽ lấy tiêu đề của một trang, như trong Listing 17-3.
+Đáng tiếc, code này chưa biên dịch được.</p>
+<figure class="listing" id="listing-17-3">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use trpl::Html;
+</span><span class="boring">
+</span>async fn main() {
+    let args: Vec&lt;String&gt; = std::env::args().collect();
+    let url = &amp;args[1];
+    match page_title(url).await {
+        Some(title) =&gt; println!("The title for {url} was {title}"),
+        None =&gt; println!("{url} had no title"),
+    }
+}
+<span class="boring">
+</span><span class="boring">async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+</span><span class="boring">    let response_text = trpl::get(url).await.text().await;
+</span><span class="boring">    Html::parse(&amp;response_text)
+</span><span class="boring">        .select_first("title")
+</span><span class="boring">        .map(|title| title.inner_html())
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-3">Listing 17-3</a>: Gọi hàm <code>page_title</code> từ <code>main</code> với đối số do người dùng cung cấp</figcaption>
+</figure>
+<p>Ta theo cùng pattern đã dùng để lấy đối số dòng lệnh trong
+mục <a href="ch12-01-accepting-command-line-arguments.html">“Nhận đối số dòng lệnh”</a><!-- ignore --> ở
+Chương 12. Sau đó ta truyền đối số URL cho <code>page_title</code> và await kết quả.
+Vì giá trị do future tạo ra là một <code>Option&lt;String&gt;</code>, ta dùng
+biểu thức <code>match</code> để in các thông điệp khác nhau tùy theo trang
+có <code>&lt;title&gt;</code> hay không.</p>
+<p>Nơi duy nhất ta dùng được từ khóa <code>await</code> là trong hàm hoặc khối async,
+và Rust không cho ta đánh dấu hàm đặc biệt <code>main</code> là <code>async</code>.</p>
+<pre><code class="language-text">error[E0752]: `main` function is not allowed to be `async`
+ --&gt; src/main.rs:6:1
+  |
+6 | async fn main() {
+  | ^^^^^^^^^^^^^^^ `main` function is not allowed to be `async`
+</code></pre>
+<p>Lý do <code>main</code> không thể đánh dấu <code>async</code> là code async cần một <em>runtime</em>:
+một crate Rust quản lý các chi tiết của việc thực thi code bất đồng bộ.
+Hàm <code>main</code> của một chương trình có thể <em>khởi tạo</em> một runtime, nhưng <em>bản thân</em> nó không phải
+runtime. (Ta sẽ thấy thêm vì sao lại như vậy ngay sau đây.) Mọi chương trình
+Rust thực thi code async đều có ít nhất một chỗ thiết lập
+runtime để thực thi các future.</p>
+<p>Hầu hết ngôn ngữ hỗ trợ async đi kèm sẵn một runtime, nhưng Rust thì không. Thay vào đó,
+có nhiều async runtime khác nhau, mỗi cái đưa ra các
+đánh đổi khác nhau phù hợp với trường hợp sử dụng nó nhắm tới. Ví dụ, một web server
+thông lượng cao với nhiều lõi CPU và lượng RAM lớn có nhu cầu rất khác
+so với một vi điều khiển có một lõi, ít RAM, và không có
+khả năng cấp phát heap. Các crate cung cấp những runtime đó cũng thường
+cung cấp phiên bản async của các chức năng thông dụng như I/O file hay mạng.</p>
+<p>Ở đây, và trong suốt phần còn lại của chương, ta sẽ dùng hàm <code>block_on</code>
+từ crate <code>trpl</code>, nhận một future làm đối số và block
+thread hiện tại cho đến khi future này chạy xong. Phía sau,
+gọi <code>block_on</code> thiết lập một runtime bằng crate <code>tokio</code>, dùng để chạy
+future được truyền vào (hành vi <code>block_on</code> của crate <code>trpl</code> tương tự
+các hàm <code>block_on</code> của các crate runtime khác). Khi future hoàn tất,
+<code>block_on</code> trả về giá trị mà future tạo ra.</p>
+<p>Ta có thể truyền trực tiếp future do <code>page_title</code> trả về cho <code>block_on</code> và,
+khi nó hoàn tất, match trên <code>Option&lt;String&gt;</code> kết quả như ta đã thử
+làm trong Listing 17-3. Tuy nhiên, với hầu hết ví dụ trong chương (và
+hầu hết code async ngoài đời thực), ta sẽ làm nhiều hơn một lời gọi hàm
+async, nên thay vào đó ta truyền một khối <code>async</code> và await tường minh
+kết quả của lời gọi <code>page_title</code>, như trong Listing 17-4.</p>
+<figure class="listing" id="listing-17-4">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust should_panic noplayground"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use trpl::Html;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = std::env::args().collect();
+
+    trpl::block_on(async {
+        let url = &amp;args[1];
+        match page_title(url).await {
+            Some(title) =&gt; println!("The title for {url} was {title}"),
+            None =&gt; println!("{url} had no title"),
+        }
+    })
+}
+<span class="boring">
+</span><span class="boring">async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+</span><span class="boring">    let response_text = trpl::get(url).await.text().await;
+</span><span class="boring">    Html::parse(&amp;response_text)
+</span><span class="boring">        .select_first("title")
+</span><span class="boring">        .map(|title| title.inner_html())
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-4">Listing 17-4</a>: Await một khối async bằng <code>trpl::block_on</code></figcaption>
+</figure>
+<p>Khi chạy code này, ta có được hành vi mong đợi ban đầu:</p>
+<pre><code class="language-console">$ cargo run -- "https://www.rust-lang.org"
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running `target/debug/async_await 'https://www.rust-lang.org'`
+The title for https://www.rust-lang.org was
+            Rust Programming Language
+</code></pre>
+<p>Phù—cuối cùng ta cũng có code async chạy được! Nhưng trước khi thêm code để
+cho hai trang đua với nhau, hãy quay lại một chút với cách
+future hoạt động.</p>
+<p>Mỗi <em>await point</em>—tức mọi chỗ code dùng từ khóa
+<code>await</code>—đại diện cho một chỗ quyền điều khiển được trả lại cho runtime. Để
+điều đó hoạt động, Rust cần theo dõi state liên quan trong khối async để
+runtime có thể khởi động việc khác rồi quay lại khi
+sẵn sàng thử tiến tiếp việc đầu tiên. Đây là một state machine vô hình,
+như thể bạn đã viết một enum như sau để lưu state hiện tại tại mỗi await
+point:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span>enum PageTitleFuture&lt;'a&gt; {
+    Initial { url: &amp;'a str },
+    GetAwaitPoint { url: &amp;'a str },
+    TextAwaitPoint { response: trpl::Response },
+}
+<span class="boring">}</span></code></pre>
+<p>Tuy nhiên, tự tay viết code chuyển giữa từng state sẽ tẻ nhạt và
+dễ lỗi, nhất là khi sau này bạn cần thêm chức năng và
+thêm state vào code. May thay, trình biên dịch Rust tự động tạo và
+quản lý các cấu trúc dữ liệu state machine cho code async.
+Các quy tắc borrowing và ownership thông thường quanh cấu trúc dữ liệu vẫn áp dụng,
+và thật may, trình biên dịch cũng lo việc kiểm tra chúng cho ta và đưa ra
+thông báo lỗi hữu ích. Ta sẽ làm việc với vài cái ở phần sau của chương.</p>
+<p>Rốt cuộc, phải có thứ gì đó thực thi state machine này, và thứ đó là
+runtime. (Đó là lý do bạn có thể gặp nhắc đến <em>executor</em> khi
+tìm hiểu về runtime: executor là phần của runtime chịu trách nhiệm
+thực thi code async.)</p>
+<p>Giờ bạn có thể thấy vì sao trình biên dịch ngăn ta biến chính <code>main</code> thành hàm
+async trong Listing 17-3. Nếu <code>main</code> là hàm async, thứ gì đó khác
+sẽ cần quản lý state machine cho future mà <code>main</code> trả về, nhưng
+<code>main</code> là điểm khởi đầu của chương trình! Thay vào đó, ta gọi
+hàm <code>trpl::block_on</code> trong <code>main</code> để thiết lập runtime và chạy future
+do khối <code>async</code> trả về cho đến khi xong.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Một số runtime cung cấp macro để bạn <em>có thể</em> viết hàm <code>main</code>
+async. Các macro đó viết lại <code>async fn main() { ... }</code> thành một <code>fn main</code> thông thường, làm đúng việc ta làm bằng tay trong Listing 17-4: gọi một
+hàm chạy future đến khi hoàn tất theo cách <code>trpl::block_on</code> làm.</p>
+</section>
+<p>Giờ hãy ghép các mảnh này lại và xem cách viết code concurrent.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="racing-our-two-urls-against-each-other"></a></p>
+<h3 id="racing-two-urls-against-each-other-concurrently"><a class="header" href="#racing-two-urls-against-each-other-concurrently">Cho hai URL đua với nhau một cách concurrent</a></h3>
+<p>Trong Listing 17-5, ta gọi <code>page_title</code> với hai URL khác nhau truyền từ
+dòng lệnh và cho chúng đua bằng cách chọn future nào xong trước.</p>
+<figure class="listing" id="listing-17-5">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust should_panic noplayground"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span>use trpl::{Either, Html};
+
+fn main() {
+    let args: Vec&lt;String&gt; = std::env::args().collect();
+
+    trpl::block_on(async {
+        let title_fut_1 = page_title(&amp;args[1]);
+        let title_fut_2 = page_title(&amp;args[2]);
+
+        let (url, maybe_title) =
+            match trpl::select(title_fut_1, title_fut_2).await {
+                Either::Left(left) =&gt; left,
+                Either::Right(right) =&gt; right,
+            };
+
+        println!("{url} returned first");
+        match maybe_title {
+            Some(title) =&gt; println!("Its page title was: '{title}'"),
+            None =&gt; println!("It had no title."),
+        }
+    })
+}
+
+async fn page_title(url: &amp;str) -&gt; (&amp;str, Option&lt;String&gt;) {
+    let response_text = trpl::get(url).await.text().await;
+    let title = Html::parse(&amp;response_text)
+        .select_first("title")
+        .map(|title| title.inner_html());
+    (url, title)
+}</code></pre>
+<figcaption><a href="#listing-17-5">Listing 17-5</a>: Gọi <code>page_title</code> cho hai URL để xem cái nào trả về trước</figcaption>
+</figure>
+<p>Ta bắt đầu bằng việc gọi <code>page_title</code> cho từng URL người dùng cung cấp. Ta lưu
+các future kết quả là <code>title_fut_1</code> và <code>title_fut_2</code>. Nhớ rằng chúng chưa
+làm gì cả, vì future là lazy và ta chưa await chúng. Sau đó
+ta truyền các future cho <code>trpl::select</code>, hàm trả về một giá trị cho biết
+future nào trong các future truyền vào xong trước.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Bên dưới, <code>trpl::select</code> được xây trên một hàm <code>select</code>
+tổng quát hơn định nghĩa trong crate <code>futures</code>. Hàm <code>select</code> của crate <code>futures</code>
+làm được nhiều thứ mà hàm <code>trpl::select</code> không làm được, nhưng
+nó cũng có thêm độ phức tạp mà lúc này ta có thể bỏ qua.</p>
+</section>
+<p>Future nào cũng có thể “thắng” chính đáng, nên không hợp lý khi trả về
+<code>Result</code>. Thay vào đó, <code>trpl::select</code> trả về một kiểu ta chưa thấy,
+<code>trpl::Either</code>. Kiểu <code>Either</code> hơi giống <code>Result</code> ở chỗ nó
+có hai trường hợp. Tuy nhiên, khác với <code>Result</code>, không có khái niệm thành công hay
+thất bại gắn sẵn trong <code>Either</code>. Thay vào đó, nó dùng <code>Left</code> và <code>Right</code> để chỉ
+“cái này hoặc cái kia”:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>enum Either&lt;A, B&gt; {
+    Left(A),
+    Right(B),
+}
+<span class="boring">}</span></code></pre>
+<p>Hàm <code>select</code> trả về <code>Left</code> với output của future đó nếu đối số
+thứ nhất thắng, và <code>Right</code> với output của future đối số thứ hai nếu <em>cái đó</em>
+thắng. Điều này khớp với thứ tự các đối số xuất hiện khi gọi
+hàm: đối số thứ nhất nằm bên trái đối số thứ hai.</p>
+<p>Ta cũng cập nhật <code>page_title</code> để trả về chính URL được truyền vào. Nhờ vậy, nếu
+trang trả về trước không có <code>&lt;title&gt;</code> ta xác định được, ta vẫn
+in được một thông điệp có ý nghĩa. Với thông tin đó, ta kết thúc bằng
+việc cập nhật output <code>println!</code> để cho biết cả URL nào xong trước lẫn
+<code>&lt;title&gt;</code> của trang web tại URL đó là gì, nếu có.</p>
+<p>Giờ bạn đã xây được một web scraper nhỏ chạy được! Hãy chọn vài URL và chạy
+công cụ dòng lệnh. Bạn có thể phát hiện một số trang luôn nhanh
+hơn trang khác, trong khi ở trường hợp khác trang nhanh hơn thay đổi theo từng lần chạy. Quan trọng
+hơn, bạn đã học những điều cơ bản về làm việc với future, nên giờ ta có thể
+đào sâu hơn vào những gì làm được với async.</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch17-00-async-await.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch17-02-concurrency-with-async.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch17-00-async-await.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch17-02-concurrency-with-async.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

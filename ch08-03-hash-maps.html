@@ -1,0 +1,494 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Lưu key cùng giá trị tương ứng trong hash map - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="storing-keys-with-associated-values-in-hash-maps"><a class="header" href="#storing-keys-with-associated-values-in-hash-maps">Lưu key cùng giá trị tương ứng trong hash map</a></h2>
+<p>Collection thông dụng cuối cùng của ta là hash map. Kiểu <code>HashMap&lt;K, V&gt;</code>
+lưu một ánh xạ từ các key kiểu <code>K</code> tới các giá trị kiểu <code>V</code> bằng một <em>hàm
+băm</em> (hashing function), hàm này quyết định cách đặt các key và giá trị đó vào bộ nhớ.
+Nhiều ngôn ngữ lập trình hỗ trợ loại cấu trúc dữ liệu này, nhưng thường
+dùng tên khác, chẳng hạn <em>hash</em>, <em>map</em>, <em>object</em>, <em>hash table</em>,
+<em>dictionary</em>, hay <em>associative array</em>, đó mới chỉ là vài cái tên.</p>
+<p>Hash map hữu ích khi bạn muốn tra cứu dữ liệu không phải bằng index, như
+với vector, mà bằng một key có thể thuộc bất kỳ kiểu nào. Ví dụ,
+trong một trò chơi, bạn có thể theo dõi điểm của từng đội trong một hash map trong đó
+mỗi key là tên đội và giá trị là điểm của đội đó. Cho một tên
+đội, bạn lấy ra được điểm của nó.</p>
+<p>Ta sẽ điểm qua API cơ bản của hash map trong mục này, nhưng còn nhiều thứ hay ho khác
+ẩn trong các hàm mà thư viện chuẩn định nghĩa trên <code>HashMap&lt;K, V&gt;</code>.
+Như mọi khi, hãy xem tài liệu thư viện chuẩn để biết thêm.</p>
+<h3 id="creating-a-new-hash-map"><a class="header" href="#creating-a-new-hash-map">Tạo một hash map mới</a></h3>
+<p>Một cách tạo hash map rỗng là dùng <code>new</code> và thêm phần tử bằng
+<code>insert</code>. Trong Listing 8-20, ta theo dõi điểm của hai đội có
+tên là <em>Blue</em> và <em>Yellow</em>. Đội Blue bắt đầu với 10 điểm, và
+đội Yellow bắt đầu với 50.</p>
+<figure class="listing" id="listing-8-20">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::collections::HashMap;
+
+    let mut scores = HashMap::new();
+
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Yellow"), 50);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-20">Listing 8-20</a>: Tạo một hash map mới và chèn vài key cùng giá trị</figcaption>
+</figure>
+<p>Lưu ý rằng trước tiên ta cần <code>use</code> <code>HashMap</code> từ phần collections của
+thư viện chuẩn. Trong ba collection thông dụng của ta, đây là loại ít
+được dùng nhất, nên nó không nằm trong các tính năng được tự động đưa vào scope
+qua prelude. Hash map cũng được thư viện chuẩn hỗ trợ ít hơn;
+chẳng hạn không có macro dựng sẵn nào để tạo chúng.</p>
+<p>Giống như vector, hash map lưu dữ liệu trên heap. <code>HashMap</code> này có
+key kiểu <code>String</code> và giá trị kiểu <code>i32</code>. Như vector, hash map
+đồng nhất: Mọi key phải cùng kiểu, và mọi giá trị
+phải cùng kiểu.</p>
+<h3 id="accessing-values-in-a-hash-map"><a class="header" href="#accessing-values-in-a-hash-map">Truy cập giá trị trong hash map</a></h3>
+<p>Ta có thể lấy một giá trị ra khỏi hash map bằng cách đưa key của nó cho method
+<code>get</code>, như trong Listing 8-21.</p>
+<figure class="listing" id="listing-8-21">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::collections::HashMap;
+
+    let mut scores = HashMap::new();
+
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Yellow"), 50);
+
+    let team_name = String::from("Blue");
+    let score = scores.get(&amp;team_name).copied().unwrap_or(0);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-21">Listing 8-21</a>: Truy cập điểm của đội Blue lưu trong hash map</figcaption>
+</figure>
+<p>Ở đây, <code>score</code> sẽ có giá trị gắn với đội Blue, và
+kết quả sẽ là <code>10</code>. Method <code>get</code> trả về <code>Option&lt;&amp;V&gt;</code>; nếu không có
+giá trị cho key đó trong hash map, <code>get</code> sẽ trả về <code>None</code>. Chương trình này
+xử lý <code>Option</code> bằng cách gọi <code>copied</code> để có <code>Option&lt;i32&gt;</code> thay vì
+<code>Option&lt;&amp;i32&gt;</code>, rồi <code>unwrap_or</code> để gán <code>score</code> bằng không nếu <code>scores</code> không
+có entry cho key đó.</p>
+<p>Ta có thể duyệt qua từng cặp key-value trong hash map theo cách tương tự như
+với vector, bằng vòng lặp <code>for</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::collections::HashMap;
+
+    let mut scores = HashMap::new();
+
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Yellow"), 50);
+
+    for (key, value) in &amp;scores {
+        println!("{key}: {value}");
+    }
+<span class="boring">}</span></code></pre>
+<p>Code này sẽ in từng cặp theo thứ tự tùy ý:</p>
+<pre><code class="language-text">Yellow: 50
+Blue: 10
+</code></pre>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="hash-maps-and-ownership"></a></p>
+<h3 id="managing-ownership-in-hash-maps"><a class="header" href="#managing-ownership-in-hash-maps">Quản lý ownership trong hash map</a></h3>
+<p>Với các kiểu cài đặt trait <code>Copy</code>, như <code>i32</code>, giá trị được sao chép
+vào hash map. Với các giá trị owned như <code>String</code>, giá trị sẽ bị move và
+hash map sẽ là owner của các giá trị đó, như minh họa trong Listing 8-22.</p>
+<figure class="listing" id="listing-8-22">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::collections::HashMap;
+
+    let field_name = String::from("Favorite color");
+    let field_value = String::from("Blue");
+
+    let mut map = HashMap::new();
+    map.insert(field_name, field_value);
+    // field_name and field_value are invalid at this point, try using them and
+    // see what compiler error you get!
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-22">Listing 8-22</a>: Cho thấy key và giá trị thuộc sở hữu của hash map một khi đã được chèn vào</figcaption>
+</figure>
+<p>Ta không thể dùng các biến <code>field_name</code> và <code>field_value</code> sau khi
+chúng đã bị move vào hash map qua lời gọi <code>insert</code>.</p>
+<p>Nếu ta chèn reference tới giá trị vào hash map, các giá trị sẽ không bị move
+vào hash map. Giá trị mà các reference trỏ tới phải hợp lệ ít nhất
+lâu bằng thời gian hash map còn hợp lệ. Ta sẽ nói thêm về những vấn đề này ở
+<a href="ch10-03-lifetime-syntax.html#validating-references-with-lifetimes">“Kiểm tra tính hợp lệ của reference bằng
+lifetime”</a><!-- ignore --> trong Chương 10.</p>
+<h3 id="updating-a-hash-map"><a class="header" href="#updating-a-hash-map">Cập nhật hash map</a></h3>
+<p>Dù số cặp key-value có thể tăng lên, mỗi key duy nhất chỉ
+có thể gắn với một giá trị tại một thời điểm (nhưng không phải ngược lại: Ví
+dụ, cả đội Blue lẫn đội Yellow đều có thể có giá trị <code>10</code>
+lưu trong hash map <code>scores</code>).</p>
+<p>Khi muốn thay đổi dữ liệu trong hash map, bạn phải quyết định cách
+xử lý trường hợp một key đã có giá trị được gán. Bạn có thể thay
+giá trị cũ bằng giá trị mới, hoàn toàn bỏ qua giá trị cũ. Bạn có thể
+giữ giá trị cũ và bỏ qua giá trị mới, chỉ thêm giá trị mới nếu
+key <em>chưa</em> có giá trị. Hoặc bạn có thể kết hợp giá trị cũ với giá trị
+mới. Hãy xem cách làm từng việc này!</p>
+<h4 id="overwriting-a-value"><a class="header" href="#overwriting-a-value">Ghi đè một giá trị</a></h4>
+<p>Nếu ta chèn một key và một giá trị vào hash map rồi chèn chính key đó
+với một giá trị khác, giá trị gắn với key đó sẽ bị thay thế.
+Dù code trong Listing 8-23 gọi <code>insert</code> hai lần, hash map sẽ
+chỉ chứa một cặp key-value vì cả hai lần ta đều chèn giá trị cho key của
+đội Blue.</p>
+<figure class="listing" id="listing-8-23">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::collections::HashMap;
+
+    let mut scores = HashMap::new();
+
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Blue"), 25);
+
+    println!("{scores:?}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-23">Listing 8-23</a>: Thay thế giá trị được lưu với một key cụ thể</figcaption>
+</figure>
+<p>Code này sẽ in ra <code>{"Blue": 25}</code>. Giá trị ban đầu <code>10</code> đã bị
+ghi đè.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="only-inserting-a-value-if-the-key-has-no-value"></a></p>
+<h4 id="adding-a-key-and-value-only-if-a-key-isnt-present"><a class="header" href="#adding-a-key-and-value-only-if-a-key-isnt-present">Chỉ thêm key và giá trị nếu key chưa có</a></h4>
+<p>Một việc thường gặp là kiểm tra xem một key cụ thể đã tồn tại trong hash map
+cùng một giá trị hay chưa rồi làm như sau: Nếu key đã tồn tại trong
+hash map, giá trị hiện có giữ nguyên; nếu key
+chưa tồn tại, chèn nó cùng một giá trị cho nó.</p>
+<p>Hash map có một API đặc biệt cho việc này gọi là <code>entry</code>, nhận key bạn
+muốn kiểm tra làm tham số. Giá trị trả về của method <code>entry</code> là một enum
+tên <code>Entry</code> biểu diễn một giá trị có thể tồn tại hoặc không. Giả sử
+ta muốn kiểm tra xem key của đội Yellow đã có giá trị gắn với
+nó chưa. Nếu chưa, ta muốn chèn giá trị <code>50</code>, và tương tự với
+đội Blue. Dùng API <code>entry</code>, code trông như Listing 8-24.</p>
+<figure class="listing" id="listing-8-24">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::collections::HashMap;
+
+    let mut scores = HashMap::new();
+    scores.insert(String::from("Blue"), 10);
+
+    scores.entry(String::from("Yellow")).or_insert(50);
+    scores.entry(String::from("Blue")).or_insert(50);
+
+    println!("{scores:?}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-24">Listing 8-24</a>: Dùng method <code>entry</code> để chỉ chèn nếu key chưa có giá trị</figcaption>
+</figure>
+<p>Method <code>or_insert</code> trên <code>Entry</code> được định nghĩa để trả về một mutable reference tới
+giá trị của key <code>Entry</code> tương ứng nếu key đó tồn tại, còn nếu không, nó
+chèn tham số làm giá trị mới cho key này và trả về một mutable
+reference tới giá trị mới. Kỹ thuật này gọn gàng hơn nhiều so với tự viết
+logic, và hơn nữa còn hợp với borrow checker hơn.</p>
+<p>Chạy code trong Listing 8-24 sẽ in ra <code>{"Yellow": 50, "Blue": 10}</code>.
+Lời gọi <code>entry</code> đầu tiên sẽ chèn key của đội Yellow với giá trị
+<code>50</code> vì đội Yellow chưa có giá trị. Lời gọi
+<code>entry</code> thứ hai sẽ không thay đổi hash map, vì đội Blue đã có
+giá trị <code>10</code>.</p>
+<h4 id="updating-a-value-based-on-the-old-value"><a class="header" href="#updating-a-value-based-on-the-old-value">Cập nhật giá trị dựa trên giá trị cũ</a></h4>
+<p>Một trường hợp sử dụng phổ biến khác của hash map là tra giá trị của một key rồi
+cập nhật nó dựa trên giá trị cũ. Chẳng hạn, Listing 8-25 là đoạn code
+đếm số lần mỗi từ xuất hiện trong một văn bản. Ta dùng một hash map với
+các từ làm key và tăng giá trị để theo dõi số lần ta đã
+gặp từ đó. Nếu là lần đầu gặp một từ, trước tiên ta sẽ chèn
+giá trị <code>0</code>.</p>
+<figure class="listing" id="listing-8-25">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    use std::collections::HashMap;
+
+    let text = "hello world wonderful world";
+
+    let mut map = HashMap::new();
+
+    for word in text.split_whitespace() {
+        let count = map.entry(word).or_insert(0);
+        *count += 1;
+    }
+
+    println!("{map:?}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-25">Listing 8-25</a>: Đếm số lần xuất hiện của các từ bằng một hash map lưu từ và số đếm</figcaption>
+</figure>
+<p>Code này sẽ in ra <code>{"world": 2, "hello": 1, "wonderful": 1}</code>. Bạn có thể thấy
+cùng các cặp key-value đó được in theo thứ tự khác: Nhớ lại từ <a href="#accessing-values-in-a-hash-map">“Truy cập
+giá trị trong hash map”</a><!-- ignore --> rằng việc duyệt qua hash map
+diễn ra theo thứ tự tùy ý.</p>
+<p>Method <code>split_whitespace</code> trả về một iterator trên các subslice, ngăn cách bởi
+khoảng trắng, của giá trị trong <code>text</code>. Method <code>or_insert</code> trả về một mutable
+reference (<code>&amp;mut V</code>) tới giá trị của key được chỉ định. Ở đây, ta lưu
+mutable reference đó vào biến <code>count</code>, nên để gán cho giá trị ấy,
+trước tiên ta phải dereference <code>count</code> bằng dấu sao (<code>*</code>). Mutable
+reference ra khỏi scope ở cuối vòng lặp <code>for</code>, nên tất cả các
+thay đổi này đều an toàn và được các quy tắc borrowing cho phép.</p>
+<h3 id="hashing-functions"><a class="header" href="#hashing-functions">Hàm băm</a></h3>
+<p>Mặc định, <code>HashMap</code> dùng một hàm băm tên <em>SipHash</em>, có khả năng
+chống lại các cuộc tấn công từ chối dịch vụ (DoS) liên quan đến hash
+table<sup class="footnote-reference" id="fr-siphash-1"><a href="#footnote-siphash">1</a></sup><!-- ignore -->. Đây không phải thuật toán băm nhanh nhất
+hiện có, nhưng đánh đổi hiệu năng giảm đi để lấy bảo mật tốt hơn
+là xứng đáng. Nếu bạn profile code và thấy hàm băm
+mặc định quá chậm cho mục đích của mình, bạn có thể chuyển sang hàm khác
+bằng cách chỉ định một hasher khác. <em>Hasher</em> là một kiểu cài đặt
+trait <code>BuildHasher</code>. Ta sẽ nói về trait và cách cài đặt chúng ở
+<a href="ch10-02-traits.html">Chương 10</a><!-- ignore -->. Bạn không nhất thiết phải tự cài đặt
+hasher từ đầu; <a href="https://crates.io/">crates.io</a><!-- ignore -->
+có các thư viện do những người dùng Rust khác chia sẻ, cung cấp hasher cài đặt nhiều
+thuật toán băm phổ biến.</p>
+<h2 id="summary"><a class="header" href="#summary">Tóm tắt</a></h2>
+<p>Vector, string và hash map sẽ cung cấp một lượng lớn chức năng
+cần thiết trong chương trình khi bạn cần lưu, truy cập và sửa đổi dữ liệu. Sau đây là
+vài bài tập mà giờ bạn đã đủ khả năng giải:</p>
+<ol>
+<li>Cho một danh sách số nguyên, hãy dùng vector và trả về median (trung vị: khi đã sắp xếp,
+là giá trị ở vị trí giữa) và mode (yếu vị: giá trị xuất hiện nhiều
+nhất; hash map sẽ hữu ích ở đây) của danh sách.</li>
+<li>Chuyển chuỗi sang Pig Latin. Phụ âm đầu của mỗi từ được chuyển xuống
+cuối từ và thêm <em>ay</em>, nên <em>first</em> thành <em>irst-fay</em>. Các từ
+bắt đầu bằng nguyên âm thì được thêm <em>hay</em> vào cuối (<em>apple</em> thành
+<em>apple-hay</em>). Hãy nhớ các chi tiết về mã hóa UTF-8!</li>
+<li>Dùng hash map và vector, tạo một giao diện văn bản cho phép người dùng thêm
+tên nhân viên vào một phòng ban trong công ty; ví dụ, “Add Sally to
+Engineering” hoặc “Add Amir to Sales”. Sau đó, cho người dùng lấy danh sách
+tất cả mọi người trong một phòng ban hoặc tất cả mọi người trong công ty theo phòng ban, sắp xếp
+theo thứ tự bảng chữ cái.</li>
+</ol>
+<p>Tài liệu API của thư viện chuẩn mô tả các method của vector, string
+và hash map sẽ hữu ích cho những bài tập này!</p>
+<p>Ta đang bước vào những chương trình phức tạp hơn, nơi các thao tác có thể thất bại, nên đây
+là lúc lý tưởng để bàn về xử lý lỗi. Ta sẽ làm điều đó ngay sau đây!</p>
+<hr>
+<ol class="footnote-definition">
+<li id="footnote-siphash">
+<p><a href="https://en.wikipedia.org/wiki/SipHash">https://en.wikipedia.org/wiki/SipHash</a> <a href="#fr-siphash-1">↩</a></p>
+</li>
+</ol>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch08-02-strings.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch09-00-error-handling.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch08-02-strings.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch09-00-error-handling.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

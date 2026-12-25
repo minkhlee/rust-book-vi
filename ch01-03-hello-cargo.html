@@ -1,0 +1,434 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Hello, Cargo! - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="hello-cargo"><a class="header" href="#hello-cargo">Hello, Cargo!</a></h2>
+<p>Cargo là hệ thống build và trình quản lý package của Rust. Hầu hết các Rustacean dùng công cụ này
+để quản lý dự án Rust của mình vì Cargo lo giúp bạn rất nhiều việc,
+chẳng hạn build code, tải các thư viện mà code của bạn phụ thuộc vào, và
+build những thư viện đó. (Chúng ta gọi các thư viện mà code của bạn cần là
+<em>dependency</em>.)</p>
+<p>Những chương trình Rust đơn giản nhất, như chương trình chúng ta đã viết, không có
+dependency nào. Nếu ta build dự án “Hello, world!” bằng Cargo, nó
+chỉ dùng đến phần của Cargo lo việc build code. Khi viết những chương trình Rust
+phức tạp hơn, bạn sẽ thêm dependency, và nếu bạn khởi tạo dự án
+bằng Cargo thì việc thêm dependency sẽ dễ hơn nhiều.</p>
+<p>Vì đại đa số dự án Rust dùng Cargo, phần còn lại của cuốn sách
+giả định rằng bạn cũng đang dùng Cargo. Cargo được cài sẵn cùng Rust nếu bạn
+dùng các bộ cài chính thức đã nói đến trong
+mục <a href="ch01-01-installation.html#installation">“Cài đặt”</a><!-- ignore -->. Nếu bạn cài Rust
+bằng cách khác, hãy kiểm tra xem Cargo đã được cài chưa bằng cách nhập
+lệnh sau vào terminal:</p>
+<pre><code class="language-console">$ cargo --version
+</code></pre>
+<p>Nếu thấy số phiên bản thì bạn đã có Cargo! Nếu thấy lỗi, chẳng hạn <code>command not found</code>, hãy xem tài liệu của phương thức cài đặt bạn đã dùng để
+biết cách cài riêng Cargo.</p>
+<h3 id="creating-a-project-with-cargo"><a class="header" href="#creating-a-project-with-cargo">Tạo dự án bằng Cargo</a></h3>
+<p>Hãy tạo một dự án mới bằng Cargo và xem nó khác gì so với dự án
+“Hello, world!” ban đầu. Quay lại thư mục <em>projects</em> của bạn
+(hoặc nơi bạn đã chọn để lưu code). Sau đó, trên hệ điều hành nào cũng vậy,
+chạy lệnh sau:</p>
+<pre><code class="language-console">$ cargo new hello_cargo
+$ cd hello_cargo
+</code></pre>
+<p>Lệnh đầu tiên tạo một thư mục và dự án mới tên là <em>hello_cargo</em>.
+Chúng ta đặt tên dự án là <em>hello_cargo</em>, và Cargo tạo các file của nó trong một
+thư mục cùng tên.</p>
+<p>Vào thư mục <em>hello_cargo</em> và liệt kê các file. Bạn sẽ thấy Cargo
+đã sinh ra cho chúng ta hai file và một thư mục: file <em>Cargo.toml</em> và
+thư mục <em>src</em> với file <em>main.rs</em> bên trong.</p>
+<p>Nó cũng khởi tạo một Git repository mới cùng với file <em>.gitignore</em>.
+Các file Git sẽ không được sinh ra nếu bạn chạy <code>cargo new</code> bên trong một Git
+repository đã có; bạn có thể thay đổi hành vi này bằng <code>cargo new --vcs=git</code>.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Git là một hệ thống quản lý phiên bản thông dụng. Bạn có thể khiến <code>cargo new</code>
+dùng hệ thống quản lý phiên bản khác hoặc không dùng hệ thống nào bằng
+cờ <code>--vcs</code>. Chạy <code>cargo new --help</code> để xem các tùy chọn có sẵn.</p>
+</section>
+<p>Mở <em>Cargo.toml</em> bằng trình soạn thảo văn bản bạn chọn. Nó sẽ trông giống
+đoạn code trong Listing 1-2.</p>
+<figure class="listing" id="listing-1-2">
+<span class="file-name">Tên file: Cargo.toml</span>
+<pre><code class="language-toml">[package]
+name = "hello_cargo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+</code></pre>
+<figcaption><a href="#listing-1-2">Listing 1-2</a>: Nội dung file <em>Cargo.toml</em> do <code>cargo new</code> sinh ra</figcaption>
+</figure>
+<p>File này ở định dạng <a href="https://toml.io"><em>TOML</em></a><!-- ignore --> (<em>Tom’s Obvious, Minimal
+Language</em>), là định dạng cấu hình của Cargo.</p>
+<p>Dòng đầu tiên, <code>[package]</code>, là tiêu đề section cho biết
+các câu lệnh theo sau đang cấu hình một package. Khi thêm thông tin vào
+file này, chúng ta sẽ thêm các section khác.</p>
+<p>Ba dòng tiếp theo thiết lập thông tin cấu hình mà Cargo cần để biên dịch
+chương trình của bạn: tên, phiên bản và edition của Rust cần dùng. Chúng ta sẽ nói
+về khóa <code>edition</code> trong <a href="appendix-05-editions.html">Phụ lục E</a><!-- ignore -->.</p>
+<p>Dòng cuối, <code>[dependencies]</code>, là chỗ bắt đầu của section để bạn liệt kê
+các dependency của dự án. Trong Rust, các gói code được gọi là
+<em>crate</em>. Chúng ta không cần crate nào khác cho dự án này, nhưng sẽ cần ở
+dự án đầu tiên trong Chương 2, nên khi đó ta sẽ dùng đến section dependencies này.</p>
+<p>Giờ hãy mở <em>src/main.rs</em> và xem thử:</p>
+<p><span class="filename">Tên file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    println!("Hello, world!");
+}</code></pre>
+<p>Cargo đã sinh sẵn cho bạn một chương trình “Hello, world!”, giống hệt chương trình ta
+đã viết trong Listing 1-1! Cho đến giờ, điểm khác giữa dự án của chúng ta và
+dự án do Cargo sinh ra là Cargo đặt code trong thư mục <em>src</em>,
+và ta có file cấu hình <em>Cargo.toml</em> ở thư mục trên cùng.</p>
+<p>Cargo kỳ vọng các file nguồn của bạn nằm trong thư mục <em>src</em>. Thư mục
+trên cùng của dự án chỉ dành cho file README, thông tin giấy phép,
+file cấu hình và bất cứ thứ gì khác không liên quan đến code. Dùng Cargo
+giúp bạn tổ chức dự án. Mọi thứ đều có chỗ của nó, và
+thứ gì cũng nằm đúng chỗ.</p>
+<p>Nếu bạn đã bắt đầu một dự án không dùng Cargo, như ta đã làm với dự án “Hello,
+world!”, bạn có thể chuyển nó thành dự án dùng Cargo. Chuyển
+code của dự án vào thư mục <em>src</em> và tạo một file <em>Cargo.toml</em>
+phù hợp. Một cách dễ để có file <em>Cargo.toml</em> đó là chạy <code>cargo init</code>, lệnh này
+sẽ tự động tạo nó cho bạn.</p>
+<h3 id="building-and-running-a-cargo-project"><a class="header" href="#building-and-running-a-cargo-project">Build và chạy một dự án Cargo</a></h3>
+<p>Giờ hãy xem có gì khác khi ta build và chạy chương trình “Hello, world!”
+bằng Cargo! Từ thư mục <em>hello_cargo</em>, build dự án bằng cách
+nhập lệnh sau:</p>
+<pre><code class="language-console">$ cargo build
+   Compiling hello_cargo v0.1.0 (file:///projects/hello_cargo)
+    Finished dev [unoptimized + debuginfo] target(s) in 2.85 secs
+</code></pre>
+<p>Lệnh này tạo một file thực thi tại <em>target/debug/hello_cargo</em> (hoặc
+<em>target\debug\hello_cargo.exe</em> trên Windows) chứ không phải trong thư mục
+hiện tại. Vì bản build mặc định là bản debug, Cargo đặt file nhị phân trong
+một thư mục tên là <em>debug</em>. Bạn có thể chạy file thực thi bằng lệnh sau:</p>
+<pre><code class="language-console">$ ./target/debug/hello_cargo # or .\target\debug\hello_cargo.exe on Windows
+Hello, world!
+</code></pre>
+<p>Nếu mọi việc suôn sẻ, <code>Hello, world!</code> sẽ được in ra terminal. Chạy <code>cargo build</code> lần đầu cũng khiến Cargo tạo một file mới ở cấp trên
+cùng: <em>Cargo.lock</em>. File này ghi lại phiên bản chính xác của các
+dependency trong dự án. Dự án này không có dependency nên
+file khá trống. Bạn sẽ không bao giờ cần sửa file này bằng tay; Cargo
+quản lý nội dung của nó cho bạn.</p>
+<p>Chúng ta vừa build dự án bằng <code>cargo build</code> và chạy nó bằng
+<code>./target/debug/hello_cargo</code>, nhưng ta cũng có thể dùng <code>cargo run</code> để biên dịch
+code rồi chạy file thực thi thu được, tất cả trong một lệnh:</p>
+<pre><code class="language-console">$ cargo run
+    Finished dev [unoptimized + debuginfo] target(s) in 0.0 secs
+     Running `target/debug/hello_cargo`
+Hello, world!
+</code></pre>
+<p>Dùng <code>cargo run</code> tiện hơn việc phải nhớ chạy <code>cargo build</code> rồi gõ cả đường dẫn tới file nhị phân, nên hầu hết lập trình viên dùng <code>cargo run</code>.</p>
+<p>Để ý rằng lần này ta không thấy dòng nào cho biết Cargo đang biên dịch
+<code>hello_cargo</code>. Cargo nhận ra các file không thay đổi nên không
+build lại mà chỉ chạy file nhị phân. Nếu bạn đã sửa mã nguồn, Cargo
+sẽ build lại dự án trước khi chạy, và bạn sẽ thấy
+kết quả như sau:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling hello_cargo v0.1.0 (file:///projects/hello_cargo)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.33 secs
+     Running `target/debug/hello_cargo`
+Hello, world!
+</code></pre>
+<p>Cargo còn cung cấp một lệnh tên là <code>cargo check</code>. Lệnh này kiểm tra nhanh
+code của bạn để bảo đảm nó biên dịch được nhưng không tạo ra file thực thi:</p>
+<pre><code class="language-console">$ cargo check
+   Checking hello_cargo v0.1.0 (file:///projects/hello_cargo)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.32 secs
+</code></pre>
+<p>Tại sao bạn lại không muốn có file thực thi? Thường thì <code>cargo check</code> nhanh hơn nhiều so với
+<code>cargo build</code> vì nó bỏ qua bước tạo file thực thi. Nếu bạn
+liên tục kiểm tra công việc của mình trong lúc viết code, dùng <code>cargo check</code> sẽ
+giúp bạn biết nhanh hơn liệu dự án có còn biên dịch được hay không! Vì
+vậy, nhiều Rustacean chạy <code>cargo check</code> định kỳ trong lúc viết
+chương trình để bảo đảm nó biên dịch được. Sau đó, họ chạy <code>cargo build</code> khi đã
+sẵn sàng dùng file thực thi.</p>
+<p>Hãy tóm tắt lại những gì ta đã học về Cargo:</p>
+<ul>
+<li>Ta có thể tạo dự án bằng <code>cargo new</code>.</li>
+<li>Ta có thể build dự án bằng <code>cargo build</code>.</li>
+<li>Ta có thể build và chạy dự án trong một bước bằng <code>cargo run</code>.</li>
+<li>Ta có thể build dự án mà không tạo file nhị phân, để kiểm tra lỗi, bằng
+<code>cargo check</code>.</li>
+<li>Thay vì lưu kết quả build trong cùng thư mục với code,
+Cargo lưu nó trong thư mục <em>target/debug</em>.</li>
+</ul>
+<p>Một ưu điểm nữa của việc dùng Cargo là các lệnh đều giống nhau, bất
+kể bạn đang làm việc trên hệ điều hành nào. Vì vậy, từ đây chúng tôi sẽ
+không đưa ra hướng dẫn riêng cho Linux và macOS so với Windows nữa.</p>
+<h3 id="building-for-release"><a class="header" href="#building-for-release">Build bản release</a></h3>
+<p>Khi dự án cuối cùng đã sẵn sàng để phát hành, bạn có thể dùng <code>cargo build --release</code> để biên dịch nó với các tối ưu hóa. Lệnh này sẽ tạo
+file thực thi trong <em>target/release</em> thay vì <em>target/debug</em>. Các tối ưu hóa
+làm code Rust chạy nhanh hơn, nhưng bật chúng lên sẽ kéo dài thời gian
+biên dịch chương trình. Đó là lý do có hai profile khác nhau: một
+cho lúc phát triển, khi bạn muốn build lại nhanh và thường xuyên, và một để
+build chương trình cuối cùng mà bạn sẽ giao cho người dùng, thứ sẽ không bị build lại
+liên tục và sẽ chạy nhanh nhất có thể. Nếu bạn đang benchmark
+thời gian chạy của code, hãy nhớ chạy <code>cargo build --release</code> và benchmark với
+file thực thi trong <em>target/release</em>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="cargo-as-convention"></a></p>
+<h3 id="leveraging-cargos-conventions"><a class="header" href="#leveraging-cargos-conventions">Tận dụng các quy ước của Cargo</a></h3>
+<p>Với dự án đơn giản, Cargo không đem lại nhiều giá trị so với việc chỉ dùng
+<code>rustc</code>, nhưng nó sẽ chứng tỏ giá trị khi chương trình của bạn trở nên phức tạp hơn.
+Một khi chương trình lớn lên thành nhiều file hoặc cần dependency, để
+Cargo điều phối việc build sẽ dễ hơn nhiều.</p>
+<p>Dù dự án <code>hello_cargo</code> đơn giản, giờ nó đã dùng phần lớn bộ công cụ
+thực tế mà bạn sẽ dùng trong suốt sự nghiệp Rust về sau. Thực ra, để làm việc với bất kỳ
+dự án có sẵn nào, bạn có thể dùng các lệnh sau để lấy code về
+bằng Git, chuyển vào thư mục của dự án đó và build:</p>
+<pre><code class="language-console">$ git clone example.org/someproject
+$ cd someproject
+$ cargo build
+</code></pre>
+<p>Để biết thêm về Cargo, hãy xem <a href="https://doc.rust-lang.org/cargo/">tài liệu của nó</a>.</p>
+<h2 id="summary"><a class="header" href="#summary">Tóm tắt</a></h2>
+<p>Bạn đã có một khởi đầu tuyệt vời cho hành trình Rust của mình! Trong chương này, bạn
+đã học cách:</p>
+<ul>
+<li>Cài đặt phiên bản stable mới nhất của Rust bằng <code>rustup</code>.</li>
+<li>Cập nhật lên phiên bản Rust mới hơn.</li>
+<li>Mở tài liệu đã cài cục bộ.</li>
+<li>Viết và chạy chương trình “Hello, world!” bằng cách dùng trực tiếp <code>rustc</code>.</li>
+<li>Tạo và chạy một dự án mới theo các quy ước của Cargo.</li>
+</ul>
+<p>Đây là thời điểm tuyệt vời để xây dựng một chương trình lớn hơn nhằm làm quen với việc đọc
+và viết code Rust. Vì vậy, trong Chương 2, chúng ta sẽ xây dựng một chương trình trò chơi đoán số.
+Nếu bạn muốn bắt đầu bằng việc tìm hiểu cách các khái niệm lập trình thông dụng hoạt động trong
+Rust, hãy xem Chương 3 rồi quay lại Chương 2.</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch01-02-hello-world.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch02-00-guessing-game-tutorial.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch01-02-hello-world.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch02-00-guessing-game-tutorial.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

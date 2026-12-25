@@ -1,0 +1,758 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Ownership là gì? - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="what-is-ownership"><a class="header" href="#what-is-ownership">Ownership là gì?</a></h2>
+<p><em>Ownership</em> là một tập quy tắc chi phối cách một chương trình Rust quản lý bộ nhớ.
+Mọi chương trình đều phải quản lý cách chúng dùng bộ nhớ máy tính trong lúc chạy.
+Một số ngôn ngữ có garbage collection, thường xuyên tìm vùng bộ nhớ không còn được dùng
+trong lúc chương trình chạy; ở các ngôn ngữ khác, lập trình viên phải tự
+cấp phát và giải phóng bộ nhớ một cách tường minh. Rust dùng cách tiếp cận thứ ba: Bộ nhớ được quản lý
+thông qua một hệ thống ownership với một tập quy tắc mà trình biên dịch kiểm tra. Nếu
+bất kỳ quy tắc nào bị vi phạm, chương trình sẽ không biên dịch được. Không tính năng nào
+của ownership làm chậm chương trình của bạn trong lúc chạy.</p>
+<p>Vì ownership là khái niệm mới với nhiều lập trình viên, sẽ cần chút thời gian
+để làm quen. Tin tốt là bạn càng có kinh nghiệm với Rust
+và các quy tắc của hệ thống ownership, bạn càng dễ viết ra một cách tự nhiên
+code an toàn và hiệu quả. Hãy kiên trì!</p>
+<p>Khi hiểu ownership, bạn sẽ có nền tảng vững chắc để hiểu
+những tính năng làm nên sự độc đáo của Rust. Trong chương này, bạn sẽ học ownership bằng cách
+làm qua một số ví dụ tập trung vào một cấu trúc dữ liệu rất thông dụng:
+chuỗi (string).</p>
+<section class="note" aria-role="note">
+<h3 id="the-stack-and-the-heap"><a class="header" href="#the-stack-and-the-heap">Stack và heap</a></h3>
+<p>Nhiều ngôn ngữ lập trình không đòi hỏi bạn phải nghĩ nhiều về stack và
+heap. Nhưng trong một ngôn ngữ lập trình hệ thống như Rust, việc một
+giá trị nằm trên stack hay heap ảnh hưởng đến cách ngôn ngữ hành xử và lý do
+bạn phải đưa ra một số quyết định nhất định. Một số phần của ownership sẽ được mô tả
+trong mối liên hệ với stack và heap ở phần sau của chương, nên dưới đây là lời giải thích
+ngắn gọn để chuẩn bị.</p>
+<p>Cả stack lẫn heap đều là những phần bộ nhớ mà code của bạn có thể dùng
+lúc runtime, nhưng chúng được tổ chức theo những cách khác nhau. Stack lưu
+các giá trị theo thứ tự nó nhận được và lấy các giá trị ra theo thứ tự
+ngược lại. Điều này được gọi là <em>last in, first out (LIFO)</em> (vào sau, ra trước). Hãy nghĩ đến một chồng
+đĩa: Khi thêm đĩa, bạn đặt chúng lên trên cùng của chồng, và khi
+cần một cái đĩa, bạn lấy một cái từ trên cùng. Thêm hay lấy đĩa từ
+giữa hoặc đáy chồng sẽ không ổn bằng! Thêm dữ liệu được gọi là <em>push
+vào stack</em>, còn lấy dữ liệu ra được gọi là <em>pop khỏi stack</em>. Mọi
+dữ liệu lưu trên stack phải có kích thước cố định, đã biết. Dữ liệu có kích thước
+chưa biết tại thời điểm biên dịch hoặc kích thước có thể thay đổi thì phải được lưu trên
+heap.</p>
+<p>Heap ít ngăn nắp hơn: Khi đưa dữ liệu lên heap, bạn yêu cầu một
+lượng không gian nhất định. Memory allocator (bộ cấp phát bộ nhớ) tìm một chỗ trống trong heap
+đủ lớn, đánh dấu nó là đang được dùng, rồi trả về một <em>pointer</em> (con trỏ),
+tức là địa chỉ của vị trí đó. Quá trình này gọi là <em>cấp phát trên
+heap</em>, đôi khi được nói gọn là <em>cấp phát (allocating)</em> (push giá trị vào
+stack không được coi là cấp phát). Vì pointer tới heap có
+kích thước cố định, đã biết, bạn có thể lưu pointer trên stack, nhưng khi muốn
+dữ liệu thực sự, bạn phải lần theo pointer. Hãy nghĩ đến việc được xếp chỗ ở
+nhà hàng. Khi bước vào, bạn cho biết số người trong nhóm, và
+người tiếp đón tìm một bàn trống vừa cho mọi người rồi dẫn bạn tới đó. Nếu
+ai đó trong nhóm đến muộn, họ có thể hỏi bạn được xếp ngồi ở đâu để
+tìm bạn.</p>
+<p>Push vào stack nhanh hơn cấp phát trên heap vì
+allocator không bao giờ phải tìm chỗ để lưu dữ liệu mới; vị trí đó
+luôn ở đỉnh stack. Trong khi đó, cấp phát không gian trên heap
+đòi hỏi nhiều việc hơn vì allocator trước hết phải tìm một chỗ đủ lớn
+để chứa dữ liệu, rồi thực hiện việc ghi sổ để chuẩn bị cho lần cấp phát
+kế tiếp.</p>
+<p>Truy cập dữ liệu trên heap nhìn chung chậm hơn truy cập dữ liệu trên
+stack vì bạn phải lần theo pointer để tới đó. Các bộ xử lý
+hiện đại chạy nhanh hơn nếu chúng ít phải nhảy qua lại trong bộ nhớ. Tiếp tục
+phép so sánh trên, hãy xét một người phục vụ ở nhà hàng nhận gọi món từ nhiều bàn.
+Hiệu quả nhất là nhận hết các món ở một bàn rồi mới chuyển sang
+bàn tiếp theo. Nhận một món từ bàn A, rồi một món từ bàn B,
+rồi lại một món từ A, rồi lại một món từ B sẽ là một quá trình chậm hơn
+nhiều. Tương tự, bộ xử lý thường làm việc tốt hơn nếu nó
+xử lý dữ liệu nằm gần các dữ liệu khác (như trên stack) thay vì
+ở xa (như có thể xảy ra trên heap).</p>
+<p>Khi code của bạn gọi một hàm, các giá trị truyền vào hàm
+(có thể bao gồm cả pointer tới dữ liệu trên heap) và các biến
+cục bộ của hàm được push vào stack. Khi hàm kết thúc, các
+giá trị đó được pop khỏi stack.</p>
+<p>Theo dõi phần code nào đang dùng dữ liệu nào trên heap,
+giảm thiểu lượng dữ liệu trùng lặp trên heap, và dọn dẹp dữ liệu
+không dùng trên heap để không bị hết chỗ đều là những vấn đề mà
+ownership giải quyết. Một khi đã hiểu ownership, bạn sẽ không cần nghĩ
+nhiều về stack và heap nữa. Nhưng biết rằng mục đích chính của
+ownership là quản lý dữ liệu trên heap có thể giúp lý giải vì sao nó hoạt động theo cách
+như vậy.</p>
+</section>
+<h3 id="ownership-rules"><a class="header" href="#ownership-rules">Các quy tắc ownership</a></h3>
+<p>Trước tiên, hãy xem các quy tắc ownership. Hãy ghi nhớ những quy tắc này khi ta
+làm qua các ví dụ minh họa chúng:</p>
+<ul>
+<li>Mỗi giá trị trong Rust có một <em>owner</em> (chủ sở hữu).</li>
+<li>Tại một thời điểm chỉ có thể có một owner.</li>
+<li>Khi owner ra khỏi scope, giá trị sẽ bị drop.</li>
+</ul>
+<h3 id="variable-scope"><a class="header" href="#variable-scope">Scope của biến</a></h3>
+<p>Giờ ta đã qua phần cú pháp Rust cơ bản, ta sẽ không đưa toàn bộ phần code <code>fn main() {</code>
+vào các ví dụ nữa, nên nếu bạn làm theo, hãy nhớ tự đặt
+các ví dụ sau vào trong một hàm <code>main</code>. Nhờ đó, các ví dụ
+sẽ ngắn gọn hơn một chút, giúp ta tập trung vào các chi tiết thực sự thay vì
+code boilerplate.</p>
+<p>Làm ví dụ đầu tiên về ownership, ta sẽ xem scope của một vài biến.
+<em>Scope</em> là phạm vi trong chương trình mà ở đó một item hợp lệ. Xét
+biến sau:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s = "hello";
+<span class="boring">}</span></code></pre>
+<p>Biến <code>s</code> tham chiếu tới một string literal, trong đó giá trị của chuỗi được
+hardcode vào văn bản của chương trình. Biến hợp lệ từ điểm
+nó được khai báo cho đến hết scope hiện tại. Listing 4-1 trình bày một
+chương trình với các comment chú thích nơi biến <code>s</code> hợp lệ.</p>
+<figure class="listing" id="listing-4-1">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    {                      // s is not valid here, since it's not yet declared
+        let s = "hello";   // s is valid from this point forward
+
+        // do stuff with s
+    }                      // this scope is now over, and s is no longer valid
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-4-1">Listing 4-1</a>: Một biến và scope mà nó hợp lệ</figcaption>
+</figure>
+<p>Nói cách khác, có hai thời điểm quan trọng ở đây:</p>
+<ul>
+<li>Khi <code>s</code> đi <em>vào</em> scope, nó hợp lệ.</li>
+<li>Nó vẫn hợp lệ cho đến khi <em>ra khỏi</em> scope.</li>
+</ul>
+<p>Đến đây, mối quan hệ giữa scope và thời điểm biến hợp lệ
+tương tự như ở các ngôn ngữ lập trình khác. Giờ ta sẽ xây dựng tiếp trên
+hiểu biết này bằng cách giới thiệu kiểu <code>String</code>.</p>
+<h3 id="the-string-type"><a class="header" href="#the-string-type">Kiểu <code>String</code></a></h3>
+<p>Để minh họa các quy tắc ownership, ta cần một kiểu dữ liệu phức tạp
+hơn những kiểu đã trình bày trong mục <a href="ch03-02-data-types.html#data-types">“Kiểu dữ liệu”</a><!-- ignore -->
+của Chương 3. Các kiểu đã trình bày trước đây có kích thước đã biết, có thể được lưu
+trên stack và pop khỏi stack khi scope của chúng kết thúc, và có thể được
+sao chép nhanh chóng, dễ dàng để tạo một instance mới, độc lập nếu một
+phần code khác cần dùng cùng giá trị trong một scope khác. Nhưng ta muốn
+xem xét dữ liệu được lưu trên heap và tìm hiểu cách Rust biết khi nào cần
+dọn dẹp dữ liệu đó, và kiểu <code>String</code> là một ví dụ tuyệt vời.</p>
+<p>Ta sẽ tập trung vào những phần của <code>String</code> liên quan đến ownership. Các
+khía cạnh này cũng áp dụng cho những kiểu dữ liệu phức tạp khác, dù chúng do
+thư viện chuẩn cung cấp hay do bạn tạo ra. Ta sẽ bàn về các khía cạnh không liên quan đến ownership của
+<code>String</code> trong <a href="ch08-02-strings.html">Chương 8</a><!-- ignore -->.</p>
+<p>Ta đã thấy string literal, trong đó giá trị chuỗi được hardcode vào
+chương trình. String literal tiện lợi, nhưng chúng không phù hợp với mọi
+tình huống mà ta muốn dùng văn bản. Một lý do là chúng
+immutable. Lý do khác là không phải giá trị chuỗi nào cũng biết được lúc ta viết
+code: Ví dụ, nếu ta muốn nhận dữ liệu người dùng nhập và lưu lại thì sao? Chính
+cho những tình huống này mà Rust có kiểu <code>String</code>. Kiểu này quản lý
+dữ liệu được cấp phát trên heap và nhờ đó lưu được một lượng văn bản mà
+ta chưa biết tại thời điểm biên dịch. Bạn có thể tạo một <code>String</code> từ một string
+literal bằng hàm <code>from</code>, như sau:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s = String::from("hello");
+<span class="boring">}</span></code></pre>
+<p>Toán tử hai dấu hai chấm <code>::</code> cho phép ta đặt hàm <code>from</code> cụ thể này
+vào namespace của kiểu <code>String</code> thay vì phải dùng một cái tên kiểu như
+<code>string_from</code>. Ta sẽ bàn thêm về cú pháp này trong mục <a href="ch05-03-method-syntax.html#methods">“Method”</a><!--
+ignore --> của Chương 5, và khi nói về namespace với
+module trong <a href="ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html">“Path để tham chiếu tới một item trong module
+tree”</a><!-- ignore --> ở Chương 7.</p>
+<p>Loại chuỗi này <em>có thể</em> được thay đổi:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut s = String::from("hello");
+
+    s.push_str(", world!"); // push_str() appends a literal to a String
+
+    println!("{s}"); // this will print `hello, world!`
+<span class="boring">}</span></code></pre>
+<p>Vậy khác biệt ở đây là gì? Tại sao <code>String</code> thay đổi được còn literal
+thì không? Khác biệt nằm ở cách hai kiểu này làm việc với bộ nhớ.</p>
+<h3 id="memory-and-allocation"><a class="header" href="#memory-and-allocation">Bộ nhớ và cấp phát</a></h3>
+<p>Với string literal, ta biết nội dung tại thời điểm biên dịch, nên
+văn bản được hardcode trực tiếp vào file thực thi cuối cùng. Đó là lý do string
+literal nhanh và hiệu quả. Nhưng những tính chất này chỉ có được nhờ tính immutable
+của string literal. Tiếc là ta không thể đặt một khối bộ nhớ vào
+file nhị phân cho mỗi đoạn văn bản có kích thước chưa biết tại thời điểm biên dịch và
+có thể thay đổi kích thước trong lúc chương trình chạy.</p>
+<p>Với kiểu <code>String</code>, để hỗ trợ một đoạn văn bản mutable, có thể tăng kích thước,
+ta cần cấp phát trên heap một lượng bộ nhớ, chưa biết tại thời điểm biên dịch,
+để chứa nội dung. Điều này có nghĩa là:</p>
+<ul>
+<li>Bộ nhớ phải được yêu cầu từ memory allocator lúc runtime.</li>
+<li>Ta cần một cách trả bộ nhớ này lại cho allocator khi đã dùng xong
+<code>String</code>.</li>
+</ul>
+<p>Phần thứ nhất do ta thực hiện: Khi ta gọi <code>String::from</code>, phần cài đặt của nó
+yêu cầu lượng bộ nhớ cần thiết. Điều này gần như phổ biến ở mọi ngôn ngữ
+lập trình.</p>
+<p>Tuy nhiên, phần thứ hai thì khác. Ở các ngôn ngữ có <em>garbage collector
+(GC)</em>, GC theo dõi và dọn dẹp vùng bộ nhớ không còn được dùng
+nữa, và ta không cần nghĩ về việc đó. Ở hầu hết ngôn ngữ không có GC,
+trách nhiệm của ta là xác định khi nào bộ nhớ không còn được dùng và
+gọi code để giải phóng nó một cách tường minh, giống như ta đã làm khi yêu cầu nó. Làm việc này
+cho đúng từ trước đến nay vẫn là một bài toán lập trình khó. Nếu quên,
+ta sẽ lãng phí bộ nhớ. Nếu làm quá sớm, ta sẽ có một biến không hợp lệ. Nếu
+làm hai lần, đó cũng là bug. Ta cần ghép đúng một lần <code>allocate</code> với
+đúng một lần <code>free</code>.</p>
+<p>Rust đi theo một con đường khác: Bộ nhớ được tự động trả lại ngay khi
+biến sở hữu nó ra khỏi scope. Đây là một phiên bản của ví dụ về scope
+ở Listing 4-1, dùng <code>String</code> thay cho string literal:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    {
+        let s = String::from("hello"); // s is valid from this point forward
+
+        // do stuff with s
+    }                                  // this scope is now over, and s is no
+                                       // longer valid
+<span class="boring">}</span></code></pre>
+<p>Có một thời điểm tự nhiên để ta trả lại cho allocator phần bộ nhớ mà <code>String</code>
+cần: khi <code>s</code> ra khỏi scope. Khi một biến ra khỏi
+scope, Rust gọi giúp ta một hàm đặc biệt. Hàm này tên là
+<code>drop</code>, và đó là nơi tác giả của <code>String</code> có thể đặt
+đoạn code trả lại bộ nhớ. Rust tự động gọi <code>drop</code> tại dấu ngoặc nhọn
+đóng.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Trong C++, mẫu giải phóng tài nguyên ở cuối lifetime của một item
+đôi khi được gọi là <em>Resource Acquisition Is Initialization (RAII)</em>.
+Hàm <code>drop</code> trong Rust sẽ quen thuộc với bạn nếu bạn đã dùng các mẫu
+RAII.</p>
+</section>
+<p>Mẫu này có tác động sâu sắc đến cách viết code Rust. Lúc này nó có vẻ
+đơn giản, nhưng hành vi của code có thể gây bất ngờ trong những tình huống
+phức tạp hơn, khi ta muốn nhiều biến cùng dùng dữ liệu
+đã cấp phát trên heap. Hãy cùng tìm hiểu một vài tình huống như vậy.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ways-variables-and-data-interact-move"></a></p>
+<h4 id="variables-and-data-interacting-with-move"><a class="header" href="#variables-and-data-interacting-with-move">Biến và dữ liệu tương tác qua move</a></h4>
+<p>Trong Rust, nhiều biến có thể tương tác với cùng một dữ liệu theo những cách khác nhau.
+Listing 4-2 trình bày một ví dụ dùng số nguyên.</p>
+<figure class="listing" id="listing-4-2">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = 5;
+    let y = x;
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-4-2">Listing 4-2</a>: Gán giá trị số nguyên của biến <code>x</code> cho <code>y</code></figcaption>
+</figure>
+<p>Ta có lẽ đoán được đoạn này làm gì: “Bind giá trị <code>5</code> vào <code>x</code>; rồi tạo
+một bản sao của giá trị trong <code>x</code> và bind nó vào <code>y</code>.” Giờ ta có hai biến, <code>x</code>
+và <code>y</code>, và cả hai đều bằng <code>5</code>. Đúng là điều này đang diễn ra, vì số nguyên
+là giá trị đơn giản có kích thước cố định, đã biết, và hai giá trị <code>5</code> này được push
+vào stack.</p>
+<p>Giờ hãy xem phiên bản dùng <code>String</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let s1 = String::from("hello");
+    let s2 = s1;
+<span class="boring">}</span></code></pre>
+<p>Trông rất giống nhau, nên ta có thể cho rằng cách nó hoạt động cũng sẽ
+giống: Tức là dòng thứ hai sẽ tạo một bản sao của giá trị trong <code>s1</code> và bind
+nó vào <code>s2</code>. Nhưng điều xảy ra không hẳn như vậy.</p>
+<p>Hãy xem Hình 4-1 để thấy điều gì đang diễn ra với <code>String</code> ở bên
+dưới. Một <code>String</code> gồm ba phần, thể hiện ở bên trái: một pointer tới
+vùng bộ nhớ chứa nội dung của chuỗi, một length (độ dài) và một capacity (dung lượng).
+Nhóm dữ liệu này được lưu trên stack. Bên phải là vùng bộ nhớ trên
+heap chứa nội dung.</p>
+<p><img alt="Hai bảng: bảng thứ nhất chứa biểu diễn của s1 trên
+stack, gồm length (5), capacity (5) và một pointer tới giá trị
+đầu tiên trong bảng thứ hai. Bảng thứ hai chứa biểu diễn của
+dữ liệu chuỗi trên heap, theo từng byte." src="img/trpl04-01.svg" class="center" style="width: 50%;" /></p>
+<p><span class="caption">Hình 4-1: Biểu diễn trong bộ nhớ của một <code>String</code>
+chứa giá trị <code>"hello"</code> được bind vào <code>s1</code></span></p>
+<p>Length là lượng bộ nhớ, tính bằng byte, mà nội dung của <code>String</code>
+hiện đang dùng. Capacity là tổng lượng bộ nhớ, tính bằng byte, mà
+<code>String</code> đã nhận từ allocator. Sự khác nhau giữa length và
+capacity là quan trọng, nhưng không phải trong ngữ cảnh này, nên lúc này có thể bỏ qua
+capacity.</p>
+<p>Khi ta gán <code>s1</code> cho <code>s2</code>, dữ liệu của <code>String</code> được sao chép, nghĩa là ta sao chép
+pointer, length và capacity nằm trên stack. Ta không sao chép
+dữ liệu trên heap mà pointer trỏ tới. Nói cách khác, biểu diễn
+dữ liệu trong bộ nhớ trông như Hình 4-2.</p>
+<p><img alt="Ba bảng: bảng s1 và s2 lần lượt biểu diễn hai chuỗi đó trên
+stack, và cả hai cùng trỏ tới một dữ liệu chuỗi trên heap." src="img/trpl04-02.svg" class="center" style="width: 50%;" /></p>
+<p><span class="caption">Hình 4-2: Biểu diễn trong bộ nhớ của biến
+<code>s2</code>, có bản sao pointer, length và capacity của <code>s1</code></span></p>
+<p>Biểu diễn đó <em>không</em> giống Hình 4-3, là hình ảnh bộ nhớ
+nếu Rust sao chép cả dữ liệu trên heap. Nếu Rust làm vậy,
+phép toán <code>s2 = s1</code> có thể rất tốn kém về hiệu năng runtime nếu
+dữ liệu trên heap lớn.</p>
+<p><img alt="Bốn bảng: hai bảng biểu diễn dữ liệu stack của s1 và s2,
+mỗi bảng trỏ tới bản sao dữ liệu chuỗi riêng của nó trên heap." src="img/trpl04-03.svg" class="center" style="width: 50%;" /></p>
+<p><span class="caption">Hình 4-3: Một khả năng khác cho những gì <code>s2 = s1</code> có thể
+làm nếu Rust sao chép cả dữ liệu trên heap</span></p>
+<p>Ở trên, ta đã nói rằng khi một biến ra khỏi scope, Rust tự động
+gọi hàm <code>drop</code> và dọn dẹp bộ nhớ heap của biến đó. Nhưng
+Hình 4-2 cho thấy cả hai pointer dữ liệu cùng trỏ tới một vị trí. Đây là một
+vấn đề: Khi <code>s2</code> và <code>s1</code> ra khỏi scope, cả hai sẽ cố giải phóng
+cùng một vùng bộ nhớ. Đây gọi là lỗi <em>double free</em> và là một trong những bug
+an toàn bộ nhớ ta đã nhắc đến trước đó. Giải phóng bộ nhớ hai lần có thể dẫn đến hỏng
+bộ nhớ, và từ đó có thể dẫn đến lỗ hổng bảo mật.</p>
+<p>Để bảo đảm an toàn bộ nhớ, sau dòng <code>let s2 = s1;</code>, Rust coi <code>s1</code>
+không còn hợp lệ nữa. Do đó, Rust không cần giải phóng gì khi <code>s1</code> ra
+khỏi scope. Hãy xem điều gì xảy ra khi bạn cố dùng <code>s1</code> sau khi <code>s2</code> được
+tạo; nó sẽ không chạy:</p>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let s1 = String::from("hello");
+    let s2 = s1;
+
+    println!("{s1}, world!");
+<span class="boring">}</span></code></pre>
+<p>Bạn sẽ nhận một lỗi như sau vì Rust ngăn bạn dùng
+reference đã bị vô hiệu hóa:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling ownership v0.1.0 (file:///projects/ownership)
+error[E0382]: borrow of moved value: `s1`
+ --&gt; src/main.rs:5:16
+  |
+2 |     let s1 = String::from("hello");
+  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait
+3 |     let s2 = s1;
+  |              -- value moved here
+4 |
+5 |     println!("{s1}, world!");
+  |                ^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let s2 = s1.clone();
+  |                ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `ownership` (bin "ownership") due to 1 previous error
+</code></pre>
+<p>Nếu bạn từng nghe các thuật ngữ <em>shallow copy</em> và <em>deep copy</em> khi làm việc với
+các ngôn ngữ khác, thì khái niệm sao chép pointer, length và capacity
+mà không sao chép dữ liệu có lẽ nghe giống như tạo một shallow copy. Nhưng
+vì Rust còn vô hiệu hóa biến thứ nhất, nên thay vì gọi là
+shallow copy, nó được gọi là <em>move</em>. Trong ví dụ này, ta nói rằng <code>s1</code>
+đã được <em>move</em> vào <code>s2</code>. Vậy điều thực sự xảy ra được thể hiện ở Hình 4-4.</p>
+<p><img alt="Ba bảng: bảng s1 và s2 lần lượt biểu diễn hai chuỗi đó trên
+stack, và cả hai cùng trỏ tới một dữ liệu chuỗi trên heap.
+Bảng s1 bị làm mờ vì s1 không còn hợp lệ; chỉ s2 mới có thể được dùng để
+truy cập dữ liệu trên heap." src="img/trpl04-04.svg" class="center" style="width:
+50%;" /></p>
+<p><span class="caption">Hình 4-4: Biểu diễn trong bộ nhớ sau khi <code>s1</code>
+bị vô hiệu hóa</span></p>
+<p>Vậy là vấn đề được giải quyết! Chỉ còn <code>s2</code> hợp lệ, nên khi nó ra khỏi scope, chỉ mình
+nó giải phóng bộ nhớ, và thế là xong.</p>
+<p>Ngoài ra, điều này còn hàm ý một lựa chọn thiết kế: Rust sẽ không bao giờ
+tự động tạo bản sao “deep” của dữ liệu. Do đó, mọi thao tác sao chép <em>tự động</em>
+đều có thể coi là không tốn kém về hiệu năng runtime.</p>
+<h4 id="scope-and-assignment"><a class="header" href="#scope-and-assignment">Scope và phép gán</a></h4>
+<p>Điều ngược lại cũng đúng với mối quan hệ giữa scope, ownership và
+việc bộ nhớ được giải phóng qua hàm <code>drop</code>. Khi bạn gán một giá trị hoàn toàn
+mới cho một biến đã có, Rust sẽ gọi <code>drop</code> và giải phóng bộ nhớ của giá trị
+ban đầu ngay lập tức. Ví dụ, xét đoạn code sau:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut s = String::from("hello");
+    s = String::from("ahoy");
+
+    println!("{s}, world!");
+<span class="boring">}</span></code></pre>
+<p>Ban đầu ta khai báo biến <code>s</code> và bind nó với một <code>String</code> có giá trị
+<code>"hello"</code>. Sau đó, ta lập tức tạo một <code>String</code> mới có giá trị <code>"ahoy"</code>
+và gán nó cho <code>s</code>. Lúc này, không còn gì tham chiếu tới giá trị ban đầu
+trên heap nữa. Hình 4-5 minh họa dữ liệu trên stack và heap lúc này:</p>
+<p><img alt="Một bảng biểu diễn giá trị chuỗi trên stack, trỏ tới
+mẩu dữ liệu chuỗi thứ hai (ahoy) trên heap, còn dữ liệu chuỗi ban đầu
+(hello) bị làm mờ vì không còn truy cập được nữa." src="img/trpl04-05.svg" class="center" style="width: 50%;" /></p>
+<p><span class="caption">Hình 4-5: Biểu diễn trong bộ nhớ sau khi giá trị
+ban đầu bị thay thế hoàn toàn</span></p>
+<p>Chuỗi ban đầu vì thế lập tức ra khỏi scope. Rust sẽ chạy hàm <code>drop</code>
+trên nó và bộ nhớ của nó được giải phóng ngay. Khi ta in giá trị
+ở cuối, nó sẽ là <code>"ahoy, world!"</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ways-variables-and-data-interact-clone"></a></p>
+<h4 id="variables-and-data-interacting-with-clone"><a class="header" href="#variables-and-data-interacting-with-clone">Biến và dữ liệu tương tác qua clone</a></h4>
+<p>Nếu ta <em>thực sự</em> muốn deep copy dữ liệu trên heap của <code>String</code>, chứ không chỉ
+dữ liệu trên stack, ta có thể dùng một method thông dụng tên là <code>clone</code>. Ta sẽ bàn về cú pháp
+method ở Chương 5, nhưng vì method là tính năng phổ biến ở nhiều
+ngôn ngữ lập trình, có lẽ bạn đã gặp chúng rồi.</p>
+<p>Đây là ví dụ về method <code>clone</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let s1 = String::from("hello");
+    let s2 = s1.clone();
+
+    println!("s1 = {s1}, s2 = {s2}");
+<span class="boring">}</span></code></pre>
+<p>Đoạn này chạy tốt và tạo ra một cách tường minh hành vi ở Hình 4-3,
+trong đó dữ liệu trên heap <em>có</em> được sao chép.</p>
+<p>Khi thấy một lời gọi <code>clone</code>, bạn biết rằng có một đoạn code tùy ý nào đó đang được
+thực thi và đoạn code đó có thể tốn kém. Đó là một dấu hiệu trực quan cho thấy có điều gì đó
+khác thường đang diễn ra.</p>
+<h4 id="stack-only-data-copy"><a class="header" href="#stack-only-data-copy">Dữ liệu chỉ nằm trên stack: Copy</a></h4>
+<p>Còn một điểm nữa ta chưa nói tới. Đoạn code dùng
+số nguyên sau đây, mà một phần đã được trình bày ở Listing 4-2, chạy được và hợp lệ:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = 5;
+    let y = x;
+
+    println!("x = {x}, y = {y}");
+<span class="boring">}</span></code></pre>
+<p>Nhưng đoạn code này có vẻ mâu thuẫn với điều ta vừa học: Ta không gọi
+<code>clone</code>, vậy mà <code>x</code> vẫn hợp lệ và không bị move vào <code>y</code>.</p>
+<p>Lý do là những kiểu như số nguyên, có kích thước đã biết tại thời điểm biên
+dịch, được lưu hoàn toàn trên stack, nên việc tạo bản sao của giá trị thực
+rất nhanh. Điều đó có nghĩa là không có lý do gì để ta ngăn <code>x</code>
+hợp lệ sau khi tạo biến <code>y</code>. Nói cách khác, ở đây không có khác biệt
+giữa deep copy và shallow copy, nên gọi <code>clone</code> sẽ không làm gì
+khác so với shallow copy thông thường, và ta có thể bỏ nó đi.</p>
+<p>Rust có một annotation đặc biệt gọi là trait <code>Copy</code> mà ta có thể đặt lên
+những kiểu được lưu trên stack, như số nguyên (ta sẽ nói thêm về
+trait trong <a href="ch10-02-traits.html">Chương 10</a><!-- ignore -->). Nếu một kiểu implement trait
+<code>Copy</code>, các biến dùng nó không bị move mà được sao chép một cách đơn giản,
+khiến chúng vẫn hợp lệ sau khi gán cho biến khác.</p>
+<p>Rust sẽ không cho ta gắn <code>Copy</code> cho một kiểu nếu kiểu đó, hoặc bất kỳ phần nào của nó,
+đã implement trait <code>Drop</code>. Nếu kiểu đó cần một việc đặc biệt xảy ra
+khi giá trị ra khỏi scope mà ta lại thêm annotation <code>Copy</code> cho nó,
+ta sẽ nhận lỗi lúc biên dịch. Để biết cách thêm annotation <code>Copy</code>
+vào kiểu của bạn nhằm implement trait này, xem <a href="appendix-03-derivable-traits.html">“Derivable
+Trait”</a><!-- ignore --> ở Phụ lục C.</p>
+<p>Vậy những kiểu nào implement trait <code>Copy</code>? Bạn có thể xem tài liệu của
+kiểu cụ thể cho chắc, nhưng theo quy tắc chung, bất kỳ nhóm giá trị scalar
+đơn giản nào cũng có thể implement <code>Copy</code>, còn những gì cần cấp phát hoặc là một
+dạng tài nguyên nào đó thì không thể implement <code>Copy</code>. Đây là một số kiểu
+implement <code>Copy</code>:</p>
+<ul>
+<li>Tất cả các kiểu số nguyên, chẳng hạn <code>u32</code>.</li>
+<li>Kiểu Boolean, <code>bool</code>, với các giá trị <code>true</code> và <code>false</code>.</li>
+<li>Tất cả các kiểu dấu phẩy động, chẳng hạn <code>f64</code>.</li>
+<li>Kiểu ký tự, <code>char</code>.</li>
+<li>Tuple, nếu chúng chỉ chứa các kiểu cũng implement <code>Copy</code>. Ví dụ,
+<code>(i32, i32)</code> implement <code>Copy</code>, nhưng <code>(i32, String)</code> thì không.</li>
+</ul>
+<h3 id="ownership-and-functions"><a class="header" href="#ownership-and-functions">Ownership và hàm</a></h3>
+<p>Cơ chế truyền một giá trị vào hàm tương tự như khi
+gán một giá trị cho biến. Truyền một biến vào hàm sẽ move hoặc
+copy, giống như phép gán. Listing 4-3 có một ví dụ với vài chú thích
+chỉ ra nơi các biến đi vào và ra khỏi scope.</p>
+<figure class="listing" id="listing-4-3">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let s = String::from("hello");  // s comes into scope
+
+    takes_ownership(s);             // s's value moves into the function...
+                                    // ... and so is no longer valid here
+
+    let x = 5;                      // x comes into scope
+
+    makes_copy(x);                  // Because i32 implements the Copy trait,
+                                    // x does NOT move into the function,
+                                    // so it's okay to use x afterward.
+
+} // Here, x goes out of scope, then s. However, because s's value was moved,
+  // nothing special happens.
+
+fn takes_ownership(some_string: String) { // some_string comes into scope
+    println!("{some_string}");
+} // Here, some_string goes out of scope and `drop` is called. The backing
+  // memory is freed.
+
+fn makes_copy(some_integer: i32) { // some_integer comes into scope
+    println!("{some_integer}");
+} // Here, some_integer goes out of scope. Nothing special happens.</code></pre>
+<figcaption><a href="#listing-4-3">Listing 4-3</a>: Các hàm với chú thích về ownership và scope</figcaption>
+</figure>
+<p>Nếu ta cố dùng <code>s</code> sau lời gọi <code>takes_ownership</code>, Rust sẽ báo
+lỗi lúc biên dịch. Những kiểm tra tĩnh này bảo vệ ta khỏi sai sót. Hãy thử thêm
+code vào <code>main</code> có dùng <code>s</code> và <code>x</code> để xem bạn có thể dùng chúng ở đâu và ở đâu
+các quy tắc ownership ngăn bạn làm vậy.</p>
+<h3 id="return-values-and-scope"><a class="header" href="#return-values-and-scope">Giá trị trả về và scope</a></h3>
+<p>Trả về giá trị cũng có thể chuyển giao ownership. Listing 4-4 trình bày ví dụ về một
+hàm trả về một giá trị nào đó, với các chú thích tương tự như ở Listing
+4-3.</p>
+<figure class="listing" id="listing-4-4">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let s1 = gives_ownership();        // gives_ownership moves its return
+                                       // value into s1
+
+    let s2 = String::from("hello");    // s2 comes into scope
+
+    let s3 = takes_and_gives_back(s2); // s2 is moved into
+                                       // takes_and_gives_back, which also
+                                       // moves its return value into s3
+} // Here, s3 goes out of scope and is dropped. s2 was moved, so nothing
+  // happens. s1 goes out of scope and is dropped.
+
+fn gives_ownership() -&gt; String {       // gives_ownership will move its
+                                       // return value into the function
+                                       // that calls it
+
+    let some_string = String::from("yours"); // some_string comes into scope
+
+    some_string                        // some_string is returned and
+                                       // moves out to the calling
+                                       // function
+}
+
+// This function takes a String and returns a String.
+fn takes_and_gives_back(a_string: String) -&gt; String {
+    // a_string comes into
+    // scope
+
+    a_string  // a_string is returned and moves out to the calling function
+}</code></pre>
+<figcaption><a href="#listing-4-4">Listing 4-4</a>: Chuyển giao ownership của giá trị trả về</figcaption>
+</figure>
+<p>Ownership của một biến lần nào cũng theo cùng một mẫu: Gán một
+giá trị cho biến khác sẽ move nó. Khi một biến có chứa dữ liệu trên
+heap ra khỏi scope, giá trị sẽ được <code>drop</code> dọn dẹp, trừ khi ownership
+của dữ liệu đã được move sang biến khác.</p>
+<p>Dù cách này chạy được, việc nhận ownership rồi trả lại ownership ở mọi
+hàm hơi tẻ nhạt. Nếu ta muốn cho một hàm dùng một giá trị nhưng
+không lấy ownership thì sao? Khá phiền khi bất cứ thứ gì ta truyền vào cũng phải
+được truyền trả lại nếu ta muốn dùng tiếp, bên cạnh những dữ liệu sinh ra
+từ thân hàm mà ta có thể cũng muốn trả về.</p>
+<p>Rust có cho phép ta trả về nhiều giá trị bằng tuple, như trong Listing 4-5.</p>
+<figure class="listing" id="listing-4-5">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let s1 = String::from("hello");
+
+    let (s2, len) = calculate_length(s1);
+
+    println!("The length of '{s2}' is {len}.");
+}
+
+fn calculate_length(s: String) -&gt; (String, usize) {
+    let length = s.len(); // len() returns the length of a String
+
+    (s, length)
+}</code></pre>
+<figcaption><a href="#listing-4-5">Listing 4-5</a>: Trả lại ownership của tham số</figcaption>
+</figure>
+<p>Nhưng như vậy quá rườm rà và tốn công cho một khái niệm lẽ ra phải
+thông dụng. May cho chúng ta, Rust có một tính năng để dùng một giá trị mà không
+chuyển giao ownership: reference.</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch04-00-understanding-ownership.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch04-02-references-and-borrowing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch04-00-understanding-ownership.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch04-02-references-and-borrowing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

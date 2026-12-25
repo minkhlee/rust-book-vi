@@ -1,0 +1,821 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Closure - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="closures-anonymous-functions-that-can-capture-their-environment"></a>
+<a id="closures-anonymous-functions-that-capture-their-environment"></a></p>
+<h2 id="closures"><a class="header" href="#closures">Closure</a></h2>
+<p>Closure trong Rust là các hàm ẩn danh bạn có thể lưu vào biến hoặc truyền làm
+đối số cho hàm khác. Bạn có thể tạo closure ở một nơi rồi
+gọi closure ở nơi khác để đánh giá nó trong ngữ cảnh khác. Khác với
+hàm, closure có thể capture giá trị từ scope nơi chúng được định nghĩa.
+Ta sẽ minh họa các tính năng này của closure cho phép tái sử dụng code và tùy biến
+hành vi thế nào.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="creating-an-abstraction-of-behavior-with-closures"></a>
+<a id="refactoring-using-functions"></a>
+<a id="refactoring-with-closures-to-store-code"></a>
+<a id="capturing-the-environment-with-closures"></a></p>
+<h3 id="capturing-the-environment"><a class="header" href="#capturing-the-environment">Capture môi trường</a></h3>
+<p>Trước tiên ta xem cách dùng closure để capture giá trị từ
+môi trường nơi chúng được định nghĩa để dùng sau. Kịch bản như sau: Thỉnh
+thoảng, công ty áo thun của ta tặng một chiếc áo độc quyền, phiên bản giới hạn cho
+một người trong danh sách thư như một hình thức khuyến mãi. Người trong danh sách thư có thể
+tùy chọn thêm màu yêu thích vào hồ sơ. Nếu người được chọn
+tặng áo đã đặt màu yêu thích, họ nhận áo màu đó. Nếu
+người đó chưa chỉ định màu yêu thích, họ nhận màu mà công ty
+hiện có nhiều nhất.</p>
+<p>Có nhiều cách cài đặt việc này. Với ví dụ này, ta sẽ dùng một
+enum tên <code>ShirtColor</code> có các variant <code>Red</code> và <code>Blue</code> (giới hạn
+số màu cho đơn giản). Ta biểu diễn kho hàng của
+công ty bằng struct <code>Inventory</code> có field tên <code>shirts</code>
+chứa một <code>Vec&lt;ShirtColor&gt;</code> biểu diễn các màu áo hiện còn trong kho.
+Method <code>giveaway</code> định nghĩa trên <code>Inventory</code> nhận màu áo ưa thích (tùy chọn)
+của người thắng áo miễn phí, và trả về màu áo
+người đó sẽ nhận. Thiết lập này có trong Listing 13-1.</p>
+<figure class="listing" id="listing-13-1">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust noplayground">#[derive(Debug, PartialEq, Copy, Clone)]
+enum ShirtColor {
+    Red,
+    Blue,
+}
+
+struct Inventory {
+    shirts: Vec&lt;ShirtColor&gt;,
+}
+
+impl Inventory {
+    fn giveaway(&amp;self, user_preference: Option&lt;ShirtColor&gt;) -&gt; ShirtColor {
+        user_preference.unwrap_or_else(|| self.most_stocked())
+    }
+
+    fn most_stocked(&amp;self) -&gt; ShirtColor {
+        let mut num_red = 0;
+        let mut num_blue = 0;
+
+        for color in &amp;self.shirts {
+            match color {
+                ShirtColor::Red =&gt; num_red += 1,
+                ShirtColor::Blue =&gt; num_blue += 1,
+            }
+        }
+        if num_red &gt; num_blue {
+            ShirtColor::Red
+        } else {
+            ShirtColor::Blue
+        }
+    }
+}
+
+fn main() {
+    let store = Inventory {
+        shirts: vec![ShirtColor::Blue, ShirtColor::Red, ShirtColor::Blue],
+    };
+
+    let user_pref1 = Some(ShirtColor::Red);
+    let giveaway1 = store.giveaway(user_pref1);
+    println!(
+        "The user with preference {:?} gets {:?}",
+        user_pref1, giveaway1
+    );
+
+    let user_pref2 = None;
+    let giveaway2 = store.giveaway(user_pref2);
+    println!(
+        "The user with preference {:?} gets {:?}",
+        user_pref2, giveaway2
+    );
+}</code></pre>
+<figcaption><a href="#listing-13-1">Listing 13-1</a>: Tình huống tặng áo của công ty áo thun</figcaption>
+</figure>
+<p><code>store</code> định nghĩa trong <code>main</code> còn hai áo xanh và một áo đỏ
+để phát cho đợt khuyến mãi phiên bản giới hạn này. Ta gọi method <code>giveaway</code>
+cho một người dùng thích áo đỏ và một người dùng không có sở thích nào.</p>
+<p>Một lần nữa, code này có thể cài đặt theo nhiều cách, và ở đây, để tập trung vào
+closure, ta chỉ dùng các khái niệm bạn đã học, trừ thân của
+method <code>giveaway</code> có dùng closure. Trong method <code>giveaway</code>, ta nhận
+sở thích của người dùng dưới dạng tham số kiểu <code>Option&lt;ShirtColor&gt;</code> và gọi
+method <code>unwrap_or_else</code> trên <code>user_preference</code>. <a href="../std/option/enum.Option.html#method.unwrap_or_else">Method <code>unwrap_or_else</code> trên
+<code>Option&lt;T&gt;</code></a><!-- ignore --> do thư viện chuẩn định nghĩa.
+Nó nhận một đối số: một closure không có đối số nào, trả về một giá trị <code>T</code>
+(cùng kiểu được lưu trong variant <code>Some</code> của <code>Option&lt;T&gt;</code>, ở đây là
+<code>ShirtColor</code>). Nếu <code>Option&lt;T&gt;</code> là variant <code>Some</code>, <code>unwrap_or_else</code>
+trả về giá trị bên trong <code>Some</code>. Nếu <code>Option&lt;T&gt;</code> là variant <code>None</code>,
+<code>unwrap_or_else</code> gọi closure và trả về giá trị do
+closure trả về.</p>
+<p>Ta chỉ định biểu thức closure <code>|| self.most_stocked()</code> làm đối số cho
+<code>unwrap_or_else</code>. Đây là một closure không nhận tham số nào (nếu
+closure có tham số, chúng sẽ xuất hiện giữa hai dấu sổ dọc).
+Thân closure gọi <code>self.most_stocked()</code>. Ta định nghĩa closure
+ở đây, và phần cài đặt của <code>unwrap_or_else</code> sẽ đánh giá closure
+sau nếu cần kết quả.</p>
+<p>Chạy code này in ra như sau:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling shirt-company v0.1.0 (file:///projects/shirt-company)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running `target/debug/shirt-company`
+The user with preference Some(Red) gets Red
+The user with preference None gets Blue
+</code></pre>
+<p>Một điểm thú vị ở đây là ta đã truyền một closure gọi
+<code>self.most_stocked()</code> trên instance <code>Inventory</code> hiện tại. Thư viện chuẩn
+không cần biết gì về các kiểu <code>Inventory</code> hay <code>ShirtColor</code> ta
+định nghĩa, hay logic ta muốn dùng trong kịch bản này. Closure capture một
+immutable reference tới instance <code>Inventory</code> <code>self</code> và truyền nó cùng
+code ta chỉ định cho method <code>unwrap_or_else</code>. Hàm thì ngược lại,
+không thể capture môi trường theo cách này.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="closure-type-inference-and-annotation"></a></p>
+<h3 id="inferring-and-annotating-closure-types"><a class="header" href="#inferring-and-annotating-closure-types">Suy luận và chú thích kiểu cho closure</a></h3>
+<p>Còn nhiều khác biệt nữa giữa hàm và closure. Closure
+thường không yêu cầu bạn chú thích kiểu của tham số hay giá trị trả về
+như hàm <code>fn</code>. Chú thích kiểu là bắt buộc trên hàm vì
+kiểu là một phần của interface tường minh lộ ra cho người dùng. Định nghĩa
+interface này chặt chẽ là quan trọng để đảm bảo mọi người thống nhất về kiểu
+giá trị mà hàm dùng và trả về. Closure thì ngược lại, không được dùng
+trong một interface lộ ra như vậy: Chúng được lưu trong biến, và được
+dùng mà không đặt tên hay lộ ra cho người dùng thư viện của ta.</p>
+<p>Closure thường ngắn và chỉ liên quan trong một ngữ cảnh hẹp chứ không
+phải trong bất kỳ kịch bản tùy ý nào. Trong những ngữ cảnh giới hạn này, trình biên dịch có thể
+suy luận kiểu của tham số và kiểu trả về, tương tự cách nó
+suy luận kiểu của hầu hết biến (có những trường hợp hiếm trình biên dịch
+cũng cần chú thích kiểu cho closure).</p>
+<p>Như với biến, ta có thể thêm chú thích kiểu nếu muốn tăng
+sự tường minh và rõ ràng, với cái giá là dài dòng hơn mức thực sự
+cần thiết. Chú thích kiểu cho closure sẽ trông như định nghĩa
+trong Listing 13-2. Trong ví dụ này, ta định nghĩa một closure và lưu nó
+vào biến thay vì định nghĩa closure ngay tại chỗ truyền nó làm
+đối số, như đã làm trong Listing 13-1.</p>
+<figure class="listing" id="listing-13-2">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::thread;
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn generate_workout(intensity: u32, random_number: u32) {
+</span>    let expensive_closure = |num: u32| -&gt; u32 {
+        println!("calculating slowly...");
+        thread::sleep(Duration::from_secs(2));
+        num
+    };
+<span class="boring">
+</span><span class="boring">    if intensity &lt; 25 {
+</span><span class="boring">        println!("Today, do {} pushups!", expensive_closure(intensity));
+</span><span class="boring">        println!("Next, do {} situps!", expensive_closure(intensity));
+</span><span class="boring">    } else {
+</span><span class="boring">        if random_number == 3 {
+</span><span class="boring">            println!("Take a break today! Remember to stay hydrated!");
+</span><span class="boring">        } else {
+</span><span class="boring">            println!(
+</span><span class="boring">                "Today, run for {} minutes!",
+</span><span class="boring">                expensive_closure(intensity)
+</span><span class="boring">            );
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let simulated_user_specified_value = 10;
+</span><span class="boring">    let simulated_random_number = 7;
+</span><span class="boring">
+</span><span class="boring">    generate_workout(simulated_user_specified_value, simulated_random_number);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-13-2">Listing 13-2</a>: Thêm chú thích kiểu tùy chọn cho tham số và giá trị trả về trong closure</figcaption>
+</figure>
+<p>Khi thêm chú thích kiểu, cú pháp closure trông giống
+cú pháp hàm hơn. Ở đây, ta định nghĩa một hàm cộng 1 vào tham số của nó và
+một closure có cùng hành vi, để so sánh. Ta đã thêm vài khoảng trắng
+để căn các phần liên quan. Điều này minh họa cú pháp closure giống
+cú pháp hàm thế nào, trừ việc dùng dấu sổ dọc và lượng cú pháp
+tùy chọn:</p>
+<pre><code class="language-rust ignore">fn  add_one_v1   (x: u32) -&gt; u32 { x + 1 }
+let add_one_v2 = |x: u32| -&gt; u32 { x + 1 };
+let add_one_v3 = |x|             { x + 1 };
+let add_one_v4 = |x|               x + 1  ;</code></pre>
+<p>Dòng đầu là định nghĩa hàm và dòng thứ hai là định nghĩa closure
+chú thích đầy đủ. Ở dòng thứ ba, ta bỏ chú thích kiểu
+khỏi định nghĩa closure. Ở dòng thứ tư, ta bỏ cặp ngoặc nhọn,
+vốn tùy chọn vì thân closure chỉ có một biểu thức. Tất cả đều là
+định nghĩa hợp lệ, cho cùng hành vi khi được gọi. Các dòng
+<code>add_one_v3</code> và <code>add_one_v4</code> yêu cầu closure phải được đánh giá thì mới
+biên dịch được vì kiểu sẽ được suy luận từ cách dùng. Điều này
+tương tự <code>let v = Vec::new();</code> cần chú thích kiểu hoặc giá trị thuộc
+kiểu nào đó được chèn vào <code>Vec</code> để Rust suy luận được kiểu.</p>
+<p>Với định nghĩa closure, trình biên dịch sẽ suy luận một kiểu cụ thể cho mỗi
+tham số và cho giá trị trả về. Chẳng hạn, Listing 13-3 cho thấy
+định nghĩa một closure ngắn chỉ trả về giá trị nó nhận làm
+tham số. Closure này không hữu ích lắm ngoài mục đích của ví dụ
+này. Lưu ý rằng ta chưa thêm chú thích kiểu nào vào định nghĩa.
+Vì không có chú thích kiểu, ta có thể gọi closure với kiểu bất kỳ,
+như đã làm ở đây với <code>String</code> lần đầu. Nếu sau đó ta thử gọi
+<code>example_closure</code> với một số nguyên, ta sẽ nhận lỗi.</p>
+<figure class="listing" id="listing-13-3">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let example_closure = |x| x;
+
+    let s = example_closure(String::from("hello"));
+    let n = example_closure(5);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-13-3">Listing 13-3</a>: Thử gọi một closure có kiểu được suy luận với hai kiểu khác nhau</figcaption>
+</figure>
+<p>Trình biên dịch báo lỗi sau:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling closure-example v0.1.0 (file:///projects/closure-example)
+error[E0308]: mismatched types
+ --&gt; src/main.rs:5:29
+  |
+5 |     let n = example_closure(5);
+  |             --------------- ^ expected `String`, found integer
+  |             |
+  |             arguments to this function are incorrect
+  |
+note: expected because the closure was earlier called with an argument of type `String`
+ --&gt; src/main.rs:4:29
+  |
+4 |     let s = example_closure(String::from("hello"));
+  |             --------------- ^^^^^^^^^^^^^^^^^^^^^ expected because this argument is of type `String`
+  |             |
+  |             in this closure call
+note: closure parameter defined here
+ --&gt; src/main.rs:2:28
+  |
+2 |     let example_closure = |x| x;
+  |                            ^
+help: try using a conversion method
+  |
+5 |     let n = example_closure(5.to_string());
+  |                              ++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `closure-example` (bin "closure-example") due to 1 previous error
+</code></pre>
+<p>Lần đầu ta gọi <code>example_closure</code> với giá trị <code>String</code>, trình biên dịch
+suy luận kiểu của <code>x</code> và kiểu trả về của closure là <code>String</code>. Các
+kiểu đó sau đó bị khóa vào closure trong <code>example_closure</code>, và ta nhận lỗi
+kiểu khi thử dùng một kiểu khác với cùng closure.</p>
+<h3 id="capturing-references-or-moving-ownership"><a class="header" href="#capturing-references-or-moving-ownership">Capture reference hay move ownership</a></h3>
+<p>Closure có thể capture giá trị từ môi trường theo ba cách,
+tương ứng trực tiếp với ba cách một hàm có thể nhận tham số: mượn
+immutable, mượn mutable, và lấy ownership. Closure sẽ quyết định
+dùng cách nào dựa trên việc thân hàm làm gì với
+các giá trị được capture.</p>
+<p>Trong Listing 13-4, ta định nghĩa một closure capture một immutable reference tới
+vector tên <code>list</code> vì nó chỉ cần immutable reference để in
+giá trị.</p>
+<figure class="listing" id="listing-13-4">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let list = vec![1, 2, 3];
+    println!("Before defining closure: {list:?}");
+
+    let only_borrows = || println!("From closure: {list:?}");
+
+    println!("Before calling closure: {list:?}");
+    only_borrows();
+    println!("After calling closure: {list:?}");
+}</code></pre>
+<figcaption><a href="#listing-13-4">Listing 13-4</a>: Định nghĩa và gọi một closure capture immutable reference</figcaption>
+</figure>
+<p>Ví dụ này cũng minh họa rằng một biến có thể bind tới một định nghĩa closure,
+và sau đó ta có thể gọi closure bằng tên biến và cặp ngoặc đơn như
+thể tên biến là tên hàm.</p>
+<p>Vì ta có thể có nhiều immutable reference tới <code>list</code> cùng lúc,
+<code>list</code> vẫn truy cập được từ code trước định nghĩa closure, sau
+định nghĩa closure nhưng trước khi closure được gọi, và sau khi closure
+được gọi. Code này biên dịch, chạy, và in ra:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling closure-example v0.1.0 (file:///projects/closure-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running `target/debug/closure-example`
+Before defining closure: [1, 2, 3]
+Before calling closure: [1, 2, 3]
+From closure: [1, 2, 3]
+After calling closure: [1, 2, 3]
+</code></pre>
+<p>Tiếp theo, trong Listing 13-5, ta đổi thân closure để nó thêm một phần tử vào
+vector <code>list</code>. Closure giờ capture một mutable reference.</p>
+<figure class="listing" id="listing-13-5">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let mut list = vec![1, 2, 3];
+    println!("Before defining closure: {list:?}");
+
+    let mut borrows_mutably = || list.push(7);
+
+    borrows_mutably();
+    println!("After calling closure: {list:?}");
+}</code></pre>
+<figcaption><a href="#listing-13-5">Listing 13-5</a>: Định nghĩa và gọi một closure capture mutable reference</figcaption>
+</figure>
+<p>Code này biên dịch, chạy, và in ra:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling closure-example v0.1.0 (file:///projects/closure-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running `target/debug/closure-example`
+Before defining closure: [1, 2, 3]
+After calling closure: [1, 2, 3, 7]
+</code></pre>
+<p>Lưu ý rằng không còn <code>println!</code> giữa định nghĩa và lời gọi
+closure <code>borrows_mutably</code>: Khi <code>borrows_mutably</code> được định nghĩa, nó capture một
+mutable reference tới <code>list</code>. Ta không dùng lại closure sau khi closure
+được gọi, nên mutable borrow kết thúc. Giữa định nghĩa closure và
+lời gọi closure, không được phép có immutable borrow để in, vì không
+borrow nào khác được phép khi đang có mutable borrow. Hãy thử thêm một <code>println!</code>
+ở đó để xem bạn nhận thông báo lỗi gì!</p>
+<p>Nếu muốn buộc closure lấy ownership của các giá trị nó dùng trong
+môi trường dù thân closure không thực sự cần
+ownership, bạn có thể dùng từ khóa <code>move</code> trước danh sách tham số.</p>
+<p>Kỹ thuật này chủ yếu hữu ích khi truyền closure cho một thread mới để move
+dữ liệu sao cho thread mới sở hữu nó. Ta sẽ bàn chi tiết về thread và vì sao
+bạn muốn dùng chúng ở Chương 16 khi nói về
+concurrency, nhưng lúc này, hãy khám phá ngắn gọn việc spawn một thread mới bằng
+closure cần từ khóa <code>move</code>. Listing 13-6 là Listing 13-4 được sửa
+để in vector trong một thread mới thay vì trong main thread.</p>
+<figure class="listing" id="listing-13-6">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::thread;
+
+fn main() {
+    let list = vec![1, 2, 3];
+    println!("Before defining closure: {list:?}");
+
+    thread::spawn(move || println!("From thread: {list:?}"))
+        .join()
+        .unwrap();
+}</code></pre>
+<figcaption><a href="#listing-13-6">Listing 13-6</a>: Dùng <code>move</code> để buộc closure của thread lấy ownership của <code>list</code></figcaption>
+</figure>
+<p>Ta spawn một thread mới, đưa cho thread một closure để chạy làm đối số.
+Thân closure in ra list. Trong Listing 13-4, closure chỉ capture
+<code>list</code> bằng immutable reference vì đó là mức truy cập tối thiểu
+vào <code>list</code> cần để in nó. Trong ví dụ này, dù thân closure
+vẫn chỉ cần immutable reference, ta cần chỉ định rằng <code>list</code> phải
+được move vào closure bằng cách đặt từ khóa <code>move</code> ở đầu
+định nghĩa closure. Nếu main thread thực hiện thêm thao tác trước khi gọi
+<code>join</code> trên thread mới, thread mới có thể kết thúc trước khi phần còn lại của
+main thread kết thúc, hoặc main thread có thể kết thúc trước. Nếu main thread
+giữ ownership của <code>list</code> nhưng kết thúc trước thread mới và drop
+<code>list</code>, immutable reference trong thread sẽ không hợp lệ. Do đó,
+trình biên dịch yêu cầu <code>list</code> được move vào closure đưa cho thread mới
+để reference hợp lệ. Hãy thử bỏ từ khóa <code>move</code> hoặc dùng
+<code>list</code> trong main thread sau khi closure được định nghĩa để xem bạn nhận
+lỗi biên dịch gì!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="storing-closures-using-generic-parameters-and-the-fn-traits"></a>
+<a id="limitations-of-the-cacher-implementation"></a>
+<a id="moving-captured-values-out-of-the-closure-and-the-fn-traits"></a>
+<a id="moving-captured-values-out-of-closures-and-the-fn-traits"></a></p>
+<h3 id="moving-captured-values-out-of-closures"><a class="header" href="#moving-captured-values-out-of-closures">Move giá trị đã capture ra khỏi closure</a></h3>
+<p>Khi closure đã capture một reference hoặc capture ownership của một giá trị từ
+môi trường nơi closure được định nghĩa (do đó ảnh hưởng đến thứ gì, nếu có,
+được move <em>vào</em> closure), code trong thân closure xác định điều gì
+xảy ra với các reference hay giá trị khi closure được đánh giá sau này (do đó
+ảnh hưởng đến thứ gì, nếu có, được move <em>ra khỏi</em> closure).</p>
+<p>Thân closure có thể làm bất kỳ điều nào sau đây: Move một giá trị đã capture ra khỏi
+closure, mutate giá trị đã capture, không move cũng không mutate giá trị, hoặc
+ngay từ đầu không capture gì từ môi trường.</p>
+<p>Cách closure capture và xử lý giá trị từ môi trường ảnh hưởng đến
+việc closure cài đặt những trait nào, và trait là cách hàm và struct
+chỉ định chúng dùng được những loại closure nào. Closure sẽ tự động
+cài đặt một, hai, hoặc cả ba trait <code>Fn</code> sau, theo kiểu cộng dồn,
+tùy vào cách thân closure xử lý các giá trị:</p>
+<ul>
+<li><code>FnOnce</code> áp dụng cho closure gọi được một lần. Mọi closure đều cài đặt
+ít nhất trait này vì mọi closure đều gọi được. Một closure move
+giá trị đã capture ra khỏi thân nó sẽ chỉ cài đặt <code>FnOnce</code> và không
+trait <code>Fn</code> nào khác vì nó chỉ gọi được một lần.</li>
+<li><code>FnMut</code> áp dụng cho closure không move giá trị đã capture ra khỏi thân
+nhưng có thể mutate các giá trị đã capture. Các closure này gọi được nhiều
+lần.</li>
+<li><code>Fn</code> áp dụng cho closure không move giá trị đã capture ra khỏi thân
+và không mutate giá trị đã capture, cũng như closure không capture gì
+từ môi trường. Các closure này gọi được nhiều lần mà không
+mutate môi trường, điều quan trọng trong những trường hợp như gọi một closure nhiều lần đồng thời.</li>
+</ul>
+<p>Hãy xem định nghĩa method <code>unwrap_or_else</code> trên <code>Option&lt;T&gt;</code> mà
+ta đã dùng trong Listing 13-1:</p>
+<pre><code class="language-rust ignore">impl&lt;T&gt; Option&lt;T&gt; {
+    pub fn unwrap_or_else&lt;F&gt;(self, f: F) -&gt; T
+    where
+        F: FnOnce() -&gt; T
+    {
+        match self {
+            Some(x) =&gt; x,
+            None =&gt; f(),
+        }
+    }
+}</code></pre>
+<p>Nhớ lại rằng <code>T</code> là kiểu generic biểu diễn kiểu của giá trị trong
+variant <code>Some</code> của một <code>Option</code>. Kiểu <code>T</code> đó cũng là kiểu trả về của
+hàm <code>unwrap_or_else</code>: Chẳng hạn, code gọi <code>unwrap_or_else</code> trên một
+<code>Option&lt;String&gt;</code> sẽ nhận một <code>String</code>.</p>
+<p>Tiếp theo, để ý rằng hàm <code>unwrap_or_else</code> có thêm tham số kiểu generic
+<code>F</code>. Kiểu <code>F</code> là kiểu của tham số tên <code>f</code>, tức
+closure ta cung cấp khi gọi <code>unwrap_or_else</code>.</p>
+<p>Trait bound chỉ định trên kiểu generic <code>F</code> là <code>FnOnce() -&gt; T</code>,
+nghĩa là <code>F</code> phải gọi được một lần, không nhận đối số, và trả về một <code>T</code>.
+Dùng <code>FnOnce</code> trong trait bound thể hiện ràng buộc rằng
+<code>unwrap_or_else</code> sẽ không gọi <code>f</code> quá một lần. Trong thân
+<code>unwrap_or_else</code>, ta thấy nếu <code>Option</code> là <code>Some</code>, <code>f</code> sẽ không được
+gọi. Nếu <code>Option</code> là <code>None</code>, <code>f</code> sẽ được gọi một lần. Vì mọi
+closure đều cài đặt <code>FnOnce</code>, <code>unwrap_or_else</code> chấp nhận cả ba loại
+closure và linh hoạt hết mức có thể.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Nếu việc ta muốn làm không cần capture giá trị từ
+môi trường, ta có thể dùng tên một hàm thay cho closure ở nơi
+cần thứ gì đó cài đặt một trong các trait <code>Fn</code>. Ví dụ, trên một
+giá trị <code>Option&lt;Vec&lt;T&gt;&gt;</code>, ta có thể gọi <code>unwrap_or_else(Vec::new)</code> để nhận một
+vector mới, rỗng nếu giá trị là <code>None</code>. Trình biên dịch tự động
+cài đặt trait <code>Fn</code> nào phù hợp cho một định nghĩa
+hàm.</p>
+</section>
+<p>Giờ hãy xem method <code>sort_by_key</code> của thư viện chuẩn, định nghĩa trên slice,
+để thấy nó khác <code>unwrap_or_else</code> thế nào và vì sao <code>sort_by_key</code> dùng
+<code>FnMut</code> thay vì <code>FnOnce</code> cho trait bound. Closure nhận một đối số
+dưới dạng reference tới phần tử hiện tại trong slice đang xét,
+và trả về một giá trị kiểu <code>K</code> có thể sắp thứ tự. Hàm này hữu ích
+khi bạn muốn sắp xếp một slice theo một thuộc tính cụ thể của mỗi phần tử. Trong
+Listing 13-7, ta có một danh sách các instance <code>Rectangle</code>, và ta dùng <code>sort_by_key</code>
+để sắp chúng theo thuộc tính <code>width</code> từ thấp đến cao.</p>
+<figure class="listing" id="listing-13-7">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let mut list = [
+        Rectangle { width: 10, height: 1 },
+        Rectangle { width: 3, height: 5 },
+        Rectangle { width: 7, height: 12 },
+    ];
+
+    list.sort_by_key(|r| r.width);
+    println!("{list:#?}");
+}</code></pre>
+<figcaption><a href="#listing-13-7">Listing 13-7</a>: Dùng <code>sort_by_key</code> để sắp các hình chữ nhật theo chiều rộng</figcaption>
+</figure>
+<p>Code này in ra:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+     Running `target/debug/rectangles`
+[
+    Rectangle {
+        width: 3,
+        height: 5,
+    },
+    Rectangle {
+        width: 7,
+        height: 12,
+    },
+    Rectangle {
+        width: 10,
+        height: 1,
+    },
+]
+</code></pre>
+<p>Lý do <code>sort_by_key</code> được định nghĩa nhận closure <code>FnMut</code> là vì nó gọi
+closure nhiều lần: một lần cho mỗi phần tử trong slice. Closure <code>|r| r.width</code> không capture, mutate, hay move gì ra khỏi môi trường, nên
+nó thỏa yêu cầu của trait bound.</p>
+<p>Ngược lại, Listing 13-8 là ví dụ một closure chỉ cài đặt
+trait <code>FnOnce</code>, vì nó move một giá trị ra khỏi môi trường.
+Trình biên dịch sẽ không cho ta dùng closure này với <code>sort_by_key</code>.</p>
+<figure class="listing" id="listing-13-8">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let mut list = [
+        Rectangle { width: 10, height: 1 },
+        Rectangle { width: 3, height: 5 },
+        Rectangle { width: 7, height: 12 },
+    ];
+
+    let mut sort_operations = vec![];
+    let value = String::from("closure called");
+
+    list.sort_by_key(|r| {
+        sort_operations.push(value);
+        r.width
+    });
+    println!("{list:#?}");
+}</code></pre>
+<figcaption><a href="#listing-13-8">Listing 13-8</a>: Thử dùng closure <code>FnOnce</code> với <code>sort_by_key</code></figcaption>
+</figure>
+<p>Đây là một cách gượng ép, rối rắm (và không hoạt động) để thử đếm
+số lần <code>sort_by_key</code> gọi closure khi sắp xếp <code>list</code>. Code này
+cố đếm bằng cách push <code>value</code>—một <code>String</code> từ môi trường của
+closure—vào vector <code>sort_operations</code>. Closure capture <code>value</code> rồi
+move <code>value</code> ra khỏi closure bằng cách chuyển ownership của <code>value</code> cho
+vector <code>sort_operations</code>. Closure này gọi được một lần; thử gọi
+nó lần thứ hai sẽ không được, vì <code>value</code> không còn trong
+môi trường để push vào <code>sort_operations</code> lần nữa! Do đó, closure này
+chỉ cài đặt <code>FnOnce</code>. Khi thử biên dịch code này, ta nhận lỗi
+rằng <code>value</code> không thể bị move ra khỏi closure vì closure phải
+cài đặt <code>FnMut</code>:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
+error[E0507]: cannot move out of `value`, a captured variable in an `FnMut` closure
+  --&gt; src/main.rs:18:30
+   |
+15 |     let value = String::from("closure called");
+   |         -----   ------------------------------ move occurs because `value` has type `String`, which does not implement the `Copy` trait
+   |         |
+   |         captured outer variable
+16 |
+17 |     list.sort_by_key(|r| {
+   |                      --- captured by this `FnMut` closure
+18 |         sort_operations.push(value);
+   |                              ^^^^^ `value` is moved here
+   |
+help: `Fn` and `FnMut` closures require captured values to be able to be consumed multiple times, but `FnOnce` closures may consume them only once
+  --&gt; /rustc/88d9e12ae178fab0fb5cc050a94da85685d449ea/library/alloc/src/slice.rs:249:11
+help: consider cloning the value if the performance cost is acceptable
+   |
+18 |         sort_operations.push(value.clone());
+   |                                   ++++++++
+
+For more information about this error, try `rustc --explain E0507`.
+error: could not compile `rectangles` (bin "rectangles") due to 1 previous error
+</code></pre>
+<p>Lỗi chỉ vào dòng trong thân closure move <code>value</code> ra khỏi
+môi trường. Để sửa, ta cần đổi thân closure sao cho nó không
+move giá trị ra khỏi môi trường. Giữ một bộ đếm trong môi trường và
+tăng giá trị của nó trong thân closure là cách thẳng thắn hơn để
+đếm số lần closure được gọi. Closure trong Listing 13-9
+hoạt động với <code>sort_by_key</code> vì nó chỉ capture một mutable reference tới
+bộ đếm <code>num_sort_operations</code> và do đó gọi được nhiều lần.</p>
+<figure class="listing" id="listing-13-9">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let mut list = [
+        Rectangle { width: 10, height: 1 },
+        Rectangle { width: 3, height: 5 },
+        Rectangle { width: 7, height: 12 },
+    ];
+
+    let mut num_sort_operations = 0;
+    list.sort_by_key(|r| {
+        num_sort_operations += 1;
+        r.width
+    });
+    println!("{list:#?}, sorted in {num_sort_operations} operations");
+}</code></pre>
+<figcaption><a href="#listing-13-9">Listing 13-9</a>: Được phép dùng closure <code>FnMut</code> với <code>sort_by_key</code>.</figcaption>
+</figure>
+<p>Các trait <code>Fn</code> quan trọng khi định nghĩa hay dùng hàm hoặc kiểu
+có sử dụng closure. Ở phần tiếp theo, ta sẽ bàn về iterator. Nhiều
+method của iterator nhận đối số là closure, nên hãy ghi nhớ các chi tiết về closure này
+khi ta tiếp tục!</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch13-00-functional-features.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch13-02-iterators.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch13-00-functional-features.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch13-02-iterators.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

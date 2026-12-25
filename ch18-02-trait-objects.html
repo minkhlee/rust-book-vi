@@ -1,0 +1,575 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Dùng trait object để trừu tượng hóa hành vi chung - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-trait-objects-that-allow-for-values-of-different-types"></a></p>
+<h2 id="using-trait-objects-to-abstract-over-shared-behavior"><a class="header" href="#using-trait-objects-to-abstract-over-shared-behavior">Dùng trait object để trừu tượng hóa hành vi chung</a></h2>
+<p>Ở Chương 8, ta đã nhắc rằng một hạn chế của vector là chúng chỉ
+lưu được phần tử thuộc một kiểu. Ta đã tạo một cách vòng trong Listing 8-9, nơi
+ta định nghĩa enum <code>SpreadsheetCell</code> có các variant chứa số nguyên, số thực,
+và văn bản. Nhờ đó ta lưu được các kiểu dữ liệu khác nhau trong mỗi ô mà
+vẫn có một vector biểu diễn một hàng ô. Đây là giải pháp hoàn toàn tốt
+khi các item thay thế được cho nhau là một tập kiểu cố định ta biết
+lúc code được biên dịch.</p>
+<p>Tuy nhiên, đôi khi ta muốn người dùng thư viện có thể mở rộng tập
+kiểu hợp lệ trong một tình huống cụ thể. Để cho thấy cách đạt được
+điều này, ta sẽ tạo một công cụ giao diện đồ họa (GUI) ví dụ, lặp
+qua một danh sách item, gọi method <code>draw</code> trên từng cái để vẽ nó lên
+màn hình—một kỹ thuật phổ biến của công cụ GUI. Ta sẽ tạo một library crate tên
+<code>gui</code> chứa cấu trúc của một thư viện GUI. Crate này có thể gồm
+vài kiểu cho mọi người dùng, như <code>Button</code> hay <code>TextField</code>. Ngoài ra,
+người dùng <code>gui</code> sẽ muốn tạo kiểu của riêng họ có thể vẽ được: chẳng
+hạn, một lập trình viên có thể thêm <code>Image</code>, và người khác có thể thêm
+<code>SelectBox</code>.</p>
+<p>Tại thời điểm viết thư viện, ta không thể biết và định nghĩa mọi kiểu
+mà lập trình viên khác có thể muốn tạo. Nhưng ta biết <code>gui</code> cần theo dõi
+nhiều giá trị thuộc các kiểu khác nhau, và nó cần gọi method <code>draw</code>
+trên mỗi giá trị có kiểu khác nhau đó. Nó không cần biết chính xác điều gì
+sẽ xảy ra khi ta gọi method <code>draw</code>, chỉ cần giá trị có
+method đó để ta gọi.</p>
+<p>Để làm điều này trong ngôn ngữ có inheritance, ta có thể định nghĩa một lớp tên
+<code>Component</code> có method tên <code>draw</code>. Các lớp khác, như
+<code>Button</code>, <code>Image</code>, và <code>SelectBox</code>, sẽ kế thừa từ <code>Component</code> và do đó
+kế thừa method <code>draw</code>. Mỗi lớp có thể override method <code>draw</code> để định nghĩa
+hành vi riêng, nhưng framework có thể coi mọi kiểu như thể
+chúng là instance <code>Component</code> và gọi <code>draw</code> trên chúng. Nhưng vì Rust
+không có inheritance, ta cần cách khác để cấu trúc thư viện <code>gui</code> nhằm
+cho người dùng tạo kiểu mới tương thích với thư viện.</p>
+<h3 id="defining-a-trait-for-common-behavior"><a class="header" href="#defining-a-trait-for-common-behavior">Định nghĩa một trait cho hành vi chung</a></h3>
+<p>Để cài đặt hành vi ta muốn <code>gui</code> có, ta sẽ định nghĩa một trait
+tên <code>Draw</code> có một method tên <code>draw</code>. Sau đó, ta có thể định nghĩa một
+vector nhận trait object. Một <em>trait object</em> trỏ tới cả một instance
+của kiểu cài đặt trait ta chỉ định lẫn một bảng dùng để tra cứu method của trait
+trên kiểu đó lúc runtime. Ta tạo trait object bằng cách chỉ định một
+loại pointer nào đó, như reference hay smart pointer <code>Box&lt;T&gt;</code>, rồi
+từ khóa <code>dyn</code>, rồi chỉ định trait liên quan. (Ta sẽ nói về
+lý do trait object phải dùng pointer trong mục <a href="ch20-03-advanced-types.html#dynamically-sized-types-and-the-sized-trait">“Kiểu có kích thước động và
+trait <code>Sized</code>”</a><!-- ignore --> ở Chương 20.) Ta có thể dùng
+trait object thay cho kiểu generic hay kiểu cụ thể. Ở bất kỳ đâu ta dùng trait
+object, hệ thống kiểu của Rust sẽ đảm bảo lúc biên dịch rằng mọi giá trị dùng trong
+ngữ cảnh đó cài đặt trait của trait object. Do vậy, ta không
+cần biết mọi kiểu khả dĩ lúc biên dịch.</p>
+<p>Ta đã nhắc rằng, trong Rust, ta tránh gọi struct và enum là
+“đối tượng” để phân biệt chúng với đối tượng của ngôn ngữ khác. Trong struct hay
+enum, dữ liệu trong các field của struct và hành vi trong khối <code>impl</code>
+tách rời nhau, trong khi ở ngôn ngữ khác, dữ liệu và hành vi gộp thành một
+khái niệm thường được gọi là đối tượng. Trait object khác đối tượng trong ngôn ngữ
+khác ở chỗ ta không thể thêm dữ liệu vào trait object. Trait object không
+hữu dụng rộng rãi như đối tượng trong ngôn ngữ khác: mục đích cụ thể của chúng là
+cho phép trừu tượng hóa trên hành vi chung.</p>
+<p>Listing 18-3 cho thấy cách định nghĩa một trait tên <code>Draw</code> với một method tên
+<code>draw</code>.</p>
+<figure class="listing" id="listing-18-3">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub trait Draw {
+    fn draw(&amp;self);
+}</code></pre>
+<figcaption><a href="#listing-18-3">Listing 18-3</a>: Định nghĩa trait <code>Draw</code></figcaption>
+</figure>
+<p>Cú pháp này hẳn quen thuộc từ các phần bàn về cách định nghĩa trait
+ở Chương 10. Tiếp theo là vài cú pháp mới: Listing 18-4 định nghĩa một struct tên
+<code>Screen</code> chứa một vector tên <code>components</code>. Vector này có kiểu
+<code>Box&lt;dyn Draw&gt;</code>, là một trait object; nó thay cho bất kỳ kiểu nào bên trong một
+<code>Box</code> cài đặt trait <code>Draw</code>.</p>
+<figure class="listing" id="listing-18-4">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub trait Draw {
+</span><span class="boring">    fn draw(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span>pub struct Screen {
+    pub components: Vec&lt;Box&lt;dyn Draw&gt;&gt;,
+}</code></pre>
+<figcaption><a href="#listing-18-4">Listing 18-4</a>: Định nghĩa struct <code>Screen</code> với field <code>components</code> chứa một vector các trait object cài đặt trait <code>Draw</code></figcaption>
+</figure>
+<p>Trên struct <code>Screen</code>, ta sẽ định nghĩa một method tên <code>run</code> gọi
+method <code>draw</code> trên mỗi phần tử của <code>components</code>, như trong Listing 18-5.</p>
+<figure class="listing" id="listing-18-5">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub trait Draw {
+</span><span class="boring">    fn draw(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct Screen {
+</span><span class="boring">    pub components: Vec&lt;Box&lt;dyn Draw&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Screen {
+    pub fn run(&amp;self) {
+        for component in self.components.iter() {
+            component.draw();
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-5">Listing 18-5</a>: Một method <code>run</code> trên <code>Screen</code> gọi method <code>draw</code> trên mỗi component</figcaption>
+</figure>
+<p>Cách này hoạt động khác với việc định nghĩa một struct dùng tham số kiểu generic
+với trait bound. Một tham số kiểu generic chỉ được thay bằng
+một kiểu cụ thể tại một thời điểm, trong khi trait object cho phép nhiều
+kiểu cụ thể điền vào trait object lúc runtime. Ví dụ, ta
+có thể đã định nghĩa struct <code>Screen</code> bằng một kiểu generic và trait bound,
+như trong Listing 18-6.</p>
+<figure class="listing" id="listing-18-6">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub trait Draw {
+</span><span class="boring">    fn draw(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span>pub struct Screen&lt;T: Draw&gt; {
+    pub components: Vec&lt;T&gt;,
+}
+
+impl&lt;T&gt; Screen&lt;T&gt;
+where
+    T: Draw,
+{
+    pub fn run(&amp;self) {
+        for component in self.components.iter() {
+            component.draw();
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-6">Listing 18-6</a>: Một cài đặt thay thế của struct <code>Screen</code> và method <code>run</code> của nó dùng generic và trait bound</figcaption>
+</figure>
+<p>Điều này giới hạn ta ở một instance <code>Screen</code> có danh sách component đều
+thuộc kiểu <code>Button</code> hoặc đều thuộc kiểu <code>TextField</code>. Nếu bạn chỉ có các tập hợp
+đồng nhất, dùng generic và trait bound thì tốt hơn vì các
+định nghĩa sẽ được monomorphize lúc biên dịch để dùng kiểu cụ thể.</p>
+<p>Mặt khác, với cách dùng trait object, một instance <code>Screen</code>
+có thể chứa một <code>Vec&lt;T&gt;</code> gồm cả <code>Box&lt;Button&gt;</code> lẫn
+<code>Box&lt;TextField&gt;</code>. Hãy xem điều này hoạt động thế nào, rồi ta sẽ nói về
+các hệ quả hiệu năng lúc runtime.</p>
+<h3 id="implementing-the-trait"><a class="header" href="#implementing-the-trait">Cài đặt trait</a></h3>
+<p>Giờ ta sẽ thêm vài kiểu cài đặt trait <code>Draw</code>. Ta sẽ cung cấp
+kiểu <code>Button</code>. Một lần nữa, thực sự cài đặt một thư viện GUI nằm ngoài phạm vi
+cuốn sách này, nên method <code>draw</code> sẽ không có phần cài đặt hữu ích nào trong
+thân. Để hình dung phần cài đặt có thể trông ra sao, một struct <code>Button</code>
+có thể có các field <code>width</code>, <code>height</code>, và <code>label</code>, như trong Listing 18-7.</p>
+<figure class="listing" id="listing-18-7">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub trait Draw {
+</span><span class="boring">    fn draw(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct Screen {
+</span><span class="boring">    pub components: Vec&lt;Box&lt;dyn Draw&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Screen {
+</span><span class="boring">    pub fn run(&amp;self) {
+</span><span class="boring">        for component in self.components.iter() {
+</span><span class="boring">            component.draw();
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>pub struct Button {
+    pub width: u32,
+    pub height: u32,
+    pub label: String,
+}
+
+impl Draw for Button {
+    fn draw(&amp;self) {
+        // code to actually draw a button
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-7">Listing 18-7</a>: Một struct <code>Button</code> cài đặt trait <code>Draw</code></figcaption>
+</figure>
+<p>Các field <code>width</code>, <code>height</code>, và <code>label</code> trên <code>Button</code> sẽ khác
+field trên các component khác; ví dụ, một kiểu <code>TextField</code> có thể có cùng
+các field đó cộng thêm field <code>placeholder</code>. Mỗi kiểu ta muốn vẽ lên
+màn hình sẽ cài đặt trait <code>Draw</code> nhưng dùng code khác nhau trong
+method <code>draw</code> để định nghĩa cách vẽ kiểu cụ thể đó, như <code>Button</code> ở đây
+(không có code GUI thực, như đã nói). Chẳng hạn, kiểu <code>Button</code>
+có thể có thêm một khối <code>impl</code> chứa các method liên quan đến điều
+xảy ra khi người dùng bấm nút. Những method kiểu này không áp dụng cho
+các kiểu như <code>TextField</code>.</p>
+<p>Nếu ai đó dùng thư viện của ta quyết định cài đặt một struct <code>SelectBox</code> có
+các field <code>width</code>, <code>height</code>, và <code>options</code>, họ cũng sẽ cài đặt trait <code>Draw</code>
+trên kiểu <code>SelectBox</code>, như trong Listing 18-8.</p>
+<figure class="listing" id="listing-18-8">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore">use gui::Draw;
+
+struct SelectBox {
+    width: u32,
+    height: u32,
+    options: Vec&lt;String&gt;,
+}
+
+impl Draw for SelectBox {
+    fn draw(&amp;self) {
+        // code to actually draw a select box
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-18-8">Listing 18-8</a>: Một crate khác dùng <code>gui</code> và cài đặt trait <code>Draw</code> trên struct <code>SelectBox</code></figcaption>
+</figure>
+<p>Người dùng thư viện giờ có thể viết hàm <code>main</code> để tạo một instance <code>Screen</code>.
+Với instance <code>Screen</code> đó, họ có thể thêm một <code>SelectBox</code> và một <code>Button</code>
+bằng cách đặt mỗi cái vào một <code>Box&lt;T&gt;</code> để thành trait object. Sau đó họ có thể gọi
+method <code>run</code> trên instance <code>Screen</code>, method này sẽ gọi <code>draw</code> trên mỗi
+component. Listing 18-9 cho thấy phần cài đặt này.</p>
+<figure class="listing" id="listing-18-9">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use gui::Draw;
+</span><span class="boring">
+</span><span class="boring">struct SelectBox {
+</span><span class="boring">    width: u32,
+</span><span class="boring">    height: u32,
+</span><span class="boring">    options: Vec&lt;String&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Draw for SelectBox {
+</span><span class="boring">    fn draw(&amp;self) {
+</span><span class="boring">        // code to actually draw a select box
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>use gui::{Button, Screen};
+
+fn main() {
+    let screen = Screen {
+        components: vec![
+            Box::new(SelectBox {
+                width: 75,
+                height: 10,
+                options: vec![
+                    String::from("Yes"),
+                    String::from("Maybe"),
+                    String::from("No"),
+                ],
+            }),
+            Box::new(Button {
+                width: 50,
+                height: 10,
+                label: String::from("OK"),
+            }),
+        ],
+    };
+
+    screen.run();
+}</code></pre>
+<figcaption><a href="#listing-18-9">Listing 18-9</a>: Dùng trait object để lưu các giá trị thuộc kiểu khác nhau cùng cài đặt một trait</figcaption>
+</figure>
+<p>Khi viết thư viện, ta không biết ai đó có thể thêm kiểu
+<code>SelectBox</code>, nhưng phần cài đặt <code>Screen</code> của ta vẫn thao tác được trên
+kiểu mới và vẽ nó vì <code>SelectBox</code> cài đặt trait <code>Draw</code>, tức
+là nó cài đặt method <code>draw</code>.</p>
+<p>Khái niệm này—chỉ quan tâm đến các thông điệp một giá trị đáp lại
+thay vì kiểu cụ thể của giá trị—tương tự khái niệm <em>duck
+typing</em> trong các ngôn ngữ kiểu động: nếu nó đi như vịt và kêu như
+vịt, thì nó hẳn là vịt! Trong phần cài đặt <code>run</code> trên <code>Screen</code> ở
+Listing 18-5, <code>run</code> không cần biết kiểu cụ thể của mỗi
+component là gì. Nó không kiểm tra một component là instance của <code>Button</code>
+hay <code>SelectBox</code>, nó chỉ gọi method <code>draw</code> trên component. Bằng cách
+chỉ định <code>Box&lt;dyn Draw&gt;</code> làm kiểu của các giá trị trong vector <code>components</code>,
+ta đã định nghĩa <code>Screen</code> cần những giá trị mà ta gọi được method <code>draw</code>
+trên đó.</p>
+<p>Ưu điểm của việc dùng trait object và hệ thống kiểu của Rust để viết code
+tương tự code dùng duck typing là ta không bao giờ phải kiểm tra một
+giá trị có cài đặt một method cụ thể lúc runtime hay không, hay lo gặp lỗi
+nếu giá trị không cài đặt method mà ta vẫn gọi. Rust sẽ không biên dịch
+code của ta nếu các giá trị không cài đặt các trait mà trait object cần.</p>
+<p>Ví dụ, Listing 18-10 cho thấy điều xảy ra nếu ta thử tạo một <code>Screen</code>
+với một <code>String</code> làm component.</p>
+<figure class="listing" id="listing-18-10">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use gui::Screen;
+
+fn main() {
+    let screen = Screen {
+        components: vec![Box::new(String::from("Hi"))],
+    };
+
+    screen.run();
+}</code></pre>
+<figcaption><a href="#listing-18-10">Listing 18-10</a>: Thử dùng một kiểu không cài đặt trait của trait object</figcaption>
+</figure>
+<p>Ta sẽ gặp lỗi này vì <code>String</code> không cài đặt trait <code>Draw</code>:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling gui v0.1.0 (file:///projects/gui)
+error[E0277]: the trait bound `String: Draw` is not satisfied
+  --&gt; src/main.rs:5:26
+   |
+ 5 |         components: vec![Box::new(String::from("Hi"))],
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `Draw` is not implemented for `String`
+   |
+help: the trait `Draw` is implemented for `Button`
+  --&gt; src/lib.rs:23:1
+   |
+23 | impl Draw for Button {
+   | ^^^^^^^^^^^^^^^^^^^^
+   = note: required for the cast from `Box&lt;String&gt;` to `Box&lt;dyn Draw&gt;`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `gui` (bin "gui") due to 1 previous error
+</code></pre>
+<p>Lỗi này cho ta biết hoặc ta đang truyền cho <code>Screen</code> thứ ta
+không định truyền và do đó nên truyền kiểu khác, hoặc ta nên cài đặt
+<code>Draw</code> trên <code>String</code> để <code>Screen</code> gọi được <code>draw</code> trên nó.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="trait-objects-perform-dynamic-dispatch"></a></p>
+<h3 id="performing-dynamic-dispatch"><a class="header" href="#performing-dynamic-dispatch">Thực hiện dynamic dispatch</a></h3>
+<p>Nhớ lại trong mục <a href="ch10-01-syntax.html#performance-of-code-using-generics">“Hiệu năng của code dùng
+generic”</a><!-- ignore --> ở Chương 10 phần ta
+bàn về quá trình monomorphization mà trình biên dịch thực hiện trên generic:
+trình biên dịch sinh các cài đặt không generic của hàm và
+method cho mỗi kiểu cụ thể ta dùng thay cho tham số kiểu
+generic. Code tạo ra từ monomorphization thực hiện <em>static
+dispatch</em>, tức là khi trình biên dịch biết bạn đang gọi method nào lúc
+biên dịch. Điều này trái với <em>dynamic dispatch</em>, tức là khi trình biên dịch
+không thể biết lúc biên dịch bạn đang gọi method nào. Trong các trường hợp dynamic
+dispatch, trình biên dịch sinh ra code mà lúc runtime sẽ biết gọi method nào.</p>
+<p>Khi dùng trait object, Rust phải dùng dynamic dispatch. Trình biên dịch không
+biết mọi kiểu có thể được dùng với code dùng trait object,
+nên nó không biết gọi method nào được cài đặt trên kiểu nào. Thay vào đó, lúc
+runtime, Rust dùng các pointer bên trong trait object để biết gọi
+method nào. Việc tra cứu này gây ra chi phí runtime mà static dispatch không có.
+Dynamic dispatch cũng ngăn trình biên dịch chọn inline code của
+method, từ đó ngăn một số tối ưu hóa, và Rust có một số quy tắc về
+chỗ bạn có thể và không thể dùng dynamic dispatch, gọi là <em>dyn compatibility</em>. Các
+quy tắc đó nằm ngoài phạm vi phần này, nhưng bạn có thể đọc thêm về chúng
+<a href="https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility">trong tài liệu tham chiếu</a><!-- ignore -->. Tuy nhiên, ta đã có thêm
+tính linh hoạt trong code viết ở Listing 18-5 và hỗ trợ được
+ở Listing 18-9, nên đây là một đánh đổi cần cân nhắc.</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch18-01-what-is-oo.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch18-03-oo-design-patterns.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch18-01-what-is-oo.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch18-03-oo-design-patterns.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

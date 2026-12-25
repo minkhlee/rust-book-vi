@@ -1,0 +1,1059 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Refactor để cải thiện tính module hóa và xử lý lỗi - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="refactoring-to-improve-modularity-and-error-handling"><a class="header" href="#refactoring-to-improve-modularity-and-error-handling">Refactor để cải thiện tính module hóa và xử lý lỗi</a></h2>
+<p>Để cải thiện chương trình, ta sẽ sửa bốn vấn đề liên quan đến
+cấu trúc chương trình và cách nó xử lý các lỗi có thể xảy ra. Thứ nhất, hàm <code>main</code>
+giờ thực hiện hai nhiệm vụ: Nó parse đối số và đọc file. Khi
+chương trình lớn lên, số nhiệm vụ riêng biệt hàm <code>main</code> xử lý sẽ
+tăng. Khi một hàm có thêm trách nhiệm, nó trở nên khó
+suy luận hơn, khó test hơn, và khó thay đổi mà không làm hỏng một trong các
+phần của nó. Tốt nhất là tách chức năng ra để mỗi hàm chịu trách nhiệm
+cho một nhiệm vụ.</p>
+<p>Vấn đề này cũng gắn với vấn đề thứ hai: Dù <code>query</code> và <code>file_path</code>
+là các biến cấu hình của chương trình, những biến như <code>contents</code> được dùng
+để thực hiện logic của chương trình. <code>main</code> càng dài, ta càng cần đưa nhiều biến
+vào scope; càng nhiều biến trong scope, càng khó
+theo dõi mục đích của từng biến. Tốt nhất là gom các
+biến cấu hình vào một cấu trúc để làm rõ mục đích của chúng.</p>
+<p>Vấn đề thứ ba là ta đã dùng <code>expect</code> để in thông báo lỗi khi
+đọc file thất bại, nhưng thông báo lỗi chỉ in <code>Should have been able to read the file</code>. Đọc file có thể thất bại theo nhiều cách: Ví
+dụ, file có thể không có, hoặc ta có thể không có quyền mở nó.
+Hiện tại, bất kể tình huống nào, ta in cùng một thông báo lỗi cho
+mọi thứ, chẳng cho người dùng thông tin gì!</p>
+<p>Thứ tư, ta dùng <code>expect</code> để xử lý lỗi, và nếu người dùng chạy chương trình
+mà không chỉ định đủ đối số, họ sẽ nhận lỗi <code>index out of bounds</code>
+từ Rust, không giải thích rõ vấn đề. Tốt nhất là mọi
+code xử lý lỗi nằm ở một chỗ để người bảo trì sau này chỉ có một
+nơi để xem code nếu logic xử lý lỗi cần thay đổi. Có
+mọi code xử lý lỗi ở một chỗ cũng đảm bảo ta in ra
+những thông điệp có ý nghĩa với người dùng cuối.</p>
+<p>Hãy giải quyết bốn vấn đề này bằng cách refactor dự án.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="separation-of-concerns-for-binary-projects"></a></p>
+<h3 id="separating-concerns-in-binary-projects"><a class="header" href="#separating-concerns-in-binary-projects">Tách biệt các mối quan tâm trong dự án binary</a></h3>
+<p>Vấn đề tổ chức khi giao trách nhiệm cho nhiều nhiệm vụ vào
+hàm <code>main</code> là chung cho nhiều dự án binary. Do đó, nhiều lập trình viên
+Rust thấy hữu ích khi tách các mối quan tâm riêng biệt của một chương trình
+binary khi hàm <code>main</code> bắt đầu lớn. Quá trình này gồm
+các bước sau:</p>
+<ul>
+<li>Chia chương trình thành file <em>main.rs</em> và file <em>lib.rs</em> và chuyển
+logic của chương trình sang <em>lib.rs</em>.</li>
+<li>Chừng nào logic parse dòng lệnh còn nhỏ, nó có thể ở lại trong
+hàm <code>main</code>.</li>
+<li>Khi logic parse dòng lệnh bắt đầu phức tạp, hãy tách nó
+khỏi hàm <code>main</code> ra các hàm hoặc kiểu khác.</li>
+</ul>
+<p>Các trách nhiệm còn lại trong hàm <code>main</code> sau quá trình này
+nên giới hạn ở những việc sau:</p>
+<ul>
+<li>Gọi logic parse dòng lệnh với các giá trị đối số</li>
+<li>Thiết lập mọi cấu hình khác</li>
+<li>Gọi một hàm <code>run</code> trong <em>lib.rs</em></li>
+<li>Xử lý lỗi nếu <code>run</code> trả về lỗi</li>
+</ul>
+<p>Pattern này nhằm tách biệt các mối quan tâm: <em>main.rs</em> lo việc chạy
+chương trình còn <em>lib.rs</em> lo toàn bộ logic của nhiệm vụ. Vì bạn
+không thể test trực tiếp hàm <code>main</code>, cấu trúc này cho phép bạn test toàn bộ
+logic của chương trình bằng cách chuyển nó ra khỏi hàm <code>main</code>. Code
+còn lại trong hàm <code>main</code> sẽ đủ nhỏ để kiểm chứng tính đúng đắn
+bằng cách đọc nó. Hãy làm lại chương trình theo quá trình này.</p>
+<h4 id="extracting-the-argument-parser"><a class="header" href="#extracting-the-argument-parser">Tách bộ parse đối số</a></h4>
+<p>Ta sẽ tách chức năng parse đối số thành một hàm mà
+<code>main</code> sẽ gọi. Listing 12-5 là phần đầu mới của hàm <code>main</code>,
+gọi một hàm mới <code>parse_config</code>, mà ta sẽ định nghĩa trong <em>src/main.rs</em>.</p>
+<figure class="listing" id="listing-12-5">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let (query, file_path) = parse_config(&amp;args);
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    println!("Searching for {query}");
+</span><span class="boring">    println!("In file {file_path}");
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span>}
+
+fn parse_config(args: &amp;[String]) -&gt; (&amp;str, &amp;str) {
+    let query = &amp;args[1];
+    let file_path = &amp;args[2];
+
+    (query, file_path)
+}</code></pre>
+<figcaption><a href="#listing-12-5">Listing 12-5</a>: Tách hàm <code>parse_config</code> khỏi <code>main</code></figcaption>
+</figure>
+<p>Ta vẫn thu các đối số dòng lệnh vào một vector, nhưng thay vì
+gán giá trị đối số ở index 1 cho biến <code>query</code> và
+giá trị đối số ở index 2 cho biến <code>file_path</code> trong hàm
+<code>main</code>, ta truyền cả vector cho hàm <code>parse_config</code>. Hàm
+<code>parse_config</code> giữ logic xác định đối số nào
+vào biến nào và trả các giá trị về cho <code>main</code>. Ta vẫn tạo
+các biến <code>query</code> và <code>file_path</code> trong <code>main</code>, nhưng <code>main</code> không còn
+trách nhiệm xác định đối số dòng lệnh và biến
+tương ứng với nhau thế nào.</p>
+<p>Việc làm lại này có vẻ quá mức cần thiết cho chương trình nhỏ của ta, nhưng ta đang refactor
+theo từng bước nhỏ, tăng dần. Sau khi thay đổi, hãy chạy lại chương trình để
+kiểm chứng việc parse đối số vẫn hoạt động. Kiểm tra tiến độ
+thường xuyên là điều tốt, giúp xác định nguyên nhân vấn đề khi chúng xảy ra.</p>
+<h4 id="grouping-configuration-values"><a class="header" href="#grouping-configuration-values">Gom các giá trị cấu hình</a></h4>
+<p>Ta có thể đi thêm một bước nhỏ để cải thiện hàm <code>parse_config</code> hơn nữa.
+Hiện tại, ta trả về một tuple, nhưng rồi lập tức tách
+tuple đó thành các phần riêng lẻ. Đây là dấu hiệu cho thấy có lẽ ta chưa có
+abstraction đúng.</p>
+<p>Một dấu hiệu khác cho thấy còn chỗ để cải thiện là phần <code>config</code>
+của <code>parse_config</code>, hàm ý hai giá trị ta trả về có liên quan và
+cùng là một phần của một giá trị cấu hình. Hiện ta chưa truyền tải
+ý nghĩa này trong cấu trúc dữ liệu ngoài việc gom hai giá trị vào
+một tuple; thay vào đó ta sẽ đặt hai giá trị vào một struct và đặt cho mỗi
+field của struct một cái tên có ý nghĩa. Làm vậy sẽ giúp người bảo trì
+code này sau này dễ hiểu các giá trị khác nhau liên hệ với
+nhau thế nào và mục đích của chúng là gì.</p>
+<p>Listing 12-6 cho thấy các cải tiến đối với hàm <code>parse_config</code>.</p>
+<figure class="listing" id="listing-12-6">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust should_panic noplayground"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let config = parse_config(&amp;args);
+
+    println!("Searching for {}", config.query);
+    println!("In file {}", config.file_path);
+
+    let contents = fs::read_to_string(config.file_path)
+        .expect("Should have been able to read the file");
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span>}
+
+struct Config {
+    query: String,
+    file_path: String,
+}
+
+fn parse_config(args: &amp;[String]) -&gt; Config {
+    let query = args[1].clone();
+    let file_path = args[2].clone();
+
+    Config { query, file_path }
+}</code></pre>
+<figcaption><a href="#listing-12-6">Listing 12-6</a>: Refactor <code>parse_config</code> để trả về một instance của struct <code>Config</code></figcaption>
+</figure>
+<p>Ta đã thêm một struct tên <code>Config</code> được định nghĩa có các field tên <code>query</code> và
+<code>file_path</code>. Chữ ký của <code>parse_config</code> giờ cho biết nó trả về một
+giá trị <code>Config</code>. Trong thân <code>parse_config</code>, nơi trước đây ta trả về
+các string slice tham chiếu tới giá trị <code>String</code> trong <code>args</code>, giờ ta định nghĩa <code>Config</code>
+chứa các giá trị <code>String</code> owned. Biến <code>args</code> trong <code>main</code> là owner của
+các giá trị đối số và chỉ cho hàm <code>parse_config</code> mượn
+chúng, nghĩa là ta sẽ vi phạm quy tắc borrowing của Rust nếu <code>Config</code> thử lấy
+ownership của các giá trị trong <code>args</code>.</p>
+<p>Có nhiều cách ta có thể quản lý dữ liệu <code>String</code>; cách dễ nhất,
+dù hơi kém hiệu quả, là gọi method <code>clone</code> trên các giá trị.
+Việc này tạo một bản sao đầy đủ của dữ liệu để instance <code>Config</code> sở hữu,
+tốn nhiều thời gian và bộ nhớ hơn so với lưu một reference tới dữ liệu chuỗi.
+Tuy nhiên, clone dữ liệu cũng khiến code rất đơn giản vì ta
+không phải quản lý lifetime của các reference; trong hoàn cảnh này,
+hy sinh chút hiệu năng để được sự đơn giản là đánh đổi xứng đáng.</p>
+<section class="note" aria-role="note">
+<h3 id="the-trade-offs-of-using-clone"><a class="header" href="#the-trade-offs-of-using-clone">Sự đánh đổi khi dùng <code>clone</code></a></h3>
+<p>Nhiều Rustacean có xu hướng tránh dùng <code>clone</code> để sửa
+các vấn đề ownership vì chi phí runtime của nó. Ở
+<a href="ch13-00-functional-features.html">Chương 13</a><!-- ignore -->, bạn sẽ học cách dùng các method
+hiệu quả hơn trong loại tình huống này. Nhưng lúc này, sao chép vài
+chuỗi để tiếp tục tiến lên là ổn vì bạn chỉ tạo các bản sao này
+một lần và đường dẫn file cùng chuỗi query rất nhỏ. Có
+một chương trình chạy được nhưng hơi kém hiệu quả tốt hơn là cố tối ưu hóa quá mức code
+ngay lượt đầu. Khi bạn có nhiều kinh nghiệm với Rust hơn, sẽ
+dễ bắt đầu với giải pháp hiệu quả nhất hơn, nhưng lúc này, gọi <code>clone</code>
+là hoàn toàn chấp nhận được.</p>
+</section>
+<p>Ta đã cập nhật <code>main</code> để nó đặt instance <code>Config</code> do
+<code>parse_config</code> trả về vào một biến tên <code>config</code>, và cập nhật đoạn code
+trước đây dùng các biến riêng <code>query</code> và <code>file_path</code> để giờ
+dùng các field trên struct <code>Config</code>.</p>
+<p>Giờ code truyền tải rõ hơn rằng <code>query</code> và <code>file_path</code> có liên quan và
+mục đích của chúng là cấu hình cách chương trình hoạt động. Mọi code
+dùng các giá trị này đều biết tìm chúng trong instance <code>config</code>, ở các field
+đặt tên theo mục đích.</p>
+<h4 id="creating-a-constructor-for-config"><a class="header" href="#creating-a-constructor-for-config">Tạo constructor cho <code>Config</code></a></h4>
+<p>Cho đến giờ, ta đã tách logic chịu trách nhiệm parse các đối số dòng
+lệnh khỏi <code>main</code> và đặt vào hàm <code>parse_config</code>. Làm vậy
+giúp ta thấy các giá trị <code>query</code> và <code>file_path</code> có liên quan, và
+mối quan hệ đó nên được truyền tải trong code. Sau đó ta thêm struct <code>Config</code> để
+đặt tên cho mục đích liên quan của <code>query</code> và <code>file_path</code> và để có thể trả về
+tên các giá trị dưới dạng tên field của struct từ hàm <code>parse_config</code>.</p>
+<p>Vậy giờ mục đích của hàm <code>parse_config</code> là tạo một instance
+<code>Config</code>, ta có thể đổi <code>parse_config</code> từ một hàm thường thành một hàm
+tên <code>new</code> gắn với struct <code>Config</code>. Thay đổi này
+sẽ làm code đúng idiom hơn. Ta có thể tạo instance của các kiểu trong
+thư viện chuẩn, như <code>String</code>, bằng cách gọi <code>String::new</code>. Tương tự, bằng cách
+đổi <code>parse_config</code> thành hàm <code>new</code> gắn với <code>Config</code>, ta sẽ
+tạo được instance của <code>Config</code> bằng cách gọi <code>Config::new</code>. Listing 12-7
+cho thấy những thay đổi cần làm.</p>
+<figure class="listing" id="listing-12-7">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust should_panic noplayground"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let config = Config::new(&amp;args);
+<span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span>
+    // --snip--
+}
+
+// --snip--
+
+<span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Config {
+    fn new(args: &amp;[String]) -&gt; Config {
+        let query = args[1].clone();
+        let file_path = args[2].clone();
+
+        Config { query, file_path }
+    }
+}</code></pre>
+<figcaption><a href="#listing-12-7">Listing 12-7</a>: Đổi <code>parse_config</code> thành <code>Config::new</code></figcaption>
+</figure>
+<p>Ta đã cập nhật <code>main</code>, nơi ta gọi <code>parse_config</code>, để gọi
+<code>Config::new</code>. Ta đã đổi tên <code>parse_config</code> thành <code>new</code> và chuyển nó
+vào trong một khối <code>impl</code>, gắn hàm <code>new</code> với <code>Config</code>. Hãy thử
+biên dịch lại code này để chắc chắn nó hoạt động.</p>
+<h3 id="fixing-the-error-handling"><a class="header" href="#fixing-the-error-handling">Sửa việc xử lý lỗi</a></h3>
+<p>Giờ ta sẽ sửa việc xử lý lỗi. Nhớ lại rằng thử truy cập
+các giá trị trong vector <code>args</code> ở index 1 hoặc index 2 sẽ khiến chương trình
+panic nếu vector chứa ít hơn ba phần tử. Hãy thử chạy chương trình
+không có đối số nào; nó sẽ trông như sau:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.0s
+     Running `target/debug/minigrep`
+
+thread 'main' (6023615) panicked at src/main.rs:27:21:
+index out of bounds: the len is 1 but the index is 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p>Dòng <code>index out of bounds: the len is 1 but the index is 1</code> là thông báo
+lỗi dành cho lập trình viên. Nó không giúp người dùng cuối hiểu
+họ nên làm gì. Hãy sửa điều đó ngay.</p>
+<h4 id="improving-the-error-message"><a class="header" href="#improving-the-error-message">Cải thiện thông báo lỗi</a></h4>
+<p>Trong Listing 12-8, ta thêm một kiểm tra trong hàm <code>new</code> để xác nhận
+slice đủ dài trước khi truy cập index 1 và index 2. Nếu slice không
+đủ dài, chương trình panic và hiển thị thông báo lỗi tốt hơn.</p>
+<figure class="listing" id="listing-12-8">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::new(&amp;args);
+</span><span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span>    // --snip--
+    fn new(args: &amp;[String]) -&gt; Config {
+        if args.len() &lt; 3 {
+            panic!("not enough arguments");
+        }
+        // --snip--
+<span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Config { query, file_path }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-8">Listing 12-8</a>: Thêm kiểm tra số lượng đối số</figcaption>
+</figure>
+<p>Code này tương tự <a href="ch09-03-to-panic-or-not-to-panic.html#creating-custom-types-for-validation">hàm <code>Guess::new</code> ta đã viết trong Listing
+9-13</a><!-- ignore -->, nơi ta gọi <code>panic!</code> khi
+đối số <code>value</code> nằm ngoài phạm vi giá trị hợp lệ. Thay vì kiểm tra
+một phạm vi giá trị ở đây, ta kiểm tra độ dài của <code>args</code> ít nhất là
+<code>3</code>, và phần còn lại của hàm có thể hoạt động với giả định rằng
+điều kiện này đã được thỏa. Nếu <code>args</code> có ít hơn ba phần tử, điều kiện này
+sẽ là <code>true</code>, và ta gọi macro <code>panic!</code> để kết thúc chương trình ngay lập tức.</p>
+<p>Với vài dòng code thêm này trong <code>new</code>, hãy chạy lại chương trình không có
+đối số nào để xem lỗi giờ trông thế nào:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.0s
+     Running `target/debug/minigrep`
+
+thread 'main' (6023776) panicked at src/main.rs:26:13:
+not enough arguments
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p>Output này tốt hơn: Giờ ta có một thông báo lỗi hợp lý. Tuy nhiên, ta cũng
+có thông tin thừa không muốn đưa cho người dùng. Có lẽ
+kỹ thuật ta dùng trong Listing 9-13 không phải tốt nhất để dùng ở đây: Một lời gọi
+<code>panic!</code> phù hợp với vấn đề lập trình hơn là vấn đề sử dụng,
+<a href="ch09-03-to-panic-or-not-to-panic.html#guidelines-for-error-handling">như đã bàn ở Chương 9</a><!-- ignore -->. Thay vào đó,
+ta sẽ dùng kỹ thuật kia mà bạn đã học ở Chương 9—<a href="ch09-02-recoverable-errors-with-result.html">trả về một
+<code>Result</code></a><!-- ignore --> cho biết thành công hay lỗi.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="returning-a-result-from-new-instead-of-calling-panic"></a></p>
+<h4 id="returning-a-result-instead-of-calling-panic"><a class="header" href="#returning-a-result-instead-of-calling-panic">Trả về <code>Result</code> thay vì gọi <code>panic!</code></a></h4>
+<p>Thay vào đó ta có thể trả về một giá trị <code>Result</code> chứa một instance <code>Config</code> trong
+trường hợp thành công và mô tả vấn đề trong trường hợp lỗi. Ta cũng
+sẽ đổi tên hàm từ <code>new</code> thành <code>build</code> vì nhiều
+lập trình viên kỳ vọng hàm <code>new</code> không bao giờ thất bại. Khi <code>Config::build</code>
+giao tiếp với <code>main</code>, ta có thể dùng kiểu <code>Result</code> để báo hiệu có
+vấn đề. Sau đó, ta có thể đổi <code>main</code> để chuyển một variant <code>Err</code> thành lỗi
+thiết thực hơn cho người dùng, không kèm đoạn văn bản về <code>thread 'main'</code> và <code>RUST_BACKTRACE</code> mà lời gọi <code>panic!</code> gây ra.</p>
+<p>Listing 12-9 cho thấy những thay đổi cần làm với giá trị trả về của
+hàm ta giờ gọi là <code>Config::build</code> và thân hàm cần
+để trả về <code>Result</code>. Lưu ý rằng code này chưa biên dịch được cho đến khi ta cập nhật cả <code>main</code>,
+điều ta sẽ làm ở listing tiếp theo.</p>
+<figure class="listing" id="listing-12-9">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::new(&amp;args);
+</span><span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Config {
+    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+        if args.len() &lt; 3 {
+            return Err("not enough arguments");
+        }
+
+        let query = args[1].clone();
+        let file_path = args[2].clone();
+
+        Ok(Config { query, file_path })
+    }
+}</code></pre>
+<figcaption><a href="#listing-12-9">Listing 12-9</a>: Trả về <code>Result</code> từ <code>Config::build</code></figcaption>
+</figure>
+<p>Hàm <code>build</code> trả về một <code>Result</code> với instance <code>Config</code> trong trường hợp
+thành công và một string literal trong trường hợp lỗi. Các giá trị lỗi của ta sẽ luôn là
+string literal có lifetime <code>'static</code>.</p>
+<p>Ta đã thực hiện hai thay đổi trong thân hàm: Thay vì gọi <code>panic!</code>
+khi người dùng không truyền đủ đối số, giờ ta trả về giá trị <code>Err</code>, và
+ta đã bọc giá trị trả về <code>Config</code> trong <code>Ok</code>. Các thay đổi này khiến
+hàm tuân theo chữ ký kiểu mới.</p>
+<p>Trả về giá trị <code>Err</code> từ <code>Config::build</code> cho phép hàm <code>main</code>
+xử lý giá trị <code>Result</code> trả về từ hàm <code>build</code> và thoát
+tiến trình gọn gàng hơn trong trường hợp lỗi.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="calling-confignew-and-handling-errors"></a></p>
+<h4 id="calling-configbuild-and-handling-errors"><a class="header" href="#calling-configbuild-and-handling-errors">Gọi <code>Config::build</code> và xử lý lỗi</a></h4>
+<p>Để xử lý trường hợp lỗi và in một thông điệp thân thiện với người dùng, ta cần cập nhật
+<code>main</code> để xử lý <code>Result</code> do <code>Config::build</code> trả về, như trong
+Listing 12-10. Ta cũng sẽ lấy trách nhiệm thoát công cụ dòng
+lệnh với mã lỗi khác không khỏi <code>panic!</code> và tự cài đặt nó bằng
+tay. Trạng thái thoát khác không là quy ước để báo cho tiến trình
+đã gọi chương trình của ta rằng chương trình thoát với trạng thái lỗi.</p>
+<figure class="listing" id="listing-12-10">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span>use std::process;
+
+fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+        println!("Problem parsing arguments: {err}");
+        process::exit(1);
+    });
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-10">Listing 12-10</a>: Thoát với mã lỗi nếu việc build <code>Config</code> thất bại</figcaption>
+</figure>
+<p>Trong listing này, ta đã dùng một method chưa trình bày chi tiết:
+<code>unwrap_or_else</code>, được thư viện chuẩn định nghĩa trên <code>Result&lt;T, E&gt;</code>.
+Dùng <code>unwrap_or_else</code> cho phép ta định nghĩa cách xử lý lỗi tùy biến, không dùng
+<code>panic!</code>. Nếu <code>Result</code> là giá trị <code>Ok</code>, hành vi của method này tương tự
+<code>unwrap</code>: Nó trả về giá trị bên trong mà <code>Ok</code> đang bọc. Tuy nhiên, nếu
+giá trị là <code>Err</code>, method này gọi code trong closure, tức
+một hàm ẩn danh ta định nghĩa và truyền làm đối số cho <code>unwrap_or_else</code>.
+Ta sẽ trình bày closure chi tiết hơn ở <a href="ch13-00-functional-features.html">Chương 13</a><!-- ignore -->. Còn
+bây giờ, bạn chỉ cần biết rằng <code>unwrap_or_else</code> sẽ truyền giá trị bên trong của
+<code>Err</code>, trong trường hợp này là chuỗi static <code>"not enough arguments"</code>
+ta đã thêm trong Listing 12-9, cho closure qua đối số <code>err</code>
+xuất hiện giữa hai dấu sổ dọc. Code trong closure sau đó có thể dùng
+giá trị <code>err</code> khi chạy.</p>
+<p>Ta đã thêm một dòng <code>use</code> mới để đưa <code>process</code> từ thư viện chuẩn vào
+scope. Code trong closure sẽ chạy trong trường hợp lỗi chỉ gồm hai
+dòng: Ta in giá trị <code>err</code> rồi gọi <code>process::exit</code>. Hàm
+<code>process::exit</code> sẽ dừng chương trình ngay lập tức và trả về
+con số được truyền làm mã trạng thái thoát. Điều này tương tự
+cách xử lý dựa trên <code>panic!</code> ta dùng trong Listing 12-8, nhưng ta không còn nhận tất cả
+output thừa nữa. Hãy thử:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running `target/debug/minigrep`
+Problem parsing arguments: not enough arguments
+</code></pre>
+<p>Tuyệt! Output này thân thiện với người dùng hơn nhiều.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="extracting-logic-from-the-main-function"></a></p>
+<h3 id="extracting-logic-from-main"><a class="header" href="#extracting-logic-from-main">Tách logic khỏi <code>main</code></a></h3>
+<p>Giờ ta đã refactor xong phần parse cấu hình, hãy chuyển sang
+logic của chương trình. Như đã nêu ở <a href="#separation-of-concerns-for-binary-projects">“Tách biệt các mối quan tâm trong dự án
+binary”</a><!-- ignore -->, ta sẽ
+tách ra một hàm tên <code>run</code> giữ toàn bộ logic hiện có trong
+hàm <code>main</code> mà không liên quan đến thiết lập cấu hình hay xử lý
+lỗi. Khi xong, hàm <code>main</code> sẽ ngắn gọn và dễ kiểm chứng
+bằng cách xem xét, và ta có thể viết test cho toàn bộ logic còn lại.</p>
+<p>Listing 12-11 cho thấy cải tiến nhỏ, tăng dần là tách ra hàm
+<code>run</code>.</p>
+<figure class="listing" id="listing-12-11">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span><span class="boring">
+</span>fn main() {
+    // --snip--
+
+<span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span>    println!("Searching for {}", config.query);
+    println!("In file {}", config.file_path);
+
+    run(config);
+}
+
+fn run(config: Config) {
+    let contents = fs::read_to_string(config.file_path)
+        .expect("Should have been able to read the file");
+
+    println!("With text:\n{contents}");
+}
+
+// --snip--
+<span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-11">Listing 12-11</a>: Tách ra hàm <code>run</code> chứa phần logic còn lại của chương trình</figcaption>
+</figure>
+<p>Hàm <code>run</code> giờ chứa toàn bộ logic còn lại từ <code>main</code>, bắt đầu
+từ việc đọc file. Hàm <code>run</code> nhận instance <code>Config</code> làm
+đối số.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="returning-errors-from-the-run-function"></a></p>
+<h4 id="returning-errors-from-run"><a class="header" href="#returning-errors-from-run">Trả về lỗi từ <code>run</code></a></h4>
+<p>Với phần logic còn lại của chương trình đã tách vào hàm <code>run</code>, ta có thể
+cải thiện việc xử lý lỗi, như đã làm với <code>Config::build</code> trong Listing 12-9.
+Thay vì để chương trình panic bằng cách gọi <code>expect</code>, hàm <code>run</code>
+sẽ trả về <code>Result&lt;T, E&gt;</code> khi có gì trục trặc. Điều này cho phép
+ta gom thêm logic quanh việc xử lý lỗi vào <code>main</code> theo cách
+thân thiện với người dùng. Listing 12-12 cho thấy những thay đổi cần làm với
+chữ ký và thân của <code>run</code>.</p>
+<figure class="listing" id="listing-12-12">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span>use std::error::Error;
+
+// --snip--
+
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    run(config);
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn run(config: Config) -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+    let contents = fs::read_to_string(config.file_path)?;
+
+    println!("With text:\n{contents}");
+
+    Ok(())
+}
+<span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-12">Listing 12-12</a>: Đổi hàm <code>run</code> để trả về <code>Result</code></figcaption>
+</figure>
+<p>Ta đã thực hiện ba thay đổi đáng kể ở đây. Thứ nhất, ta đổi kiểu trả về của
+hàm <code>run</code> thành <code>Result&lt;(), Box&lt;dyn Error&gt;&gt;</code>. Hàm này trước đây
+trả về kiểu unit, <code>()</code>, và ta giữ nó làm giá trị trả về trong
+trường hợp <code>Ok</code>.</p>
+<p>Với kiểu lỗi, ta dùng trait object <code>Box&lt;dyn Error&gt;</code> (và ta đã đưa
+<code>std::error::Error</code> vào scope bằng câu lệnh <code>use</code> ở đầu). Ta sẽ trình bày
+trait object ở <a href="ch18-00-oop.html">Chương 18</a><!-- ignore -->. Còn bây giờ, chỉ cần biết rằng
+<code>Box&lt;dyn Error&gt;</code> nghĩa là hàm sẽ trả về một kiểu cài đặt
+trait <code>Error</code>, nhưng ta không phải chỉ định giá trị trả về
+thuộc kiểu cụ thể nào. Điều này cho ta sự linh hoạt để trả về các giá trị lỗi có thể
+thuộc kiểu khác nhau trong những trường hợp lỗi khác nhau. Từ khóa <code>dyn</code> là viết tắt của
+<em>dynamic</em>.</p>
+<p>Thứ hai, ta đã bỏ lời gọi <code>expect</code> để dùng toán tử <code>?</code>, như ta
+đã nói ở <a href="ch09-02-recoverable-errors-with-result.html#a-shortcut-for-propagating-errors-the--operator">Chương 9</a><!-- ignore -->. Thay vì
+<code>panic!</code> khi có lỗi, <code>?</code> sẽ trả giá trị lỗi từ hàm hiện tại
+cho bên gọi xử lý.</p>
+<p>Thứ ba, hàm <code>run</code> giờ trả về giá trị <code>Ok</code> trong trường hợp thành công.
+Ta đã khai báo kiểu thành công của hàm <code>run</code> là <code>()</code> trong chữ ký,
+nghĩa là ta cần bọc giá trị kiểu unit trong giá trị <code>Ok</code>. Cú pháp
+<code>Ok(())</code> này thoạt đầu có thể trông hơi lạ. Nhưng dùng <code>()</code> như vậy là
+cách đúng idiom để cho biết ta gọi <code>run</code> chỉ vì side effect của nó;
+nó không trả về giá trị ta cần.</p>
+<p>Khi bạn chạy code này, nó sẽ biên dịch nhưng hiển thị một cảnh báo:</p>
+<pre><code class="language-console">$ cargo run -- the poem.txt
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+warning: unused `Result` that must be used
+  --&gt; src/main.rs:19:5
+   |
+19 |     run(config);
+   |     ^^^^^^^^^^^
+   |
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+19 |     let _ = run(config);
+   |     +++++++
+
+warning: `minigrep` (bin "minigrep") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running `target/debug/minigrep the poem.txt`
+Searching for the
+In file poem.txt
+With text:
+I'm nobody! Who are you?
+Are you nobody, too?
+Then there's a pair of us - don't tell!
+They'd banish us, you know.
+
+How dreary to be somebody!
+How public, like a frog
+To tell your name the livelong day
+To an admiring bog!
+
+</code></pre>
+<p>Rust cho ta biết code đã bỏ qua giá trị <code>Result</code> và giá trị <code>Result</code>
+có thể cho biết có lỗi đã xảy ra. Nhưng ta không kiểm tra xem
+có lỗi hay không, và trình biên dịch nhắc rằng có lẽ ta định
+có code xử lý lỗi ở đây! Hãy khắc phục vấn đề đó ngay.</p>
+<h4 id="handling-errors-returned-from-run-in-main"><a class="header" href="#handling-errors-returned-from-run-in-main">Xử lý lỗi trả về từ <code>run</code> trong <code>main</code></a></h4>
+<p>Ta sẽ kiểm tra lỗi và xử lý chúng bằng kỹ thuật tương tự kỹ thuật đã dùng
+với <code>Config::build</code> trong Listing 12-10, nhưng có chút khác biệt:</p>
+<p><span class="filename">Tên file: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::error::Error;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span><span class="boring">
+</span>fn main() {
+    // --snip--
+
+<span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span>    println!("Searching for {}", config.query);
+    println!("In file {}", config.file_path);
+
+    if let Err(e) = run(config) {
+        println!("Application error: {e}");
+        process::exit(1);
+    }
+}
+<span class="boring">
+</span><span class="boring">fn run(config: Config) -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)?;
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">
+</span><span class="boring">    Ok(())
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p>Ta dùng <code>if let</code> thay vì <code>unwrap_or_else</code> để kiểm tra <code>run</code> có trả về
+giá trị <code>Err</code> không và gọi <code>process::exit(1)</code> nếu có. Hàm <code>run</code>
+không trả về giá trị ta muốn <code>unwrap</code> theo cùng cách
+<code>Config::build</code> trả về instance <code>Config</code>. Vì <code>run</code> trả về <code>()</code> trong
+trường hợp thành công, ta chỉ quan tâm đến việc phát hiện lỗi, nên không cần
+<code>unwrap_or_else</code> trả về giá trị đã unwrap, vốn chỉ là <code>()</code>.</p>
+<p>Thân của <code>if let</code> và của hàm <code>unwrap_or_else</code> giống nhau trong
+cả hai trường hợp: Ta in lỗi và thoát.</p>
+<h3 id="splitting-code-into-a-library-crate"><a class="header" href="#splitting-code-into-a-library-crate">Tách code thành library crate</a></h3>
+<p>Dự án <code>minigrep</code> của ta trông ổn cho đến giờ! Giờ ta sẽ tách
+file <em>src/main.rs</em> và đặt một phần code vào file <em>src/lib.rs</em>. Nhờ vậy, ta
+có thể test code và có file <em>src/main.rs</em> với ít trách nhiệm hơn.</p>
+<p>Hãy định nghĩa code chịu trách nhiệm tìm kiếm văn bản trong <em>src/lib.rs</em> thay
+vì trong <em>src/main.rs</em>, điều sẽ cho phép ta (hay bất kỳ ai khác dùng
+thư viện <code>minigrep</code>) gọi hàm tìm kiếm từ nhiều ngữ cảnh hơn ngoài
+file nhị phân <code>minigrep</code>.</p>
+<p>Trước tiên, hãy định nghĩa chữ ký hàm <code>search</code> trong <em>src/lib.rs</em> như trong
+Listing 12-13, với thân hàm gọi macro <code>unimplemented!</code>. Ta sẽ giải thích
+chữ ký chi tiết hơn khi điền phần cài đặt.</p>
+<figure class="listing" id="listing-12-13">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile">pub fn search&lt;'a&gt;(query: &amp;str, contents: &amp;'a str) -&gt; Vec&lt;&amp;'a str&gt; {
+    unimplemented!();
+}</code></pre>
+<figcaption><a href="#listing-12-13">Listing 12-13</a>: Định nghĩa hàm <code>search</code> trong <em>src/lib.rs</em></figcaption>
+</figure>
+<p>Ta đã dùng từ khóa <code>pub</code> trên định nghĩa hàm để chỉ định <code>search</code>
+là một phần public API của library crate. Giờ ta có một library crate
+dùng được từ binary crate và test được!</p>
+<p>Giờ ta cần đưa code định nghĩa trong <em>src/lib.rs</em> vào scope của
+binary crate trong <em>src/main.rs</em> và gọi nó, như trong Listing 12-14.</p>
+<figure class="listing" id="listing-12-14">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::error::Error;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span><span class="boring">
+</span>// --snip--
+use minigrep::search;
+
+fn main() {
+    // --snip--
+<span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    if let Err(e) = run(config) {
+</span><span class="boring">        println!("Application error: {e}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    }
+</span>}
+
+// --snip--
+
+<span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn run(config: Config) -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+    let contents = fs::read_to_string(config.file_path)?;
+
+    for line in search(&amp;config.query, &amp;contents) {
+        println!("{line}");
+    }
+
+    Ok(())
+}</code></pre>
+<figcaption><a href="#listing-12-14">Listing 12-14</a>: Dùng hàm <code>search</code> của library crate <code>minigrep</code> trong <em>src/main.rs</em></figcaption>
+</figure>
+<p>Ta thêm dòng <code>use minigrep::search</code> để đưa hàm <code>search</code> từ
+library crate vào scope của binary crate. Sau đó, trong hàm <code>run</code>,
+thay vì in nội dung file, ta gọi hàm <code>search</code>
+và truyền giá trị <code>config.query</code> cùng <code>contents</code> làm đối số. Rồi
+<code>run</code> sẽ dùng vòng lặp <code>for</code> để in từng dòng trả về từ <code>search</code>
+khớp với query. Đây cũng là lúc thích hợp để bỏ các lời gọi <code>println!</code> trong
+hàm <code>main</code> vốn hiển thị query và đường dẫn file, để
+chương trình chỉ in kết quả tìm kiếm (nếu không có lỗi).</p>
+<p>Lưu ý rằng hàm search sẽ thu mọi kết quả vào một vector
+nó trả về trước khi có gì được in. Cách cài đặt này có thể chậm
+hiển thị kết quả khi tìm trong file lớn, vì kết quả không được in khi
+vừa tìm thấy; ta sẽ bàn một cách khả dĩ để sửa điều này bằng iterator ở
+Chương 13.</p>
+<p>Phù! Thật nhiều việc, nhưng ta đã chuẩn bị cho thành công trong
+tương lai. Giờ xử lý lỗi dễ hơn nhiều, và ta đã làm code
+module hóa hơn. Từ đây trở đi hầu hết công việc sẽ được làm trong <em>src/lib.rs</em>.</p>
+<p>Hãy tận dụng tính module hóa mới có này bằng cách làm một việc vốn
+khó với code cũ nhưng dễ với code mới: Ta sẽ
+viết vài test!</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch12-02-reading-a-file.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch12-04-testing-the-librarys-functionality.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch12-02-reading-a-file.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch12-04-testing-the-librarys-functionality.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

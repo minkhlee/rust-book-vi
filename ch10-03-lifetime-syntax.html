@@ -1,0 +1,956 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Kiểm tra tính hợp lệ của reference bằng lifetime - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="validating-references-with-lifetimes"><a class="header" href="#validating-references-with-lifetimes">Kiểm tra tính hợp lệ của reference bằng lifetime</a></h2>
+<p>Lifetime là một loại generic khác mà ta đã dùng từ trước. Thay
+vì đảm bảo một kiểu có hành vi ta muốn, lifetime đảm bảo
+reference hợp lệ trong suốt thời gian ta cần.</p>
+<p>Một chi tiết ta chưa bàn trong mục <a href="ch04-02-references-and-borrowing.html#references-and-borrowing">“Reference và
+borrowing”</a><!-- ignore --> ở Chương 4 là
+mọi reference trong Rust đều có một lifetime, tức scope mà trong đó
+reference ấy hợp lệ. Phần lớn thời gian, lifetime là ngầm định và được suy luận,
+cũng như phần lớn thời gian kiểu được suy luận. Ta chỉ bắt buộc phải
+chú thích kiểu khi có thể có nhiều kiểu. Tương tự, ta phải
+chú thích lifetime khi lifetime của các reference có thể liên hệ với nhau theo vài
+cách khác nhau. Rust yêu cầu ta chú thích các mối quan hệ bằng tham số
+lifetime generic để đảm bảo các reference thực tế dùng lúc runtime
+chắc chắn hợp lệ.</p>
+<p>Chú thích lifetime thậm chí không phải khái niệm mà phần lớn ngôn ngữ lập trình khác
+có, nên điều này sẽ có cảm giác lạ lẫm. Dù ta sẽ không trình bày toàn bộ về lifetime
+trong chương này, ta sẽ bàn những cách phổ biến bạn có thể gặp
+cú pháp lifetime để bạn làm quen với khái niệm.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="preventing-dangling-references-with-lifetimes"></a></p>
+<h3 id="dangling-references"><a class="header" href="#dangling-references">Dangling reference</a></h3>
+<p>Mục tiêu chính của lifetime là ngăn dangling reference, thứ mà nếu
+được phép tồn tại sẽ khiến chương trình tham chiếu tới dữ liệu khác với
+dữ liệu nó định tham chiếu. Xét chương trình trong Listing 10-16,
+có một scope ngoài và một scope trong.</p>
+<figure class="listing" id="listing-10-16">
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let r;
+
+    {
+        let x = 5;
+        r = &amp;x;
+    }
+
+    println!("r: {r}");
+}</code></pre>
+<figcaption><a href="#listing-10-16">Listing 10-16</a>: Thử dùng một reference mà giá trị của nó đã ra khỏi scope</figcaption>
+</figure>
+<section class="note" aria-role="note">
+<p>Lưu ý: Các ví dụ trong Listing 10-16, 10-17 và 10-23 khai báo biến
+mà không cho giá trị khởi tạo, nên tên biến tồn tại trong scope
+ngoài. Thoạt nhìn, điều này có vẻ mâu thuẫn với việc Rust
+không có giá trị null. Tuy nhiên, nếu ta thử dùng một biến trước khi gán giá trị cho nó,
+ta sẽ gặp lỗi lúc biên dịch, cho thấy quả thật Rust không cho phép
+giá trị null.</p>
+</section>
+<p>Scope ngoài khai báo một biến tên <code>r</code> không có giá trị khởi tạo, và
+scope trong khai báo một biến tên <code>x</code> với giá trị khởi tạo <code>5</code>. Bên trong
+scope trong, ta thử gán giá trị của <code>r</code> là một reference tới <code>x</code>.
+Sau đó, scope trong kết thúc, và ta thử in giá trị trong <code>r</code>. Code này
+sẽ không biên dịch, vì giá trị mà <code>r</code> tham chiếu tới đã ra khỏi scope
+trước khi ta thử dùng nó. Đây là thông báo lỗi:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0597]: `x` does not live long enough
+ --&gt; src/main.rs:6:13
+  |
+5 |         let x = 5;
+  |             - binding `x` declared here
+6 |         r = &amp;x;
+  |             ^^ borrowed value does not live long enough
+7 |     }
+  |     - `x` dropped here while still borrowed
+8 |
+9 |     println!("r: {r}");
+  |                   - borrow later used here
+
+For more information about this error, try `rustc --explain E0597`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Thông báo lỗi nói rằng biến <code>x</code> “does not live long enough” (không sống đủ lâu).
+Lý do là <code>x</code> sẽ ra khỏi scope khi scope trong kết thúc ở dòng 7.
+Nhưng <code>r</code> vẫn hợp lệ trong scope ngoài; vì scope của nó lớn hơn, ta nói
+nó “sống lâu hơn”. Nếu Rust cho phép code này chạy, <code>r</code> sẽ
+tham chiếu tới vùng nhớ đã được giải phóng khi <code>x</code> ra khỏi scope, và
+bất cứ điều gì ta thử làm với <code>r</code> sẽ không hoạt động đúng. Vậy làm sao Rust
+xác định code này không hợp lệ? Nó dùng borrow checker.</p>
+<h3 id="the-borrow-checker"><a class="header" href="#the-borrow-checker">Borrow checker</a></h3>
+<p>Trình biên dịch Rust có một <em>borrow checker</em> so sánh các scope để xác định
+mọi lần mượn có hợp lệ hay không. Listing 10-17 là cùng đoạn code với Listing
+10-16 nhưng có chú thích cho thấy lifetime của các biến.</p>
+<figure class="listing" id="listing-10-17">
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let r;                // ---------+-- 'a
+                          //          |
+    {                     //          |
+        let x = 5;        // -+-- 'b  |
+        r = &amp;x;           //  |       |
+    }                     // -+       |
+                          //          |
+    println!("r: {r}");   //          |
+}                         // ---------+</code></pre>
+<figcaption><a href="#listing-10-17">Listing 10-17</a>: Chú thích lifetime của <code>r</code> và <code>x</code>, lần lượt tên là <code>'a</code> và <code>'b</code></figcaption>
+</figure>
+<p>Ở đây, ta chú thích lifetime của <code>r</code> bằng <code>'a</code> và lifetime của <code>x</code>
+bằng <code>'b</code>. Như bạn thấy, khối <code>'b</code> bên trong nhỏ hơn nhiều so với khối
+lifetime <code>'a</code> bên ngoài. Lúc biên dịch, Rust so sánh kích thước hai
+lifetime và thấy <code>r</code> có lifetime <code>'a</code> nhưng lại tham chiếu tới vùng nhớ
+có lifetime <code>'b</code>. Chương trình bị từ chối vì <code>'b</code> ngắn hơn
+<code>'a</code>: Đối tượng được tham chiếu không sống lâu bằng reference.</p>
+<p>Listing 10-18 sửa code để không còn dangling reference và
+biên dịch được không lỗi.</p>
+<figure class="listing" id="listing-10-18">
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = 5;            // ----------+-- 'b
+                          //           |
+    let r = &amp;x;           // --+-- 'a  |
+                          //   |       |
+    println!("r: {r}");   //   |       |
+                          // --+       |
+}                         // ----------+</code></pre>
+<figcaption><a href="#listing-10-18">Listing 10-18</a>: Một reference hợp lệ vì dữ liệu có lifetime dài hơn reference</figcaption>
+</figure>
+<p>Ở đây, <code>x</code> có lifetime <code>'b</code>, trong trường hợp này lớn hơn <code>'a</code>. Điều này
+nghĩa là <code>r</code> có thể tham chiếu <code>x</code> vì Rust biết reference trong <code>r</code> sẽ
+luôn hợp lệ khi <code>x</code> còn hợp lệ.</p>
+<p>Giờ bạn đã biết lifetime của reference nằm ở đâu và Rust phân tích
+lifetime thế nào để đảm bảo reference luôn hợp lệ, hãy tìm hiểu lifetime
+generic trong tham số và giá trị trả về của hàm.</p>
+<h3 id="generic-lifetimes-in-functions"><a class="header" href="#generic-lifetimes-in-functions">Lifetime generic trong hàm</a></h3>
+<p>Ta sẽ viết một hàm trả về string slice dài hơn trong hai string slice.
+Hàm này nhận hai string slice và trả về một string slice. Sau khi
+ta cài đặt hàm <code>longest</code>, code trong Listing 10-19 sẽ
+in ra <code>The longest string is abcd</code>.</p>
+<figure class="listing" id="listing-10-19">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore">fn main() {
+    let string1 = String::from("abcd");
+    let string2 = "xyz";
+
+    let result = longest(string1.as_str(), string2);
+    println!("The longest string is {result}");
+}</code></pre>
+<figcaption><a href="#listing-10-19">Listing 10-19</a>: Hàm <code>main</code> gọi hàm <code>longest</code> để tìm string slice dài hơn trong hai string slice</figcaption>
+</figure>
+<p>Lưu ý rằng ta muốn hàm nhận string slice, vốn là reference,
+thay vì string, vì ta không muốn hàm <code>longest</code> lấy
+ownership của các tham số. Xem <a href="ch04-03-slices.html#string-slices-as-parameters">“String slice làm
+tham số”</a><!-- ignore --> ở Chương 4 để biết thêm
+về lý do các tham số ta dùng trong Listing 10-19 là những tham số ta
+muốn.</p>
+<p>Nếu ta thử cài đặt hàm <code>longest</code> như trong Listing 10-20, nó
+sẽ không biên dịch.</p>
+<figure class="listing" id="listing-10-20">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<figcaption><a href="#listing-10-20">Listing 10-20</a>: Một cách cài đặt hàm <code>longest</code> trả về string slice dài hơn trong hai string slice nhưng chưa biên dịch được</figcaption>
+</figure>
+<p>Thay vào đó, ta nhận lỗi sau nói về lifetime:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0106]: missing lifetime specifier
+ --&gt; src/main.rs:9:33
+  |
+9 | fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {
+  |               ----     ----     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `x` or `y`
+help: consider introducing a named lifetime parameter
+  |
+9 | fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+  |           ++++     ++          ++          ++
+
+For more information about this error, try `rustc --explain E0106`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Phần help cho biết kiểu trả về cần một tham số lifetime generic
+vì Rust không biết reference được trả về tham chiếu tới
+<code>x</code> hay <code>y</code>. Thực ra, ta cũng không biết, vì khối <code>if</code> trong thân
+hàm trả về reference tới <code>x</code> còn khối <code>else</code> trả về
+reference tới <code>y</code>!</p>
+<p>Khi định nghĩa hàm này, ta không biết các giá trị cụ thể sẽ
+được truyền vào, nên không biết trường hợp <code>if</code> hay
+trường hợp <code>else</code> sẽ chạy. Ta cũng không biết lifetime cụ thể của các
+reference sẽ được truyền vào, nên không thể nhìn vào các scope như đã làm ở
+Listing 10-17 và 10-18 để xác định reference ta trả về có
+luôn hợp lệ hay không. Borrow checker cũng không xác định được điều này, vì nó
+không biết lifetime của <code>x</code> và <code>y</code> liên hệ thế nào với lifetime của
+giá trị trả về. Để sửa lỗi này, ta sẽ thêm các tham số lifetime generic
+định nghĩa quan hệ giữa các reference để borrow checker có thể
+thực hiện phân tích.</p>
+<h3 id="lifetime-annotation-syntax"><a class="header" href="#lifetime-annotation-syntax">Cú pháp chú thích lifetime</a></h3>
+<p>Chú thích lifetime không thay đổi thời gian sống của bất kỳ reference nào. Thay vào đó,
+chúng mô tả quan hệ giữa lifetime của nhiều reference với
+nhau mà không ảnh hưởng đến các lifetime đó. Cũng như hàm có thể nhận bất kỳ kiểu nào
+khi chữ ký chỉ định tham số kiểu generic, hàm có thể nhận
+reference với bất kỳ lifetime nào bằng cách chỉ định tham số lifetime generic.</p>
+<p>Chú thích lifetime có cú pháp hơi khác thường: Tên của tham số
+lifetime phải bắt đầu bằng dấu nháy đơn (<code>'</code>) và thường toàn chữ thường
+và rất ngắn, như kiểu generic. Phần lớn mọi người dùng tên <code>'a</code> cho
+chú thích lifetime đầu tiên. Ta đặt chú thích tham số lifetime sau dấu <code>&amp;</code> của
+reference, dùng một dấu cách để tách chú thích khỏi kiểu của reference.</p>
+<p>Sau đây là vài ví dụ—một reference tới <code>i32</code> không có tham số lifetime, một
+reference tới <code>i32</code> có tham số lifetime tên <code>'a</code>, và một mutable
+reference tới <code>i32</code> cũng có lifetime <code>'a</code>:</p>
+<pre><code class="language-rust ignore">&amp;i32        // a reference
+&amp;'a i32     // a reference with an explicit lifetime
+&amp;'a mut i32 // a mutable reference with an explicit lifetime</code></pre>
+<p>Một chú thích lifetime đứng riêng không có nhiều ý nghĩa, vì các
+chú thích nhằm cho Rust biết tham số lifetime generic của nhiều
+reference liên hệ với nhau thế nào. Hãy xem các chú thích lifetime
+liên hệ với nhau ra sao trong bối cảnh hàm <code>longest</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-function-signatures"></a></p>
+<h3 id="in-function-signatures"><a class="header" href="#in-function-signatures">Trong chữ ký hàm</a></h3>
+<p>Để dùng chú thích lifetime trong chữ ký hàm, ta cần khai báo
+các tham số lifetime generic trong cặp ngoặc nhọn giữa tên hàm và
+danh sách tham số, như đã làm với tham số kiểu generic.</p>
+<p>Ta muốn chữ ký diễn đạt ràng buộc sau: Reference
+được trả về sẽ hợp lệ chừng nào cả hai tham số còn hợp lệ. Đây là
+quan hệ giữa lifetime của các tham số và giá trị trả về.
+Ta sẽ đặt tên lifetime là <code>'a</code> rồi thêm nó vào mỗi reference, như trong
+Listing 10-21.</p>
+<figure class="listing" id="listing-10-21">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<figcaption><a href="#listing-10-21">Listing 10-21</a>: Định nghĩa hàm <code>longest</code> chỉ định rằng mọi reference trong chữ ký phải có cùng lifetime <code>'a</code></figcaption>
+</figure>
+<p>Code này sẽ biên dịch được và cho kết quả ta muốn khi dùng với
+hàm <code>main</code> trong Listing 10-19.</p>
+<p>Chữ ký hàm giờ cho Rust biết rằng với một lifetime <code>'a</code> nào đó, hàm
+nhận hai tham số, cả hai là string slice sống ít nhất
+lâu bằng lifetime <code>'a</code>. Chữ ký hàm cũng cho Rust biết string
+slice được trả về từ hàm sẽ sống ít nhất lâu bằng lifetime <code>'a</code>.
+Trên thực tế, nghĩa là lifetime của reference do hàm
+<code>longest</code> trả về bằng với lifetime nhỏ hơn trong các lifetime của những giá trị
+mà đối số của hàm tham chiếu tới. Các quan hệ này là thứ ta muốn
+Rust dùng khi phân tích code này.</p>
+<p>Hãy nhớ, khi chỉ định tham số lifetime trong chữ ký hàm này,
+ta không thay đổi lifetime của bất kỳ giá trị nào được truyền vào hay trả về. Thay vào đó,
+ta chỉ định rằng borrow checker nên từ chối mọi giá trị không
+tuân theo các ràng buộc này. Lưu ý rằng hàm <code>longest</code> không cần
+biết chính xác <code>x</code> và <code>y</code> sẽ sống bao lâu, chỉ cần có một scope nào đó có thể
+thế vào <code>'a</code> mà thỏa mãn chữ ký này.</p>
+<p>Khi chú thích lifetime trong hàm, các chú thích nằm ở chữ ký
+hàm, không nằm trong thân hàm. Chú thích lifetime trở thành một phần của
+hợp đồng của hàm, rất giống các kiểu trong chữ ký. Việc
+chữ ký hàm chứa hợp đồng lifetime nghĩa là phân tích mà trình biên dịch
+Rust thực hiện có thể đơn giản hơn. Nếu có vấn đề với cách một hàm được
+chú thích hay cách nó được gọi, lỗi biên dịch có thể chỉ tới phần
+code và các ràng buộc chính xác hơn. Nếu thay vào đó trình biên dịch Rust
+suy luận nhiều hơn về ý định của ta đối với quan hệ giữa các lifetime,
+trình biên dịch có thể chỉ chỉ ra được một chỗ dùng code cách
+nguyên nhân vấn đề nhiều bước.</p>
+<p>Khi ta truyền reference cụ thể cho <code>longest</code>, lifetime cụ thể được
+thế vào <code>'a</code> là phần scope của <code>x</code> chồng lấp với
+scope của <code>y</code>. Nói cách khác, lifetime generic <code>'a</code> sẽ nhận lifetime
+cụ thể bằng với lifetime nhỏ hơn giữa lifetime của <code>x</code> và <code>y</code>. Vì
+ta đã chú thích reference được trả về bằng cùng tham số lifetime <code>'a</code>,
+reference được trả về cũng sẽ hợp lệ trong khoảng thời gian của lifetime nhỏ hơn
+giữa <code>x</code> và <code>y</code>.</p>
+<p>Hãy xem chú thích lifetime hạn chế hàm <code>longest</code> thế nào bằng cách
+truyền vào các reference có lifetime cụ thể khác nhau. Listing 10-22 là
+một ví dụ đơn giản.</p>
+<figure class="listing" id="listing-10-22">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let string1 = String::from("long string is long");
+
+    {
+        let string2 = String::from("xyz");
+        let result = longest(string1.as_str(), string2.as_str());
+        println!("The longest string is {result}");
+    }
+}
+<span class="boring">
+</span><span class="boring">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+</span><span class="boring">    if x.len() &gt; y.len() { x } else { y }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-22">Listing 10-22</a>: Dùng hàm <code>longest</code> với reference tới các giá trị <code>String</code> có lifetime cụ thể khác nhau</figcaption>
+</figure>
+<p>Trong ví dụ này, <code>string1</code> hợp lệ đến cuối scope ngoài, <code>string2</code>
+hợp lệ đến cuối scope trong, và <code>result</code> tham chiếu tới thứ
+hợp lệ đến cuối scope trong. Chạy code này và bạn sẽ thấy
+borrow checker chấp thuận; nó sẽ biên dịch và in ra <code>The longest string is long string is long</code>.</p>
+<p>Tiếp theo, hãy thử một ví dụ cho thấy lifetime của reference trong
+<code>result</code> phải là lifetime nhỏ hơn của hai đối số. Ta sẽ chuyển
+khai báo biến <code>result</code> ra ngoài scope trong nhưng để
+việc gán giá trị cho biến <code>result</code> bên trong scope cùng với
+<code>string2</code>. Sau đó, ta chuyển lệnh <code>println!</code> dùng <code>result</code> ra ngoài
+scope trong, sau khi scope trong đã kết thúc. Code trong Listing 10-23 sẽ
+không biên dịch.</p>
+<figure class="listing" id="listing-10-23">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let string1 = String::from("long string is long");
+    let result;
+    {
+        let string2 = String::from("xyz");
+        result = longest(string1.as_str(), string2.as_str());
+    }
+    println!("The longest string is {result}");
+}
+<span class="boring">
+</span><span class="boring">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+</span><span class="boring">    if x.len() &gt; y.len() { x } else { y }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-23">Listing 10-23</a>: Thử dùng <code>result</code> sau khi <code>string2</code> đã ra khỏi scope</figcaption>
+</figure>
+<p>Khi thử biên dịch code này, ta gặp lỗi sau:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0597]: `string2` does not live long enough
+ --&gt; src/main.rs:6:44
+  |
+5 |         let string2 = String::from("xyz");
+  |             ------- binding `string2` declared here
+6 |         result = longest(string1.as_str(), string2.as_str());
+  |                                            ^^^^^^^ borrowed value does not live long enough
+7 |     }
+  |     - `string2` dropped here while still borrowed
+8 |     println!("The longest string is {result}");
+  |                                      ------ borrow later used here
+
+For more information about this error, try `rustc --explain E0597`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Lỗi cho thấy để <code>result</code> hợp lệ cho câu lệnh <code>println!</code>,
+<code>string2</code> phải hợp lệ đến cuối scope ngoài. Rust biết
+điều này vì ta đã chú thích lifetime của tham số và giá trị trả về
+của hàm bằng cùng tham số lifetime <code>'a</code>.</p>
+<p>Là con người, ta có thể nhìn code này và thấy <code>string1</code> dài hơn
+<code>string2</code>, do đó <code>result</code> sẽ chứa một reference tới <code>string1</code>.
+Vì <code>string1</code> chưa ra khỏi scope, một reference tới <code>string1</code> sẽ
+vẫn hợp lệ cho câu lệnh <code>println!</code>. Tuy nhiên, trình biên dịch không thấy được
+reference hợp lệ trong trường hợp này. Ta đã bảo Rust rằng lifetime của
+reference do hàm <code>longest</code> trả về bằng với lifetime nhỏ hơn trong
+các lifetime của reference được truyền vào. Do đó, borrow checker
+không cho phép code trong Listing 10-23 vì có khả năng có reference không hợp lệ.</p>
+<p>Hãy thử thiết kế thêm các thí nghiệm thay đổi giá trị và lifetime của
+các reference truyền vào hàm <code>longest</code> và cách reference trả về
+được dùng. Hãy đặt giả thuyết xem thí nghiệm của bạn có qua được
+borrow checker không trước khi biên dịch; rồi kiểm tra xem bạn có đúng không!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="thinking-in-terms-of-lifetimes"></a></p>
+<h3 id="relationships"><a class="header" href="#relationships">Các mối quan hệ</a></h3>
+<p>Cách bạn cần chỉ định tham số lifetime phụ thuộc vào việc
+hàm của bạn đang làm gì. Ví dụ, nếu ta đổi phần cài đặt của
+hàm <code>longest</code> để luôn trả về tham số đầu tiên thay vì string slice
+dài nhất, ta sẽ không cần chỉ định lifetime trên tham số <code>y</code>.
+Đoạn code sau sẽ biên dịch được:</p>
+<figure class="listing">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "efghijklmnopqrstuvwxyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;str) -&gt; &amp;'a str {
+    x
+}</code></pre>
+</figure>
+<p>Ta đã chỉ định tham số lifetime <code>'a</code> cho tham số <code>x</code> và kiểu
+trả về, nhưng không cho tham số <code>y</code>, vì lifetime của <code>y</code> không có
+quan hệ gì với lifetime của <code>x</code> hay giá trị trả về.</p>
+<p>Khi trả về một reference từ hàm, tham số lifetime của
+kiểu trả về cần khớp với tham số lifetime của một trong các tham số. Nếu
+reference được trả về <em>không</em> tham chiếu tới một trong các tham số, nó phải tham chiếu
+tới một giá trị được tạo trong hàm này. Tuy nhiên, đó sẽ là một dangling
+reference vì giá trị sẽ ra khỏi scope ở cuối hàm.
+Xét lần thử cài đặt hàm <code>longest</code> sau, vốn sẽ không
+biên dịch:</p>
+<figure class="listing">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;str, y: &amp;str) -&gt; &amp;'a str {
+    let result = String::from("really long string");
+    result.as_str()
+}</code></pre>
+</figure>
+<p>Ở đây, dù ta đã chỉ định tham số lifetime <code>'a</code> cho kiểu
+trả về, cách cài đặt này vẫn không biên dịch được vì lifetime của giá trị
+trả về hoàn toàn không liên quan đến lifetime của các tham số. Đây là
+thông báo lỗi ta nhận được:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0515]: cannot return value referencing local variable `result`
+  --&gt; src/main.rs:11:5
+   |
+11 |     result.as_str()
+   |     ------^^^^^^^^^
+   |     |
+   |     returns a value referencing data owned by the current function
+   |     `result` is borrowed here
+
+For more information about this error, try `rustc --explain E0515`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Vấn đề là <code>result</code> ra khỏi scope và bị dọn dẹp ở cuối
+hàm <code>longest</code>. Ta lại đang thử trả về một reference tới <code>result</code>
+từ hàm. Không có cách nào chỉ định tham số lifetime để
+thay đổi dangling reference đó, và Rust sẽ không cho ta tạo dangling
+reference. Trong trường hợp này, cách sửa tốt nhất là trả về một kiểu dữ liệu owned
+thay vì reference để hàm gọi chịu trách nhiệm
+dọn dẹp giá trị.</p>
+<p>Rốt cuộc, cú pháp lifetime là để nối lifetime của các
+tham số và giá trị trả về của hàm với nhau. Một khi chúng được nối, Rust có
+đủ thông tin để cho phép các thao tác an toàn bộ nhớ và không cho phép các thao tác
+sẽ tạo dangling pointer hoặc vi phạm an toàn bộ nhớ theo cách khác.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-struct-definitions"></a></p>
+<h3 id="in-struct-definitions"><a class="header" href="#in-struct-definitions">Trong định nghĩa struct</a></h3>
+<p>Cho đến giờ, các struct ta định nghĩa đều giữ kiểu owned. Ta có thể định nghĩa struct
+giữ reference, nhưng khi đó ta cần thêm chú thích
+lifetime trên mọi reference trong định nghĩa struct. Listing 10-24 có một
+struct tên <code>ImportantExcerpt</code> giữ một string slice.</p>
+<figure class="listing" id="listing-10-24">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">struct ImportantExcerpt&lt;'a&gt; {
+    part: &amp;'a str,
+}
+
+fn main() {
+    let novel = String::from("Call me Ishmael. Some years ago...");
+    let first_sentence = novel.split('.').next().unwrap();
+    let i = ImportantExcerpt {
+        part: first_sentence,
+    };
+}</code></pre>
+<figcaption><a href="#listing-10-24">Listing 10-24</a>: Một struct giữ reference, đòi hỏi chú thích lifetime</figcaption>
+</figure>
+<p>Struct này có một field duy nhất <code>part</code> giữ một string slice, vốn là một
+reference. Như với kiểu dữ liệu generic, ta khai báo tên của tham số
+lifetime generic trong cặp ngoặc nhọn sau tên struct để
+có thể dùng tham số lifetime trong thân định nghĩa struct.
+Chú thích này nghĩa là một instance của <code>ImportantExcerpt</code> không thể sống lâu hơn reference
+nó giữ trong field <code>part</code>.</p>
+<p>Hàm <code>main</code> ở đây tạo một instance của struct <code>ImportantExcerpt</code>
+giữ reference tới câu đầu tiên của <code>String</code> do
+biến <code>novel</code> sở hữu. Dữ liệu trong <code>novel</code> tồn tại trước khi instance
+<code>ImportantExcerpt</code> được tạo. Ngoài ra, <code>novel</code> không ra khỏi scope cho đến sau khi
+<code>ImportantExcerpt</code> ra khỏi scope, nên reference trong
+instance <code>ImportantExcerpt</code> là hợp lệ.</p>
+<h3 id="lifetime-elision"><a class="header" href="#lifetime-elision">Lifetime elision</a></h3>
+<p>Bạn đã học rằng mọi reference đều có lifetime và bạn cần chỉ định
+tham số lifetime cho hàm hay struct dùng reference. Tuy nhiên, ta
+đã có một hàm trong Listing 4-9, được nêu lại trong Listing 10-25, biên dịch được
+mà không cần chú thích lifetime.</p>
+<figure class="listing" id="listing-10-25">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn first_word(s: &amp;str) -&gt; &amp;str {
+    let bytes = s.as_bytes();
+
+    for (i, &amp;item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &amp;s[0..i];
+        }
+    }
+
+    &amp;s[..]
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let my_string = String::from("hello world");
+</span><span class="boring">
+</span><span class="boring">    // first_word works on slices of `String`s
+</span><span class="boring">    let word = first_word(&amp;my_string[..]);
+</span><span class="boring">
+</span><span class="boring">    let my_string_literal = "hello world";
+</span><span class="boring">
+</span><span class="boring">    // first_word works on slices of string literals
+</span><span class="boring">    let word = first_word(&amp;my_string_literal[..]);
+</span><span class="boring">
+</span><span class="boring">    // Because string literals *are* string slices already,
+</span><span class="boring">    // this works too, without the slice syntax!
+</span><span class="boring">    let word = first_word(my_string_literal);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-25">Listing 10-25</a>: Hàm ta đã định nghĩa trong Listing 4-9, biên dịch được không cần chú thích lifetime dù tham số và kiểu trả về đều là reference</figcaption>
+</figure>
+<p>Lý do hàm này biên dịch được không cần chú thích lifetime mang tính lịch sử:
+Trong các phiên bản đầu (trước 1.0) của Rust, code này sẽ không biên dịch được, vì
+mọi reference đều cần lifetime tường minh. Hồi đó, chữ ký
+hàm sẽ được viết như sau:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;'a str {</code></pre>
+<p>Sau khi viết rất nhiều code Rust, nhóm Rust nhận thấy lập trình viên Rust
+cứ nhập đi nhập lại cùng những chú thích lifetime trong một số
+tình huống nhất định. Các tình huống này dự đoán được và theo vài
+pattern tất định. Các nhà phát triển đã lập trình những pattern này vào code của trình biên dịch để
+borrow checker suy luận được lifetime trong các tình huống đó và
+không cần chú thích tường minh.</p>
+<p>Mẩu lịch sử Rust này đáng nói vì có thể sẽ có thêm
+pattern tất định xuất hiện và được thêm vào trình biên dịch. Trong tương lai,
+có thể còn cần ít chú thích lifetime hơn nữa.</p>
+<p>Các pattern được lập trình vào phần phân tích reference của Rust gọi là
+<em>lifetime elision rule</em> (quy tắc lược bỏ lifetime). Đây không phải quy tắc để lập trình viên tuân theo; chúng là
+một tập các trường hợp cụ thể mà trình biên dịch sẽ xét, và nếu code của bạn
+khớp các trường hợp này, bạn không cần viết lifetime tường minh.</p>
+<p>Các elision rule không cung cấp suy luận đầy đủ. Nếu vẫn còn mơ hồ
+về lifetime của các reference sau khi Rust áp dụng các quy tắc,
+trình biên dịch sẽ không đoán lifetime của các reference còn lại nên là gì.
+Thay vì đoán, trình biên dịch sẽ báo lỗi mà bạn có thể giải quyết
+bằng cách thêm chú thích lifetime.</p>
+<p>Lifetime trên tham số của hàm hay method gọi là <em>input lifetime</em>, còn
+lifetime trên giá trị trả về gọi là <em>output lifetime</em>.</p>
+<p>Trình biên dịch dùng ba quy tắc để tìm ra lifetime của các reference
+khi không có chú thích tường minh. Quy tắc thứ nhất áp dụng cho input
+lifetime, còn quy tắc thứ hai và thứ ba áp dụng cho output lifetime. Nếu
+trình biên dịch đi hết ba quy tắc mà vẫn còn reference
+nó không tìm ra lifetime, trình biên dịch sẽ dừng với một lỗi.
+Các quy tắc này áp dụng cho định nghĩa <code>fn</code> cũng như khối <code>impl</code>.</p>
+<p>Quy tắc thứ nhất là trình biên dịch gán một tham số lifetime cho mỗi
+tham số là reference. Nói cách khác, hàm có một tham số
+nhận một tham số lifetime: <code>fn foo&lt;'a&gt;(x: &amp;'a i32)</code>; hàm có hai
+tham số nhận hai tham số lifetime riêng: <code>fn foo&lt;'a, 'b&gt;(x: &amp;'a i32, y: &amp;'b i32)</code>; và cứ thế.</p>
+<p>Quy tắc thứ hai là, nếu có đúng một tham số input lifetime, lifetime
+đó được gán cho mọi tham số output lifetime: <code>fn foo&lt;'a&gt;(x: &amp;'a i32) -&gt; &amp;'a i32</code>.</p>
+<p>Quy tắc thứ ba là, nếu có nhiều tham số input lifetime, nhưng
+một trong số đó là <code>&amp;self</code> hoặc <code>&amp;mut self</code> vì đây là method, thì lifetime của
+<code>self</code> được gán cho mọi tham số output lifetime. Quy tắc thứ ba này khiến
+method dễ đọc và dễ viết hơn nhiều vì cần ít ký hiệu hơn.</p>
+<p>Hãy giả vờ ta là trình biên dịch. Ta sẽ áp dụng các quy tắc này để tìm ra
+lifetime của các reference trong chữ ký hàm <code>first_word</code> ở
+Listing 10-25. Chữ ký ban đầu không có lifetime nào gắn với các
+reference:</p>
+<pre><code class="language-rust ignore">fn first_word(s: &amp;str) -&gt; &amp;str {</code></pre>
+<p>Sau đó, trình biên dịch áp dụng quy tắc thứ nhất, quy định mỗi tham số
+nhận lifetime riêng. Ta sẽ gọi nó là <code>'a</code> như thường lệ, nên giờ chữ ký là
+thế này:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;str {</code></pre>
+<p>Quy tắc thứ hai áp dụng vì có đúng một input lifetime. Quy tắc
+thứ hai quy định lifetime của tham số đầu vào duy nhất được gán cho
+output lifetime, nên chữ ký giờ là thế này:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;'a str {</code></pre>
+<p>Giờ mọi reference trong chữ ký hàm này đều có lifetime, và
+trình biên dịch có thể tiếp tục phân tích mà không cần lập trình viên chú thích
+lifetime trong chữ ký hàm này.</p>
+<p>Hãy xem một ví dụ khác, lần này dùng hàm <code>longest</code> vốn
+không có tham số lifetime khi ta bắt đầu làm việc với nó trong Listing 10-20:</p>
+<pre><code class="language-rust ignore">fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {</code></pre>
+<p>Hãy áp dụng quy tắc thứ nhất: Mỗi tham số nhận lifetime riêng. Lần này ta
+có hai tham số thay vì một, nên có hai lifetime:</p>
+<pre><code class="language-rust ignore">fn longest&lt;'a, 'b&gt;(x: &amp;'a str, y: &amp;'b str) -&gt; &amp;str {</code></pre>
+<p>Bạn thấy quy tắc thứ hai không áp dụng, vì có nhiều hơn một
+input lifetime. Quy tắc thứ ba cũng không áp dụng, vì <code>longest</code> là
+hàm chứ không phải method, nên không tham số nào là <code>self</code>. Sau khi
+đi hết cả ba quy tắc, ta vẫn chưa tìm ra lifetime của kiểu
+trả về. Đó là lý do ta gặp lỗi khi thử biên dịch code trong
+Listing 10-20: Trình biên dịch đã đi hết các lifetime elision rule nhưng vẫn
+không tìm ra mọi lifetime của các reference trong chữ ký.</p>
+<p>Vì quy tắc thứ ba thực ra chỉ áp dụng trong chữ ký method, tiếp theo ta sẽ xem
+lifetime trong bối cảnh đó để thấy vì sao quy tắc thứ ba khiến ta không phải
+chú thích lifetime trong chữ ký method thường xuyên.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-method-definitions"></a></p>
+<h3 id="in-method-definitions"><a class="header" href="#in-method-definitions">Trong định nghĩa method</a></h3>
+<p>Khi cài đặt method trên một struct có lifetime, ta dùng cùng cú pháp
+với tham số kiểu generic, như trong Listing 10-11. Nơi ta khai báo
+và dùng tham số lifetime phụ thuộc vào việc chúng liên quan đến
+field của struct hay tham số và giá trị trả về của method.</p>
+<p>Tên lifetime cho field của struct luôn cần được khai báo sau từ khóa <code>impl</code>
+rồi dùng sau tên struct vì các lifetime đó là một phần
+của kiểu struct.</p>
+<p>Trong chữ ký method bên trong khối <code>impl</code>, reference có thể gắn với
+lifetime của reference trong field của struct, hoặc có thể độc lập.
+Ngoài ra, các lifetime elision rule thường khiến chú thích lifetime
+không cần thiết trong chữ ký method. Hãy xem vài ví dụ dùng
+struct tên <code>ImportantExcerpt</code> ta đã định nghĩa trong Listing 10-24.</p>
+<p>Trước tiên, ta dùng một method tên <code>level</code> có tham số duy nhất là reference tới
+<code>self</code> và giá trị trả về là <code>i32</code>, không phải reference tới thứ gì:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">struct ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    part: &amp;'a str,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+    fn level(&amp;self) -&gt; i32 {
+        3
+    }
+}
+<span class="boring">
+</span><span class="boring">impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    fn announce_and_return_part(&amp;self, announcement: &amp;str) -&gt; &amp;str {
+</span><span class="boring">        println!("Attention please: {announcement}");
+</span><span class="boring">        self.part
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let novel = String::from("Call me Ishmael. Some years ago...");
+</span><span class="boring">    let first_sentence = novel.split('.').next().unwrap();
+</span><span class="boring">    let i = ImportantExcerpt {
+</span><span class="boring">        part: first_sentence,
+</span><span class="boring">    };
+</span><span class="boring">}</span></code></pre>
+<p>Khai báo tham số lifetime sau <code>impl</code> và việc dùng nó sau tên kiểu
+là bắt buộc, nhưng nhờ elision rule thứ nhất, ta không bắt buộc phải
+chú thích lifetime của reference tới <code>self</code>.</p>
+<p>Đây là một ví dụ mà lifetime elision rule thứ ba áp dụng:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">struct ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    part: &amp;'a str,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    fn level(&amp;self) -&gt; i32 {
+</span><span class="boring">        3
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+    fn announce_and_return_part(&amp;self, announcement: &amp;str) -&gt; &amp;str {
+        println!("Attention please: {announcement}");
+        self.part
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let novel = String::from("Call me Ishmael. Some years ago...");
+</span><span class="boring">    let first_sentence = novel.split('.').next().unwrap();
+</span><span class="boring">    let i = ImportantExcerpt {
+</span><span class="boring">        part: first_sentence,
+</span><span class="boring">    };
+</span><span class="boring">}</span></code></pre>
+<p>Có hai input lifetime, nên Rust áp dụng lifetime elision rule thứ nhất
+và cho cả <code>&amp;self</code> lẫn <code>announcement</code> lifetime riêng. Sau đó, vì
+một trong các tham số là <code>&amp;self</code>, kiểu trả về nhận lifetime của <code>&amp;self</code>,
+và mọi lifetime đều đã được xác định.</p>
+<h3 id="the-static-lifetime"><a class="header" href="#the-static-lifetime">Lifetime static</a></h3>
+<p>Một lifetime đặc biệt ta cần bàn là <code>'static</code>, biểu thị rằng
+reference liên quan <em>có thể</em> sống suốt thời gian chạy của chương trình. Mọi
+string literal đều có lifetime <code>'static</code>, mà ta có thể chú thích như sau:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s: &amp;'static str = "I have a static lifetime.";
+<span class="boring">}</span></code></pre>
+<p>Văn bản của chuỗi này được lưu trực tiếp trong file nhị phân của chương trình, vốn
+luôn sẵn có. Do đó, lifetime của mọi string literal là <code>'static</code>.</p>
+<p>Bạn có thể thấy gợi ý dùng lifetime <code>'static</code> trong thông báo lỗi. Nhưng
+trước khi chỉ định <code>'static</code> làm lifetime cho một reference, hãy nghĩ xem
+reference bạn có thực sự sống suốt vòng đời của
+chương trình hay không, và bạn có muốn vậy không. Phần lớn thời gian, một thông báo lỗi
+gợi ý lifetime <code>'static</code> là kết quả của việc thử tạo dangling
+reference hoặc các lifetime sẵn có không khớp. Trong những trường hợp đó, giải pháp
+là sửa các vấn đề ấy, không phải chỉ định lifetime <code>'static</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="generic-type-parameters-trait-bounds-and-lifetimes-together"></a></p>
+<h2 id="generic-type-parameters-trait-bounds-and-lifetimes"><a class="header" href="#generic-type-parameters-trait-bounds-and-lifetimes">Tham số kiểu generic, trait bound và lifetime</a></h2>
+<p>Hãy xem nhanh cú pháp chỉ định tham số kiểu generic, trait
+bound và lifetime, tất cả trong một hàm!</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest_with_an_announcement(
+</span><span class="boring">        string1.as_str(),
+</span><span class="boring">        string2,
+</span><span class="boring">        "Today is someone's birthday!",
+</span><span class="boring">    );
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>use std::fmt::Display;
+
+fn longest_with_an_announcement&lt;'a, T&gt;(
+    x: &amp;'a str,
+    y: &amp;'a str,
+    ann: T,
+) -&gt; &amp;'a str
+where
+    T: Display,
+{
+    println!("Announcement! {ann}");
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<p>Đây là hàm <code>longest</code> từ Listing 10-21, trả về string slice dài hơn trong
+hai string slice. Nhưng giờ nó có thêm một tham số tên <code>ann</code> thuộc kiểu
+generic <code>T</code>, có thể được điền bằng bất kỳ kiểu nào cài đặt trait <code>Display</code>
+như mệnh đề <code>where</code> chỉ định. Tham số thêm này sẽ được in
+bằng <code>{}</code>, đó là lý do cần trait bound <code>Display</code>. Vì
+lifetime là một loại generic, khai báo của tham số lifetime
+<code>'a</code> và tham số kiểu generic <code>T</code> nằm trong cùng danh sách bên trong cặp ngoặc
+nhọn sau tên hàm.</p>
+<h2 id="summary"><a class="header" href="#summary">Tóm tắt</a></h2>
+<p>Ta đã trình bày rất nhiều trong chương này! Giờ bạn đã biết về tham số kiểu
+generic, trait và trait bound, cùng tham số lifetime generic, bạn đã
+sẵn sàng viết code không lặp lại mà hoạt động trong nhiều tình huống khác nhau.
+Tham số kiểu generic cho phép bạn áp dụng code cho các kiểu khác nhau. Trait và
+trait bound đảm bảo rằng dù các kiểu là generic, chúng vẫn có
+hành vi mà code cần. Bạn đã học cách dùng chú thích lifetime để đảm bảo
+code linh hoạt này không có dangling reference nào. Và toàn bộ
+phân tích này diễn ra lúc biên dịch, không ảnh hưởng đến hiệu năng runtime!</p>
+<p>Tin hay không tùy bạn, còn rất nhiều điều để học về các chủ đề ta bàn trong
+chương này: Chương 18 bàn về trait object, một cách khác để dùng
+trait. Cũng có những kịch bản phức tạp hơn liên quan đến chú thích lifetime
+mà bạn chỉ cần trong các kịch bản rất nâng cao; với những kịch bản đó, bạn nên đọc
+<a href="../reference/trait-bounds.html">Rust Reference</a>. Nhưng tiếp theo, bạn sẽ học cách viết test trong
+Rust để chắc chắn code hoạt động đúng như mong muốn.</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch10-02-traits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch11-00-testing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch10-02-traits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch11-00-testing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

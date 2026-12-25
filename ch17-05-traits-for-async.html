@@ -1,0 +1,780 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Xem kỹ hơn các trait cho async - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="digging-into-the-traits-for-async"></a></p>
+<h2 id="a-closer-look-at-the-traits-for-async"><a class="header" href="#a-closer-look-at-the-traits-for-async">Xem kỹ hơn các trait cho async</a></h2>
+<p>Suốt chương này, ta đã dùng các trait <code>Future</code>, <code>Stream</code>, và <code>StreamExt</code>
+theo nhiều cách. Tuy nhiên đến giờ ta tránh đi quá sâu vào
+chi tiết cách chúng hoạt động hay khớp với nhau thế nào, điều đó ổn trong phần lớn
+công việc Rust hằng ngày. Nhưng đôi khi bạn sẽ gặp
+tình huống cần hiểu thêm vài chi tiết của các trait này,
+cùng với kiểu <code>Pin</code> và trait <code>Unpin</code>. Trong mục này, ta sẽ đào
+vừa đủ để giúp trong các tình huống đó, vẫn để phần đào <em>thật</em> sâu
+cho tài liệu khác.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="future"></a></p>
+<h3 id="the-future-trait"><a class="header" href="#the-future-trait">Trait <code>Future</code></a></h3>
+<p>Hãy bắt đầu bằng việc xem kỹ hơn cách trait <code>Future</code> hoạt động. Đây là cách
+Rust định nghĩa nó:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::pin::Pin;
+use std::task::{Context, Poll};
+
+pub trait Future {
+    type Output;
+
+    fn poll(self: Pin&lt;&amp;mut Self&gt;, cx: &amp;mut Context&lt;'_&gt;) -&gt; Poll&lt;Self::Output&gt;;
+}
+<span class="boring">}</span></code></pre>
+<p>Định nghĩa trait đó gồm một loạt kiểu mới và cả vài cú pháp ta
+chưa thấy, nên hãy đi qua định nghĩa từng phần một.</p>
+<p>Thứ nhất, associated type <code>Output</code> của <code>Future</code> cho biết future resolve thành gì.
+Điều này tương tự associated type <code>Item</code> của trait <code>Iterator</code>.
+Thứ hai, <code>Future</code> có method <code>poll</code>, nhận một reference <code>Pin</code> đặc biệt
+cho tham số <code>self</code> và một mutable reference tới kiểu <code>Context</code>, và
+trả về một <code>Poll&lt;Self::Output&gt;</code>. Ta sẽ nói thêm về <code>Pin</code> và <code>Context</code>
+ngay sau đây. Lúc này, hãy tập trung vào thứ method trả về, kiểu <code>Poll</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub enum Poll&lt;T&gt; {
+    Ready(T),
+    Pending,
+}
+<span class="boring">}</span></code></pre>
+<p>Kiểu <code>Poll</code> này tương tự <code>Option</code>. Nó có một variant mang giá trị,
+<code>Ready(T)</code>, và một variant không mang, <code>Pending</code>. Tuy vậy <code>Poll</code> mang nghĩa khá
+khác <code>Option</code>! Variant <code>Pending</code> cho biết future
+vẫn còn việc phải làm, nên bên gọi cần kiểm tra lại sau. Variant <code>Ready</code>
+cho biết <code>Future</code> đã xong việc và giá trị <code>T</code> đã
+có.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Hiếm khi cần gọi <code>poll</code> trực tiếp, nhưng nếu cần, hãy
+nhớ rằng với hầu hết future, bên gọi không nên gọi <code>poll</code> lần nữa sau khi
+future đã trả về <code>Ready</code>. Nhiều future sẽ panic nếu bị poll lại sau khi
+đã sẵn sàng. Các future an toàn để poll lại sẽ nói rõ điều đó trong
+tài liệu của chúng. Điều này tương tự cách <code>Iterator::next</code> hành xử.</p>
+</section>
+<p>Khi bạn thấy code dùng <code>await</code>, Rust biên dịch nó bên dưới thành code
+gọi <code>poll</code>. Nếu nhìn lại Listing 17-4, nơi ta in ra
+tiêu đề trang của một URL khi nó resolve, Rust biên dịch nó thành thứ
+đại loại (dù không chính xác) như sau:</p>
+<pre><code class="language-rust ignore">match page_title(url).poll() {
+    Ready(page_title) =&gt; match page_title {
+        Some(title) =&gt; println!("The title for {url} was {title}"),
+        None =&gt; println!("{url} had no title"),
+    }
+    Pending =&gt; {
+        // But what goes here?
+    }
+}</code></pre>
+<p>Ta nên làm gì khi future vẫn <code>Pending</code>? Ta cần cách nào đó để thử
+lại, lại, và lại, cho đến khi future cuối cùng sẵn sàng. Nói cách khác,
+ta cần một vòng lặp:</p>
+<pre><code class="language-rust ignore">let mut page_title_fut = page_title(url);
+loop {
+    match page_title_fut.poll() {
+        Ready(value) =&gt; match page_title {
+            Some(title) =&gt; println!("The title for {url} was {title}"),
+            None =&gt; println!("{url} had no title"),
+        }
+        Pending =&gt; {
+            // continue
+        }
+    }
+}</code></pre>
+<p>Tuy nhiên, nếu Rust biên dịch nó thành đúng code đó, mọi <code>await</code> sẽ
+blocking—hoàn toàn ngược với điều ta hướng tới! Thay vào đó, Rust đảm bảo
+vòng lặp có thể trao quyền điều khiển cho thứ gì đó có thể tạm dừng việc trên
+future này để làm việc trên future khác rồi kiểm tra lại cái này sau. Như ta đã
+thấy, thứ đó là async runtime, và việc lập lịch và điều phối
+này là một trong các nhiệm vụ chính của nó.</p>
+<p>Trong mục <a href="ch17-02-concurrency-with-async.html#sending-data-between-two-tasks-using-message-passing">“Gửi dữ liệu giữa hai task bằng message
+passing”</a><!-- ignore -->, ta đã mô tả việc chờ
+<code>rx.recv</code>. Lời gọi <code>recv</code> trả về một future, và await future thì poll nó.
+Ta đã lưu ý rằng runtime sẽ tạm dừng future cho đến khi nó sẵn sàng với
+<code>Some(message)</code> hoặc <code>None</code> khi channel đóng. Với hiểu biết
+sâu hơn về trait <code>Future</code>, và cụ thể là <code>Future::poll</code>, ta có thể
+thấy điều đó hoạt động thế nào. Runtime biết future chưa sẵn sàng khi nó trả về
+<code>Poll::Pending</code>. Ngược lại, runtime biết future <em>đã</em> sẵn sàng và
+cho nó tiến tiếp khi <code>poll</code> trả về <code>Poll::Ready(Some(message))</code> hoặc
+<code>Poll::Ready(None)</code>.</p>
+<p>Chi tiết chính xác cách runtime làm điều đó nằm ngoài phạm vi cuốn sách này,
+nhưng điều then chốt là thấy cơ chế cơ bản của future: runtime <em>poll</em> mỗi
+future nó chịu trách nhiệm, đưa future trở lại trạng thái ngủ khi nó
+chưa sẵn sàng.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="pinning-and-the-pin-and-unpin-traits"></a>
+<a id="the-pin-and-unpin-traits"></a></p>
+<h3 id="the-pin-type-and-the-unpin-trait"><a class="header" href="#the-pin-type-and-the-unpin-trait">Kiểu <code>Pin</code> và trait <code>Unpin</code></a></h3>
+<p>Ở Listing 17-13, ta dùng macro <code>trpl::join!</code> để await ba
+future. Tuy nhiên, thường gặp việc có một tập hợp như vector chứa
+một số future mà đến runtime mới biết số lượng. Hãy đổi Listing
+17-13 thành code trong Listing 17-23, đặt ba future vào một vector
+và gọi hàm <code>trpl::join_all</code> thay thế; code này chưa biên dịch được.</p>
+<figure class="listing" id="listing-17-23">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span><span class="boring">        let (tx, mut rx) = trpl::channel();
+</span><span class="boring">
+</span><span class="boring">        let tx1 = tx.clone();
+</span><span class="boring">        let tx1_fut = async move {
+</span><span class="boring">            let vals = vec![
+</span><span class="boring">                String::from("hi"),
+</span><span class="boring">                String::from("from"),
+</span><span class="boring">                String::from("the"),
+</span><span class="boring">                String::from("future"),
+</span><span class="boring">            ];
+</span><span class="boring">
+</span><span class="boring">            for val in vals {
+</span><span class="boring">                tx1.send(val).unwrap();
+</span><span class="boring">                trpl::sleep(Duration::from_secs(1)).await;
+</span><span class="boring">            }
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        let rx_fut = async {
+</span><span class="boring">            while let Some(value) = rx.recv().await {
+</span><span class="boring">                println!("received '{value}'");
+</span><span class="boring">            }
+</span><span class="boring">        };
+</span><span class="boring">
+</span>        let tx_fut = async move {
+            // --snip--
+<span class="boring">            let vals = vec![
+</span><span class="boring">                String::from("more"),
+</span><span class="boring">                String::from("messages"),
+</span><span class="boring">                String::from("for"),
+</span><span class="boring">                String::from("you"),
+</span><span class="boring">            ];
+</span><span class="boring">
+</span><span class="boring">            for val in vals {
+</span><span class="boring">                tx.send(val).unwrap();
+</span><span class="boring">                trpl::sleep(Duration::from_secs(1)).await;
+</span><span class="boring">            }
+</span>        };
+
+        let futures: Vec&lt;Box&lt;dyn Future&lt;Output = ()&gt;&gt;&gt; =
+            vec![Box::new(tx1_fut), Box::new(rx_fut), Box::new(tx_fut)];
+
+        trpl::join_all(futures).await;
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-23">Listing 17-23</a>: Await các future trong một tập hợp</figcaption>
+</figure>
+<p>Ta đặt mỗi future trong một <code>Box</code> để biến chúng thành <em>trait object</em>, giống như
+đã làm trong mục “Trả về lỗi từ <code>run</code>” ở Chương 12. (Ta sẽ trình bày
+trait object chi tiết ở Chương 18.) Dùng trait object cho ta coi mỗi
+future ẩn danh do các kiểu này tạo ra là cùng một kiểu, vì tất cả
+chúng cài đặt trait <code>Future</code>.</p>
+<p>Điều này có thể gây ngạc nhiên. Xét cho cùng, không khối async nào trả về gì,
+nên mỗi khối tạo ra một <code>Future&lt;Output = ()&gt;</code>. Tuy nhiên hãy nhớ <code>Future</code> là một
+trait, và trình biên dịch tạo một enum duy nhất cho mỗi khối
+async, kể cả khi chúng có kiểu output giống hệt nhau. Giống như bạn không thể đặt hai
+struct viết tay khác nhau vào một <code>Vec</code>, bạn không thể trộn các enum
+do trình biên dịch sinh ra.</p>
+<p>Sau đó ta truyền tập hợp future cho hàm <code>trpl::join_all</code> và
+await kết quả. Tuy nhiên, code này không biên dịch; đây là phần liên quan của
+các thông báo lỗi.</p>
+<pre><code class="language-text">error[E0277]: `dyn Future&lt;Output = ()&gt;` cannot be unpinned
+  --&gt; src/main.rs:48:33
+   |
+48 |         trpl::join_all(futures).await;
+   |                                 ^^^^^ the trait `Unpin` is not implemented for `dyn Future&lt;Output = ()&gt;`
+   |
+   = note: consider using the `pin!` macro
+           consider using `Box::pin` if you need to access the pinned value outside of the current scope
+   = note: required for `Box&lt;dyn Future&lt;Output = ()&gt;&gt;` to implement `Future`
+note: required by a bound in `futures_util::future::join_all::JoinAll`
+  --&gt; file:///home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/futures-util-0.3.30/src/future/join_all.rs:29:8
+   |
+27 | pub struct JoinAll&lt;F&gt;
+   |            ------- required by a bound in this struct
+28 | where
+29 |     F: Future,
+   |        ^^^^^^ required by this bound in `JoinAll`
+</code></pre>
+<p>Ghi chú trong thông báo lỗi này bảo ta nên dùng macro <code>pin!</code> để
+<em>pin</em> các giá trị, tức đặt chúng vào trong kiểu <code>Pin</code>, kiểu này
+đảm bảo các giá trị sẽ không bị move trong bộ nhớ. Thông báo lỗi nói cần pin
+vì <code>dyn Future&lt;Output = ()&gt;</code> cần cài đặt trait <code>Unpin</code>
+mà hiện tại nó chưa cài đặt.</p>
+<p>Hàm <code>trpl::join_all</code> trả về một struct tên <code>JoinAll</code>. Struct đó
+generic trên một kiểu <code>F</code>, bị ràng buộc phải cài đặt trait <code>Future</code>.
+Await trực tiếp một future bằng <code>await</code> sẽ pin future đó một cách ngầm định. Đó là lý do
+ta không cần dùng <code>pin!</code> ở mọi chỗ muốn await future.</p>
+<p>Tuy nhiên, ở đây ta không await trực tiếp một future. Thay vào đó, ta dựng một
+future mới, JoinAll, bằng cách truyền một tập hợp future cho hàm <code>join_all</code>.
+Chữ ký của <code>join_all</code> yêu cầu kiểu của các item trong
+tập hợp đều cài đặt trait <code>Future</code>, và <code>Box&lt;T&gt;</code> chỉ cài đặt <code>Future</code>
+nếu <code>T</code> mà nó bọc là một future cài đặt trait <code>Unpin</code>.</p>
+<p>Thật nhiều thứ để tiếp thu! Để thực sự hiểu, hãy đào sâu thêm một chút
+vào cách trait <code>Future</code> thực sự hoạt động, đặc biệt quanh việc pin. Hãy nhìn
+lại định nghĩa trait <code>Future</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::pin::Pin;
+use std::task::{Context, Poll};
+
+pub trait Future {
+    type Output;
+
+    // Required method
+    fn poll(self: Pin&lt;&amp;mut Self&gt;, cx: &amp;mut Context&lt;'_&gt;) -&gt; Poll&lt;Self::Output&gt;;
+}
+<span class="boring">}</span></code></pre>
+<p>Tham số <code>cx</code> và kiểu <code>Context</code> của nó là chìa khóa để runtime thực sự
+biết khi nào kiểm tra một future bất kỳ mà vẫn lazy. Một lần nữa, chi tiết
+cách điều đó hoạt động nằm ngoài phạm vi chương này, và bạn thường chỉ
+cần nghĩ đến nó khi viết một bản cài đặt <code>Future</code> tùy biến. Thay vào đó ta sẽ
+tập trung vào kiểu của <code>self</code>, vì đây là lần đầu ta thấy một
+method mà <code>self</code> có type annotation. Type annotation cho <code>self</code> hoạt động
+như type annotation cho các tham số hàm khác nhưng có hai khác biệt
+then chốt:</p>
+<ul>
+<li>Nó cho Rust biết <code>self</code> phải là kiểu gì để method được gọi.</li>
+<li>Nó không thể là kiểu bất kỳ. Nó bị giới hạn ở kiểu mà method được
+cài đặt trên đó, một reference hoặc smart pointer tới kiểu đó, hoặc một <code>Pin</code> bọc một
+reference tới kiểu đó.</li>
+</ul>
+<p>Ta sẽ thấy thêm về cú pháp này ở <a href="ch18-00-oop.html">Chương 18</a><!-- ignore -->. Lúc này,
+chỉ cần biết rằng nếu muốn poll một future để kiểm tra nó là
+<code>Pending</code> hay <code>Ready(Output)</code>, ta cần một mutable reference được bọc trong <code>Pin</code> tới
+kiểu đó.</p>
+<p><code>Pin</code> là một wrapper cho các kiểu giống pointer như <code>&amp;</code>, <code>&amp;mut</code>, <code>Box</code>, và <code>Rc</code>.
+(Về kỹ thuật, <code>Pin</code> làm việc với các kiểu cài đặt trait <code>Deref</code> hoặc <code>DerefMut</code>,
+nhưng thực chất điều này tương đương với việc chỉ làm việc với reference và
+smart pointer.) <code>Pin</code> bản thân không phải pointer và không có hành vi
+riêng nào như <code>Rc</code> và <code>Arc</code> có với reference counting; nó thuần túy là công cụ
+trình biên dịch dùng để ép các ràng buộc lên việc dùng pointer.</p>
+<p>Nhớ rằng <code>await</code> được cài đặt qua các lời gọi <code>poll</code> bắt đầu
+giải thích thông báo lỗi ta thấy lúc nãy, nhưng lỗi đó nói về <code>Unpin</code>, không phải
+<code>Pin</code>. Vậy chính xác <code>Pin</code> liên quan tới <code>Unpin</code> thế nào, và vì sao <code>Future</code> cần
+<code>self</code> nằm trong kiểu <code>Pin</code> để gọi <code>poll</code>?</p>
+<p>Nhớ lại từ phần trước của chương rằng một chuỗi await point trong một future
+được biên dịch thành state machine, và trình biên dịch đảm bảo state
+machine đó tuân theo mọi quy tắc an toàn thông thường của Rust, gồm borrowing
+và ownership. Để làm được, Rust xem dữ liệu nào cần giữa một
+await point và hoặc await point kế tiếp hoặc cuối khối async. Rồi nó
+tạo một variant tương ứng trong state machine đã biên dịch. Mỗi
+variant có quyền truy cập cần thiết tới dữ liệu sẽ dùng trong đoạn
+mã nguồn đó, dù bằng cách lấy ownership dữ liệu đó hay bằng cách lấy
+mutable hoặc immutable reference tới nó.</p>
+<p>Đến đây vẫn ổn: nếu ta làm sai gì về ownership hay reference trong
+một khối async, borrow checker sẽ báo. Khi ta muốn move
+future tương ứng với khối đó—như move nó vào một <code>Vec</code> để
+truyền cho <code>join_all</code>—mọi thứ rắc rối hơn.</p>
+<p>Khi ta move một future—dù bằng cách đẩy nó vào một cấu trúc dữ liệu để dùng làm
+iterator với <code>join_all</code> hay bằng cách trả nó về từ hàm—điều đó thực ra nghĩa là
+move state machine Rust tạo cho ta. Và khác với hầu hết kiểu khác trong
+Rust, các future Rust tạo cho khối async có thể có reference tới
+chính chúng trong các field của một variant bất kỳ, như minh họa giản lược trong Hình 17-4.</p>
+<figure>
+<img alt="Một bảng một cột, ba hàng biểu diễn một future, fut1, có các giá trị dữ liệu 0 và 1 ở hai hàng đầu và một mũi tên chỉ từ hàng thứ ba ngược về hàng thứ hai, biểu diễn một reference nội bộ bên trong future." src="img/trpl17-04.svg" class="center" />
+<figcaption>Hình 17-4: Một kiểu dữ liệu tự tham chiếu</figcaption>
+</figure>
+<p>Tuy nhiên, mặc định thì bất kỳ đối tượng nào có reference tới chính nó đều không an toàn để move,
+vì reference luôn trỏ tới địa chỉ bộ nhớ thực của thứ chúng
+tham chiếu (xem Hình 17-5). Nếu bạn move chính cấu trúc dữ liệu, các
+reference nội bộ đó sẽ vẫn trỏ tới vị trí cũ. Thế nhưng,
+vị trí bộ nhớ đó giờ không hợp lệ. Một là, giá trị của nó sẽ không được cập nhật
+khi bạn thay đổi cấu trúc dữ liệu. Hai là—quan trọng hơn—
+máy tính giờ được tự do tái sử dụng vùng nhớ đó cho mục đích khác! Bạn có thể
+rốt cuộc đọc phải dữ liệu hoàn toàn không liên quan.</p>
+<figure>
+<img alt="Hai bảng, mô tả hai future, fut1 và fut2, mỗi bảng có một cột và ba hàng, biểu diễn kết quả của việc move một future ra khỏi fut1 vào fut2. Bảng thứ nhất, fut1, bị làm mờ, với dấu chấm hỏi ở mỗi ô, biểu diễn bộ nhớ không xác định. Bảng thứ hai, fut2, có 0 và 1 ở hàng thứ nhất và thứ hai và một mũi tên chỉ từ hàng thứ ba của nó ngược về hàng thứ hai của fut1, biểu diễn một pointer đang tham chiếu vị trí cũ trong bộ nhớ của future trước khi nó bị move." src="img/trpl17-05.svg" class="center" />
+<figcaption>Hình 17-5: Kết quả không an toàn của việc move một kiểu dữ liệu tự tham chiếu</figcaption>
+</figure>
+<p>Về lý thuyết, trình biên dịch Rust có thể thử cập nhật mọi reference tới một
+đối tượng mỗi khi nó bị move, nhưng điều đó có thể thêm nhiều overhead hiệu năng,
+nhất là nếu cả một mạng lưới reference cần cập nhật. Nếu thay vào đó ta
+đảm bảo được cấu trúc dữ liệu đang xét <em>không di chuyển trong bộ nhớ</em>, ta sẽ không phải
+cập nhật reference nào. Đây chính xác là việc của borrow checker trong Rust:
+trong code an toàn, nó ngăn bạn move bất kỳ item nào đang có reference hoạt động tới
+nó.</p>
+<p><code>Pin</code> xây trên điều đó để cho ta đúng đảm bảo cần thiết. Khi ta <em>pin</em> một
+giá trị bằng cách bọc một pointer tới giá trị đó trong <code>Pin</code>, nó không thể move nữa. Do đó,
+nếu bạn có <code>Pin&lt;Box&lt;SomeType&gt;&gt;</code>, bạn thực ra pin giá trị <code>SomeType</code>, <em>không phải</em>
+pointer <code>Box</code>. Hình 17-6 minh họa quá trình này.</p>
+<figure>
+<img alt="Ba ô đặt cạnh nhau. Ô thứ nhất ghi nhãn “Pin”, ô thứ hai “b1”, và ô thứ ba “pinned”. Trong “pinned” là một bảng ghi nhãn “fut”, có một cột; nó biểu diễn một future với các ô cho từng phần của cấu trúc dữ liệu. Ô đầu tiên có giá trị “0”, ô thứ hai có một mũi tên đi ra và chỉ tới ô thứ tư cũng là ô cuối, có giá trị “1”, và ô thứ ba có đường nét đứt cùng dấu ba chấm để cho biết có thể có các phần khác của cấu trúc dữ liệu. Tổng thể, bảng “fut” biểu diễn một future tự tham chiếu. Một mũi tên rời ô ghi nhãn “Pin”, đi qua ô ghi nhãn “b1” và kết thúc bên trong ô “pinned” tại bảng “fut”." src="img/trpl17-06.svg" class="center" />
+<figcaption>Hình 17-6: Pin một `Box` trỏ tới một kiểu future tự tham chiếu</figcaption>
+</figure>
+<p>Thực ra, pointer <code>Box</code> vẫn di chuyển tự do được. Nhớ rằng: ta quan tâm đến
+việc đảm bảo dữ liệu rốt cuộc được tham chiếu nằm yên tại chỗ. Nếu một pointer
+di chuyển, <em>nhưng dữ liệu nó trỏ tới</em> vẫn ở cùng chỗ, như trong Hình
+17-7, thì không có vấn đề tiềm ẩn nào. (Như một bài tập độc lập, hãy xem tài liệu
+của các kiểu cũng như module <code>std::pin</code> và thử tìm ra cách bạn làm
+điều này với một <code>Pin</code> bọc một <code>Box</code>.) Điều then chốt là bản thân kiểu tự tham chiếu
+không thể move, vì nó vẫn được pin.</p>
+<figure>
+<img alt="Bốn ô đặt thành ba cột đại khái, giống hệt sơ đồ trước với một thay đổi ở cột thứ hai. Giờ có hai ô ở cột thứ hai, ghi nhãn “b1” và “b2”, “b1” bị làm mờ, và mũi tên từ “Pin” đi qua “b2” thay vì “b1”, cho biết pointer đã chuyển từ “b1” sang “b2”, nhưng dữ liệu trong “pinned” không di chuyển." src="img/trpl17-07.svg" class="center" />
+<figcaption>Hình 17-7: Move một `Box` trỏ tới một kiểu future tự tham chiếu</figcaption>
+</figure>
+<p>Tuy nhiên, hầu hết kiểu hoàn toàn an toàn để move, kể cả khi chúng tình cờ nằm
+sau một pointer <code>Pin</code>. Ta chỉ cần nghĩ về việc pin khi item có
+reference nội bộ. Các giá trị nguyên thủy như số và Boolean là an toàn
+vì hiển nhiên chúng không có reference nội bộ nào.
+Hầu hết kiểu bạn thường làm việc trong Rust cũng vậy. Chẳng hạn bạn có thể move
+một <code>Vec</code> mà không phải lo. Với những gì đã thấy đến giờ, nếu
+bạn có một <code>Pin&lt;Vec&lt;String&gt;&gt;</code>, bạn sẽ phải làm mọi thứ qua các API an toàn nhưng
+hạn chế do <code>Pin</code> cung cấp, dù một <code>Vec&lt;String&gt;</code> luôn an toàn
+để move nếu không có reference nào khác tới nó. Ta cần một cách báo cho
+trình biên dịch rằng move item trong những trường hợp như vậy là ổn—và đó là
+lúc <code>Unpin</code> vào cuộc.</p>
+<p><code>Unpin</code> là một marker trait, tương tự các trait <code>Send</code> và <code>Sync</code> ta thấy ở
+Chương 16, và do đó không có chức năng riêng nào. Marker trait chỉ tồn tại
+để báo cho trình biên dịch rằng dùng kiểu cài đặt một trait cho trước trong một
+ngữ cảnh cụ thể là an toàn. <code>Unpin</code> báo cho trình biên dịch rằng một kiểu cho trước <em>không</em>
+cần giữ đảm bảo nào về việc giá trị đang xét có thể được move
+an toàn hay không.</p>
+<p>Cũng như với <code>Send</code> và <code>Sync</code>, trình biên dịch tự động cài đặt <code>Unpin</code>
+cho mọi kiểu mà nó chứng minh được là an toàn. Một trường hợp đặc biệt, lại tương tự
+<code>Send</code> và <code>Sync</code>, là khi <code>Unpin</code> <em>không</em> được cài đặt cho một kiểu.
+Ký hiệu cho điều này là <code>impl !Unpin for <em>SomeType</em></code>, trong đó
+<code><em>SomeType</em></code> là tên một kiểu <em>có</em> cần giữ
+các đảm bảo đó để an toàn mỗi khi một pointer tới kiểu đó được dùng trong <code>Pin</code>.</p>
+<p>Nói cách khác, có hai điều cần ghi nhớ về quan hệ
+giữa <code>Pin</code> và <code>Unpin</code>. Thứ nhất, <code>Unpin</code> là trường hợp “bình thường”, và <code>!Unpin</code> là
+trường hợp đặc biệt. Thứ hai, việc một kiểu cài đặt <code>Unpin</code> hay <code>!Unpin</code> <em>chỉ</em>
+quan trọng khi bạn dùng một pointer đã pin tới kiểu đó như <code>Pin&lt;&amp;mut
+<em>SomeType</em>&gt;</code>.</p>
+<p>Để cụ thể hóa, hãy nghĩ về một <code>String</code>: nó có độ dài và các ký tự Unicode
+tạo nên nó. Ta có thể bọc một <code>String</code> trong <code>Pin</code>, như trong Hình
+17-8. Tuy nhiên, <code>String</code> tự động cài đặt <code>Unpin</code>, cũng như hầu hết kiểu khác
+trong Rust.</p>
+<figure>
+<img alt="Một ô ghi nhãn “Pin” bên trái với một mũi tên đi từ nó tới một ô ghi nhãn “String” bên phải. Ô “String” chứa dữ liệu 5usize, biểu diễn độ dài chuỗi, và các chữ cái “h”, “e”, “l”, “l”, và “o” biểu diễn các ký tự của chuỗi “hello” lưu trong instance String này. Một hình chữ nhật nét chấm bao quanh ô “String” và nhãn của nó, nhưng không bao ô “Pin”." src="img/trpl17-08.svg" class="center" />
+<figcaption>Hình 17-8: Pin một `String`; đường nét chấm cho biết `String` cài đặt trait `Unpin` và do đó không bị pin</figcaption>
+</figure>
+<p>Kết quả là, ta có thể làm những việc sẽ không hợp lệ nếu <code>String</code> cài đặt
+<code>!Unpin</code>, như thay một chuỗi bằng chuỗi khác tại đúng cùng
+vị trí trong bộ nhớ như trong Hình 17-9. Điều này không vi phạm hợp đồng của <code>Pin</code>,
+vì <code>String</code> không có reference nội bộ nào khiến nó không an toàn để move.
+Đó chính là lý do nó cài đặt <code>Unpin</code> thay vì <code>!Unpin</code>.</p>
+<figure>
+<img alt="Cùng dữ liệu chuỗi “hello” từ ví dụ trước, giờ ghi nhãn “s1” và bị làm mờ. Ô “Pin” từ ví dụ trước giờ trỏ tới một instance String khác, ghi nhãn “s2”, hợp lệ, có độ dài 7usize, và chứa các ký tự của chuỗi “goodbye”. s2 được bao bởi một hình chữ nhật nét chấm vì nó cũng cài đặt trait Unpin." src="img/trpl17-09.svg" class="center" />
+<figcaption>Hình 17-9: Thay `String` bằng một `String` hoàn toàn khác trong bộ nhớ</figcaption>
+</figure>
+<p>Giờ ta biết đủ để hiểu các lỗi được báo cho lời gọi <code>join_all</code> đó
+ở Listing 17-23. Ban đầu ta thử move các future do
+khối async tạo ra vào một <code>Vec&lt;Box&lt;dyn Future&lt;Output = ()&gt;&gt;&gt;</code>, nhưng như đã thấy,
+các future đó có thể có reference nội bộ, nên chúng không tự động
+cài đặt <code>Unpin</code>. Khi đã pin chúng, ta có thể truyền kiểu <code>Pin</code> kết quả vào
+<code>Vec</code>, tự tin rằng dữ liệu bên dưới trong các future sẽ <em>không</em> bị
+move. Listing 17-24 cho thấy cách sửa code bằng cách gọi macro <code>pin!</code>
+tại nơi mỗi trong ba future được định nghĩa và điều chỉnh kiểu trait object.</p>
+<figure class="listing" id="listing-17-24">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span>use std::pin::{Pin, pin};
+
+// --snip--
+
+<span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span><span class="boring">        let (tx, mut rx) = trpl::channel();
+</span><span class="boring">
+</span><span class="boring">        let tx1 = tx.clone();
+</span>        let tx1_fut = pin!(async move {
+            // --snip--
+<span class="boring">            let vals = vec![
+</span><span class="boring">                String::from("hi"),
+</span><span class="boring">                String::from("from"),
+</span><span class="boring">                String::from("the"),
+</span><span class="boring">                String::from("future"),
+</span><span class="boring">            ];
+</span><span class="boring">
+</span><span class="boring">            for val in vals {
+</span><span class="boring">                tx1.send(val).unwrap();
+</span><span class="boring">                trpl::sleep(Duration::from_secs(1)).await;
+</span><span class="boring">            }
+</span>        });
+
+        let rx_fut = pin!(async {
+            // --snip--
+<span class="boring">            while let Some(value) = rx.recv().await {
+</span><span class="boring">                println!("received '{value}'");
+</span><span class="boring">            }
+</span>        });
+
+        let tx_fut = pin!(async move {
+            // --snip--
+<span class="boring">            let vals = vec![
+</span><span class="boring">                String::from("more"),
+</span><span class="boring">                String::from("messages"),
+</span><span class="boring">                String::from("for"),
+</span><span class="boring">                String::from("you"),
+</span><span class="boring">            ];
+</span><span class="boring">
+</span><span class="boring">            for val in vals {
+</span><span class="boring">                tx.send(val).unwrap();
+</span><span class="boring">                trpl::sleep(Duration::from_secs(1)).await;
+</span><span class="boring">            }
+</span>        });
+
+        let futures: Vec&lt;Pin&lt;&amp;mut dyn Future&lt;Output = ()&gt;&gt;&gt; =
+            vec![tx1_fut, rx_fut, tx_fut];
+<span class="boring">
+</span><span class="boring">        trpl::join_all(futures).await;
+</span><span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-24">Listing 17-24</a>: Pin các future để có thể move chúng vào vector</figcaption>
+</figure>
+<p>Ví dụ này giờ biên dịch và chạy được, và ta có thể thêm hay bớt future khỏi
+vector lúc runtime và join tất cả.</p>
+<p><code>Pin</code> và <code>Unpin</code> chủ yếu quan trọng khi xây thư viện cấp thấp hơn, hoặc
+khi bạn xây chính một runtime, hơn là với code Rust hằng ngày.
+Tuy nhiên, khi thấy các trait này trong thông báo lỗi, giờ bạn sẽ có ý tưởng
+tốt hơn về cách sửa code!</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Sự kết hợp <code>Pin</code> và <code>Unpin</code> này cho phép cài đặt an toàn
+cả một lớp kiểu phức tạp trong Rust mà nếu không sẽ rất
+khó vì chúng tự tham chiếu. Các kiểu cần <code>Pin</code> hiện xuất hiện
+nhiều nhất trong Rust async, nhưng thỉnh thoảng bạn cũng có thể thấy
+chúng trong ngữ cảnh khác.</p>
+<p>Chi tiết cụ thể về cách <code>Pin</code> và <code>Unpin</code> hoạt động, và các quy tắc chúng phải
+giữ, được trình bày kỹ trong tài liệu API của <code>std::pin</code>, nên
+nếu muốn tìm hiểu thêm, đó là nơi tuyệt vời để bắt đầu.</p>
+<p>Nếu muốn hiểu chi tiết hơn nữa cách mọi thứ hoạt động bên dưới,
+hãy xem Chương <a href="https://rust-lang.github.io/async-book/02_execution/01_chapter.html">2</a><!-- ignore --> và
+<a href="https://rust-lang.github.io/async-book/04_pinning/01_chapter.html">4</a><!-- ignore --> của
+<a href="https://rust-lang.github.io/async-book/"><em>Asynchronous Programming in Rust</em></a>.</p>
+</section>
+<h3 id="the-stream-trait"><a class="header" href="#the-stream-trait">Trait <code>Stream</code></a></h3>
+<p>Giờ bạn đã nắm sâu hơn về <code>Future</code>, <code>Pin</code>, và <code>Unpin</code>, ta
+có thể chuyển sự chú ý sang trait <code>Stream</code>. Như bạn đã học ở phần trước của
+chương, stream tương tự iterator bất đồng bộ. Tuy nhiên, khác với <code>Iterator</code> và
+<code>Future</code>, <code>Stream</code> chưa có định nghĩa trong thư viện chuẩn tại thời điểm
+viết sách, nhưng <em>có</em> một định nghĩa rất phổ biến từ crate <code>futures</code>
+được dùng khắp hệ sinh thái.</p>
+<p>Hãy ôn lại định nghĩa của các trait <code>Iterator</code> và <code>Future</code> trước khi
+xem một trait <code>Stream</code> có thể gộp chúng lại thế nào. Từ <code>Iterator</code>, ta
+có ý tưởng về một dãy: method <code>next</code> của nó cung cấp một
+<code>Option&lt;Self::Item&gt;</code>. Từ <code>Future</code>, ta có ý tưởng về tính sẵn sàng theo thời gian:
+method <code>poll</code> của nó cung cấp một <code>Poll&lt;Self::Output&gt;</code>. Để biểu diễn một dãy
+item trở nên sẵn sàng theo thời gian, ta định nghĩa một trait <code>Stream</code> gộp các
+đặc điểm đó lại:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::pin::Pin;
+use std::task::{Context, Poll};
+
+trait Stream {
+    type Item;
+
+    fn poll_next(
+        self: Pin&lt;&amp;mut Self&gt;,
+        cx: &amp;mut Context&lt;'_&gt;
+    ) -&gt; Poll&lt;Option&lt;Self::Item&gt;&gt;;
+}
+<span class="boring">}</span></code></pre>
+<p>Trait <code>Stream</code> định nghĩa một associated type tên <code>Item</code> cho kiểu của các
+item do stream tạo ra. Điều này tương tự <code>Iterator</code>, nơi có thể có
+từ không đến nhiều item, và khác <code>Future</code>, nơi luôn có một
+<code>Output</code> duy nhất, kể cả khi đó là kiểu unit <code>()</code>.</p>
+<p><code>Stream</code> cũng định nghĩa một method để lấy các item đó. Ta gọi nó là <code>poll_next</code>, để
+làm rõ rằng nó poll theo cùng cách <code>Future::poll</code> làm và tạo ra một
+dãy item theo cùng cách <code>Iterator::next</code> làm. Kiểu trả về của nó
+kết hợp <code>Poll</code> với <code>Option</code>. Kiểu bên ngoài là <code>Poll</code>, vì nó phải được
+kiểm tra tính sẵn sàng, giống như future. Kiểu bên trong là <code>Option</code>,
+vì nó cần báo hiệu còn thông điệp nữa hay không, giống như iterator.</p>
+<p>Thứ gì đó rất giống định nghĩa này nhiều khả năng sẽ trở thành một phần của
+thư viện chuẩn Rust. Trong lúc chờ, nó thuộc bộ công cụ của hầu hết runtime,
+nên bạn có thể dựa vào nó, và mọi thứ ta trình bày tiếp theo nhìn chung đều áp dụng!</p>
+<p>Tuy nhiên, trong các ví dụ ta thấy ở mục <a href="ch17-04-streams.html">“Stream: các future theo dãy”</a><!--
+ignore -->, ta không dùng <code>poll_next</code> <em>hay</em> <code>Stream</code>, mà
+dùng <code>next</code> và <code>StreamExt</code>. Dĩ nhiên ta <em>có thể</em> làm việc trực tiếp với
+API <code>poll_next</code> bằng cách tự tay viết các state machine <code>Stream</code> của riêng mình,
+giống như ta <em>có thể</em> làm việc với future trực tiếp qua method <code>poll</code> của chúng. Nhưng dùng
+<code>await</code> dễ chịu hơn nhiều, và trait <code>StreamExt</code> cung cấp method <code>next</code>
+để ta làm đúng điều đó:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span><span class="boring">use std::pin::Pin;
+</span><span class="boring">use std::task::{Context, Poll};
+</span><span class="boring">
+</span><span class="boring">trait Stream {
+</span><span class="boring">    type Item;
+</span><span class="boring">    fn poll_next(
+</span><span class="boring">        self: Pin&lt;&amp;mut Self&gt;,
+</span><span class="boring">        cx: &amp;mut Context&lt;'_&gt;,
+</span><span class="boring">    ) -&gt; Poll&lt;Option&lt;Self::Item&gt;&gt;;
+</span><span class="boring">}
+</span><span class="boring">
+</span>trait StreamExt: Stream {
+    async fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;
+    where
+        Self: Unpin;
+
+    // other methods...
+}
+<span class="boring">}</span></code></pre>
+<section class="note" aria-role="note">
+<p>Lưu ý: Định nghĩa thực tế ta dùng ở phần trước của chương trông hơi
+khác thế này, vì nó hỗ trợ các phiên bản Rust chưa
+hỗ trợ dùng hàm async trong trait. Kết quả là nó trông như sau:</p>
+<pre><code class="language-rust ignore">fn next(&amp;mut self) -&gt; Next&lt;'_, Self&gt; where Self: Unpin;</code></pre>
+<p>Kiểu <code>Next</code> đó là một <code>struct</code> cài đặt <code>Future</code> và cho phép ta đặt tên
+lifetime của reference tới <code>self</code> bằng <code>Next&lt;'_, Self&gt;</code>, để <code>await</code>
+làm việc được với method này.</p>
+</section>
+<p>Trait <code>StreamExt</code> cũng là nơi chứa mọi method thú vị có thể
+dùng với stream. <code>StreamExt</code> được tự động cài đặt cho mọi kiểu
+cài đặt <code>Stream</code>, nhưng các trait này được định nghĩa tách riêng để
+cộng đồng có thể cải tiến dần các API tiện lợi mà không ảnh hưởng đến trait
+nền tảng.</p>
+<p>Trong phiên bản <code>StreamExt</code> dùng trong crate <code>trpl</code>, trait không chỉ
+định nghĩa method <code>next</code> mà còn cung cấp một cài đặt mặc định của <code>next</code>
+xử lý đúng các chi tiết của việc gọi <code>Stream::poll_next</code>. Điều này nghĩa là
+kể cả khi cần viết kiểu dữ liệu streaming của riêng mình, bạn <em>chỉ</em> phải
+cài đặt <code>Stream</code>, và rồi bất kỳ ai dùng kiểu dữ liệu của bạn đều có thể dùng
+<code>StreamExt</code> và các method của nó với kiểu đó một cách tự động.</p>
+<p>Đó là tất cả những gì ta sẽ trình bày về chi tiết cấp thấp của các trait này. Để
+khép lại, hãy xét xem future (gồm cả stream), task, và thread
+khớp với nhau thế nào!</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch17-04-streams.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch17-06-futures-tasks-threads.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch17-04-streams.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch17-06-futures-tasks-threads.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

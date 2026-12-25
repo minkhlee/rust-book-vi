@@ -1,0 +1,499 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Lưu danh sách giá trị bằng vector - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="storing-lists-of-values-with-vectors"><a class="header" href="#storing-lists-of-values-with-vectors">Lưu danh sách giá trị bằng vector</a></h2>
+<p>Kiểu collection đầu tiên ta xem là <code>Vec&lt;T&gt;</code>, còn gọi là vector.
+Vector cho phép bạn lưu nhiều hơn một giá trị trong một cấu trúc dữ liệu duy nhất,
+đặt mọi giá trị cạnh nhau trong bộ nhớ. Vector chỉ lưu được các giá trị
+cùng kiểu. Chúng hữu ích khi bạn có một danh sách các phần tử, chẳng hạn
+các dòng văn bản trong một file hay giá các món hàng trong giỏ hàng.</p>
+<h3 id="creating-a-new-vector"><a class="header" href="#creating-a-new-vector">Tạo một vector mới</a></h3>
+<p>Để tạo một vector mới, rỗng, ta gọi hàm <code>Vec::new</code>, như trong
+Listing 8-1.</p>
+<figure class="listing" id="listing-8-1">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v: Vec&lt;i32&gt; = Vec::new();
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-1">Listing 8-1</a>: Tạo một vector mới, rỗng để chứa các giá trị kiểu <code>i32</code></figcaption>
+</figure>
+<p>Lưu ý rằng ta đã thêm chú thích kiểu ở đây. Vì ta không chèn
+giá trị nào vào vector này, Rust không biết ta định lưu loại phần tử
+gì. Đây là một điểm quan trọng. Vector được cài đặt bằng generic;
+ta sẽ trình bày cách dùng generic với kiểu của riêng bạn ở Chương 10. Còn bây giờ,
+hãy biết rằng kiểu <code>Vec&lt;T&gt;</code> do thư viện chuẩn cung cấp có thể chứa bất kỳ kiểu nào.
+Khi tạo một vector để chứa một kiểu cụ thể, ta có thể chỉ định kiểu đó trong
+cặp ngoặc nhọn. Trong Listing 8-1, ta đã bảo Rust rằng <code>Vec&lt;T&gt;</code> trong <code>v</code> sẽ
+chứa các phần tử kiểu <code>i32</code>.</p>
+<p>Thường thì bạn sẽ tạo một <code>Vec&lt;T&gt;</code> với các giá trị khởi tạo, và Rust sẽ suy luận
+kiểu giá trị bạn muốn lưu, nên bạn hiếm khi phải viết chú thích kiểu
+này. Rust tiện lợi cung cấp macro <code>vec!</code>, macro này tạo một
+vector mới chứa các giá trị bạn đưa vào. Listing 8-2 tạo một
+<code>Vec&lt;i32&gt;</code> mới chứa các giá trị <code>1</code>, <code>2</code> và <code>3</code>. Kiểu số nguyên là <code>i32</code>
+vì đó là kiểu số nguyên mặc định, như ta đã bàn ở mục <a href="ch03-02-data-types.html#data-types">“Kiểu
+dữ liệu”</a><!-- ignore --> của Chương 3.</p>
+<figure class="listing" id="listing-8-2">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v = vec![1, 2, 3];
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-2">Listing 8-2</a>: Tạo một vector mới chứa sẵn giá trị</figcaption>
+</figure>
+<p>Vì ta đã cho các giá trị <code>i32</code> khởi tạo, Rust suy luận được kiểu của <code>v</code>
+là <code>Vec&lt;i32&gt;</code>, và chú thích kiểu là không cần thiết. Tiếp theo, ta sẽ xem cách
+sửa đổi một vector.</p>
+<h3 id="updating-a-vector"><a class="header" href="#updating-a-vector">Cập nhật vector</a></h3>
+<p>Để tạo một vector rồi thêm phần tử vào nó, ta có thể dùng method <code>push</code>,
+như trong Listing 8-3.</p>
+<figure class="listing" id="listing-8-3">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut v = Vec::new();
+
+    v.push(5);
+    v.push(6);
+    v.push(7);
+    v.push(8);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-3">Listing 8-3</a>: Dùng method <code>push</code> để thêm giá trị vào vector</figcaption>
+</figure>
+<p>Như với mọi biến, nếu muốn thay đổi được giá trị của nó, ta cần
+làm cho nó mutable bằng từ khóa <code>mut</code>, như đã bàn ở Chương 3. Các số
+ta đặt vào đều thuộc kiểu <code>i32</code>, và Rust suy luận điều đó từ dữ liệu, nên
+ta không cần chú thích <code>Vec&lt;i32&gt;</code>.</p>
+<h3 id="reading-elements-of-vectors"><a class="header" href="#reading-elements-of-vectors">Đọc phần tử của vector</a></h3>
+<p>Có hai cách tham chiếu tới một giá trị lưu trong vector: qua chỉ số (index) hoặc
+dùng method <code>get</code>. Trong các ví dụ sau, ta đã chú thích kiểu của
+các giá trị được trả về từ những hàm này cho rõ hơn.</p>
+<p>Listing 8-4 cho thấy cả hai cách truy cập một giá trị trong vector, bằng cú pháp
+index và bằng method <code>get</code>.</p>
+<figure class="listing" id="listing-8-4">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v = vec![1, 2, 3, 4, 5];
+
+    let third: &amp;i32 = &amp;v[2];
+    println!("The third element is {third}");
+
+    let third: Option&lt;&amp;i32&gt; = v.get(2);
+    match third {
+        Some(third) =&gt; println!("The third element is {third}"),
+        None =&gt; println!("There is no third element."),
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-4">Listing 8-4</a>: Dùng cú pháp index và dùng method <code>get</code> để truy cập một phần tử trong vector</figcaption>
+</figure>
+<p>Để ý vài chi tiết ở đây. Ta dùng giá trị index <code>2</code> để lấy phần tử thứ ba
+vì vector được đánh chỉ số bằng số, bắt đầu từ không. Dùng <code>&amp;</code> và <code>[]</code>
+cho ta một reference tới phần tử tại giá trị index đó. Khi dùng method <code>get</code>
+với index truyền vào làm đối số, ta nhận được một <code>Option&lt;&amp;T&gt;</code> mà ta có thể
+dùng với <code>match</code>.</p>
+<p>Rust cung cấp hai cách tham chiếu tới một phần tử này để bạn chọn
+cách chương trình hành xử khi bạn thử dùng một giá trị index nằm ngoài phạm vi
+các phần tử hiện có. Làm ví dụ, hãy xem điều gì xảy ra khi ta có một vector
+năm phần tử rồi thử truy cập phần tử tại index 100 bằng từng
+kỹ thuật, như trong Listing 8-5.</p>
+<figure class="listing" id="listing-8-5">
+<pre class="playground"><code class="language-rust should_panic panics edition2024"><span class="boring">fn main() {
+</span>    let v = vec![1, 2, 3, 4, 5];
+
+    let does_not_exist = &amp;v[100];
+    let does_not_exist = v.get(100);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-5">Listing 8-5</a>: Thử truy cập phần tử tại index 100 trong một vector chứa năm phần tử</figcaption>
+</figure>
+<p>Khi ta chạy code này, cách thứ nhất dùng <code>[]</code> sẽ khiến chương trình panic
+vì nó tham chiếu tới một phần tử không tồn tại. Cách này phù hợp nhất khi bạn
+muốn chương trình crash nếu có ai thử truy cập một phần tử vượt quá
+cuối vector.</p>
+<p>Khi method <code>get</code> được truyền một index nằm ngoài vector, nó trả về
+<code>None</code> mà không panic. Bạn sẽ dùng cách này nếu việc truy cập một phần tử
+ngoài phạm vi vector thỉnh thoảng có thể xảy ra trong điều kiện
+bình thường. Khi đó code của bạn sẽ có logic xử lý cả trường hợp
+<code>Some(&amp;element)</code> lẫn <code>None</code>, như đã bàn ở Chương 6. Ví dụ, index
+có thể đến từ một người nhập số. Nếu họ lỡ nhập một
+số quá lớn và chương trình nhận giá trị <code>None</code>, bạn có thể cho
+người dùng biết vector hiện có bao nhiêu phần tử và cho họ cơ hội
+nhập lại một giá trị hợp lệ. Như vậy thân thiện với người dùng hơn là làm crash chương trình
+chỉ vì gõ nhầm!</p>
+<p>Khi chương trình có một reference hợp lệ, borrow checker áp dụng các
+quy tắc ownership và borrowing (đã trình bày ở Chương 4) để đảm bảo
+reference này và mọi reference khác tới nội dung của vector vẫn hợp lệ.
+Nhớ lại quy tắc nói rằng bạn không thể có mutable reference và immutable reference trong
+cùng một scope. Quy tắc đó áp dụng trong Listing 8-6, nơi ta giữ một immutable
+reference tới phần tử đầu tiên trong vector và thử thêm một phần tử vào
+cuối. Chương trình này sẽ không chạy được nếu ta còn thử tham chiếu tới phần tử đó về sau trong
+hàm.</p>
+<figure class="listing" id="listing-8-6">
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let mut v = vec![1, 2, 3, 4, 5];
+
+    let first = &amp;v[0];
+
+    v.push(6);
+
+    println!("The first element is: {first}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-6">Listing 8-6</a>: Thử thêm một phần tử vào vector trong khi đang giữ reference tới một phần tử</figcaption>
+</figure>
+<p>Biên dịch code này sẽ cho ra lỗi sau:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling collections v0.1.0 (file:///projects/collections)
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --&gt; src/main.rs:6:5
+  |
+4 |     let first = &amp;v[0];
+  |                  - immutable borrow occurs here
+5 |
+6 |     v.push(6);
+  |     ^^^^^^^^^ mutable borrow occurs here
+7 |
+8 |     println!("The first element is: {first}");
+  |                                      ----- immutable borrow later used here
+
+For more information about this error, try `rustc --explain E0502`.
+error: could not compile `collections` (bin "collections") due to 1 previous error
+</code></pre>
+<p>Code trong Listing 8-6 trông có vẻ phải chạy được: Tại sao một reference
+tới phần tử đầu tiên lại bận tâm đến thay đổi ở cuối vector? Lỗi này là
+do cách vector hoạt động: Vì vector đặt các giá trị cạnh nhau
+trong bộ nhớ, thêm một phần tử mới vào cuối vector có thể đòi hỏi
+cấp phát bộ nhớ mới và sao chép các phần tử cũ sang vùng mới, nếu
+không đủ chỗ để đặt mọi phần tử cạnh nhau tại nơi vector
+đang được lưu. Trong trường hợp đó, reference tới phần tử đầu tiên sẽ
+trỏ tới vùng nhớ đã được giải phóng. Các quy tắc borrowing ngăn chương trình
+rơi vào tình huống đó.</p>
+<section class="note" aria-role="note">
+<p>Lưu ý: Để biết thêm chi tiết cài đặt của kiểu <code>Vec&lt;T&gt;</code>, xem <a href="../nomicon/vec/vec.html">“The
+Rustonomicon”</a>.</p>
+</section>
+<h3 id="iterating-over-the-values-in-a-vector"><a class="header" href="#iterating-over-the-values-in-a-vector">Duyệt qua các giá trị trong vector</a></h3>
+<p>Để lần lượt truy cập từng phần tử trong vector, ta duyệt qua tất cả
+các phần tử thay vì dùng index để truy cập từng cái một. Listing 8-7 cho thấy cách
+dùng vòng lặp <code>for</code> để lấy immutable reference tới từng phần tử trong một vector
+các giá trị <code>i32</code> và in chúng ra.</p>
+<figure class="listing" id="listing-8-7">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let v = vec![100, 32, 57];
+    for i in &amp;v {
+        println!("{i}");
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-7">Listing 8-7</a>: In từng phần tử trong vector bằng cách duyệt qua các phần tử với vòng lặp <code>for</code></figcaption>
+</figure>
+<p>Ta cũng có thể duyệt qua các mutable reference tới từng phần tử trong một vector mutable
+để thay đổi tất cả các phần tử. Vòng lặp <code>for</code> trong Listing 8-8
+sẽ cộng <code>50</code> vào mỗi phần tử.</p>
+<figure class="listing" id="listing-8-8">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut v = vec![100, 32, 57];
+    for i in &amp;mut v {
+        *i += 50;
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-8">Listing 8-8</a>: Duyệt qua các mutable reference tới phần tử trong vector</figcaption>
+</figure>
+<p>Để thay đổi giá trị mà mutable reference tham chiếu tới, ta phải dùng
+toán tử dereference <code>*</code> để tới được giá trị trong <code>i</code> trước khi có thể dùng toán tử
+<code>+=</code>. Ta sẽ nói thêm về toán tử dereference trong mục <a href="ch15-02-deref.html#following-the-pointer-to-the-value-with-the-dereference-operator">“Lần theo
+reference tới giá trị”</a><!-- ignore --> của Chương 15.</p>
+<p>Duyệt qua một vector, dù theo kiểu immutable hay mutable, đều an toàn nhờ
+các quy tắc của borrow checker. Nếu ta thử chèn hay xóa phần tử trong thân vòng lặp
+<code>for</code> ở Listing 8-7 và Listing 8-8, ta sẽ gặp lỗi biên dịch
+tương tự lỗi đã gặp với code trong Listing 8-6. Reference tới
+vector mà vòng lặp <code>for</code> giữ ngăn việc sửa đổi đồng thời
+toàn bộ vector.</p>
+<h3 id="using-an-enum-to-store-multiple-types"><a class="header" href="#using-an-enum-to-store-multiple-types">Dùng enum để lưu nhiều kiểu</a></h3>
+<p>Vector chỉ lưu được các giá trị cùng kiểu. Điều này có thể
+bất tiện; chắc chắn có những trường hợp cần lưu một danh sách
+các phần tử khác kiểu. May thay, các variant của một enum được định nghĩa
+dưới cùng một kiểu enum, nên khi cần một kiểu để biểu diễn các phần tử
+khác kiểu nhau, ta có thể định nghĩa và dùng một enum!</p>
+<p>Ví dụ, giả sử ta muốn lấy giá trị từ một hàng trong bảng tính, trong đó
+một số cột của hàng chứa số nguyên, một số chứa số dấu phẩy động,
+và một số chứa chuỗi. Ta có thể định nghĩa một enum mà các variant sẽ giữ những
+kiểu giá trị khác nhau, và mọi variant của enum sẽ được coi là cùng một kiểu: kiểu
+của enum đó. Sau đó, ta có thể tạo một vector chứa enum ấy và nhờ vậy, rốt cuộc,
+chứa được nhiều kiểu khác nhau. Ta minh họa điều này trong Listing 8-9.</p>
+<figure class="listing" id="listing-8-9">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    enum SpreadsheetCell {
+        Int(i32),
+        Float(f64),
+        Text(String),
+    }
+
+    let row = vec![
+        SpreadsheetCell::Int(3),
+        SpreadsheetCell::Text(String::from("blue")),
+        SpreadsheetCell::Float(10.12),
+    ];
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-9">Listing 8-9</a>: Định nghĩa một enum để lưu các giá trị khác kiểu trong một vector</figcaption>
+</figure>
+<p>Rust cần biết lúc biên dịch những kiểu nào sẽ có trong vector để
+biết chính xác cần bao nhiêu bộ nhớ trên heap để lưu mỗi phần tử.
+Ta cũng phải nói rõ những kiểu nào được phép có trong vector này. Nếu Rust
+cho phép vector chứa bất kỳ kiểu nào, sẽ có khả năng một hay nhiều
+kiểu gây lỗi với các thao tác thực hiện trên phần tử của
+vector. Dùng enum cộng với biểu thức <code>match</code> nghĩa là Rust sẽ đảm bảo
+lúc biên dịch rằng mọi trường hợp có thể xảy ra đều được xử lý, như đã bàn ở Chương 6.</p>
+<p>Nếu bạn không biết đầy đủ tập kiểu mà chương trình sẽ nhận lúc runtime để
+lưu vào vector, kỹ thuật dùng enum sẽ không dùng được. Thay vào đó, bạn có thể dùng trait
+object, mà ta sẽ trình bày ở Chương 18.</p>
+<p>Giờ ta đã bàn về một số cách dùng vector phổ biến nhất, hãy nhớ
+xem <a href="../std/vec/struct.Vec.html">tài liệu API</a><!-- ignore --> để biết toàn bộ
+các method hữu ích mà thư viện chuẩn định nghĩa trên <code>Vec&lt;T&gt;</code>. Ví dụ,
+ngoài <code>push</code>, method <code>pop</code> xóa và trả về phần tử cuối cùng.</p>
+<h3 id="dropping-a-vector-drops-its-elements"><a class="header" href="#dropping-a-vector-drops-its-elements">Drop một vector sẽ drop các phần tử của nó</a></h3>
+<p>Như mọi <code>struct</code> khác, một vector được giải phóng khi nó ra khỏi scope, như
+chú thích trong Listing 8-10.</p>
+<figure class="listing" id="listing-8-10">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    {
+        let v = vec![1, 2, 3, 4];
+
+        // do stuff with v
+    } // &lt;- v goes out of scope and is freed here
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-8-10">Listing 8-10</a>: Cho thấy nơi vector và các phần tử của nó bị drop</figcaption>
+</figure>
+<p>Khi vector bị drop, toàn bộ nội dung của nó cũng bị drop, nghĩa là các
+số nguyên nó giữ sẽ được dọn dẹp. Borrow checker đảm bảo rằng mọi
+reference tới nội dung của vector chỉ được dùng khi chính vector đó còn
+hợp lệ.</p>
+<p>Hãy chuyển sang kiểu collection tiếp theo: <code>String</code>!</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch08-00-common-collections.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch08-02-strings.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch08-00-common-collections.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch08-02-strings.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

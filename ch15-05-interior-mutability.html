@@ -1,0 +1,857 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>RefCell&lt;T&gt; và pattern interior mutability - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="refcellt-and-the-interior-mutability-pattern"><a class="header" href="#refcellt-and-the-interior-mutability-pattern"><code>RefCell&lt;T&gt;</code> và pattern interior mutability</a></h2>
+<p><em>Interior mutability</em> là một design pattern trong Rust cho phép bạn mutate
+dữ liệu ngay cả khi có immutable reference tới dữ liệu đó; thông thường,
+hành động này bị các quy tắc borrowing cấm. Để mutate dữ liệu, pattern dùng
+code <code>unsafe</code> bên trong một cấu trúc dữ liệu để uốn các quy tắc thông thường của Rust về
+mutation và borrowing. Code unsafe báo cho trình biên dịch rằng ta
+tự kiểm tra các quy tắc thay vì dựa vào trình biên dịch kiểm tra
+cho ta; ta sẽ bàn thêm về code unsafe ở Chương 20.</p>
+<p>Ta chỉ dùng được các kiểu theo pattern interior mutability khi có thể
+đảm bảo các quy tắc borrowing sẽ được tuân thủ lúc runtime, dù
+trình biên dịch không đảm bảo được điều đó. Code <code>unsafe</code> liên quan khi đó được bọc trong một
+API an toàn, và kiểu bên ngoài vẫn immutable.</p>
+<p>Hãy khám phá khái niệm này qua kiểu <code>RefCell&lt;T&gt;</code>, kiểu theo
+pattern interior mutability.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="enforcing-borrowing-rules-at-runtime-with-refcellt"></a></p>
+<h3 id="enforcing-borrowing-rules-at-runtime"><a class="header" href="#enforcing-borrowing-rules-at-runtime">Thực thi quy tắc borrowing lúc runtime</a></h3>
+<p>Khác với <code>Rc&lt;T&gt;</code>, kiểu <code>RefCell&lt;T&gt;</code> biểu diễn ownership đơn đối với dữ liệu
+nó giữ. Vậy điều gì khiến <code>RefCell&lt;T&gt;</code> khác một kiểu như <code>Box&lt;T&gt;</code>?
+Nhớ lại các quy tắc borrowing bạn đã học ở Chương 4:</p>
+<ul>
+<li>Tại bất kỳ thời điểm nào, bạn có thể có <em>hoặc</em> một mutable reference hoặc số
+lượng bất kỳ immutable reference (nhưng không phải cả hai).</li>
+<li>Reference phải luôn hợp lệ.</li>
+</ul>
+<p>Với reference và <code>Box&lt;T&gt;</code>, các bất biến của quy tắc borrowing được thực thi lúc
+biên dịch. Với <code>RefCell&lt;T&gt;</code>, các bất biến này được thực thi <em>lúc runtime</em>.
+Với reference, nếu phá các quy tắc này, bạn nhận lỗi biên dịch. Với
+<code>RefCell&lt;T&gt;</code>, nếu phá các quy tắc này, chương trình sẽ panic và thoát.</p>
+<p>Ưu điểm của việc kiểm tra quy tắc borrowing lúc biên dịch là lỗi
+được bắt sớm hơn trong quá trình phát triển, và không ảnh hưởng đến
+hiệu năng runtime vì mọi phân tích đã hoàn tất từ trước. Vì những
+lý do đó, kiểm tra quy tắc borrowing lúc biên dịch là lựa chọn tốt nhất trong
+đa số trường hợp, và đó là lý do nó là mặc định của Rust.</p>
+<p>Ưu điểm của việc kiểm tra quy tắc borrowing lúc runtime là
+một số kịch bản an toàn bộ nhớ khi đó được cho phép, trong khi chúng sẽ bị
+các kiểm tra lúc biên dịch cấm. Phân tích tĩnh, như trình biên dịch Rust,
+vốn bảo thủ. Một số tính chất của code không thể phát hiện bằng cách
+phân tích code: Ví dụ nổi tiếng nhất là Halting Problem, nằm
+ngoài phạm vi cuốn sách này nhưng là chủ đề thú vị để tìm hiểu.</p>
+<p>Vì một số phân tích là bất khả thi, nếu trình biên dịch Rust không chắc
+code tuân thủ các quy tắc ownership, nó có thể từ chối một chương trình đúng; theo
+nghĩa này, nó bảo thủ. Nếu Rust chấp nhận một chương trình sai, người dùng
+sẽ không thể tin các đảm bảo Rust đưa ra. Tuy nhiên, nếu Rust từ chối một
+chương trình đúng, lập trình viên sẽ bị bất tiện, nhưng không có gì
+thảm khốc xảy ra. Kiểu <code>RefCell&lt;T&gt;</code> hữu ích khi bạn chắc
+code tuân thủ quy tắc borrowing nhưng trình biên dịch không thể hiểu và
+đảm bảo điều đó.</p>
+<p>Tương tự <code>Rc&lt;T&gt;</code>, <code>RefCell&lt;T&gt;</code> chỉ dùng trong kịch bản đơn thread
+và sẽ báo lỗi lúc biên dịch nếu bạn thử dùng nó trong ngữ cảnh
+đa thread. Ta sẽ nói về cách có được chức năng của <code>RefCell&lt;T&gt;</code> trong
+chương trình đa thread ở Chương 16.</p>
+<p>Đây là tóm tắt các lý do chọn <code>Box&lt;T&gt;</code>, <code>Rc&lt;T&gt;</code>, hay <code>RefCell&lt;T&gt;</code>:</p>
+<ul>
+<li><code>Rc&lt;T&gt;</code> cho phép nhiều owner của cùng dữ liệu; <code>Box&lt;T&gt;</code> và <code>RefCell&lt;T&gt;</code>
+có một owner.</li>
+<li><code>Box&lt;T&gt;</code> cho phép immutable hoặc mutable borrow được kiểm tra lúc biên dịch; <code>Rc&lt;T&gt;</code>
+chỉ cho phép immutable borrow được kiểm tra lúc biên dịch; <code>RefCell&lt;T&gt;</code> cho phép
+immutable hoặc mutable borrow được kiểm tra lúc runtime.</li>
+<li>Vì <code>RefCell&lt;T&gt;</code> cho phép mutable borrow được kiểm tra lúc runtime, bạn có thể
+mutate giá trị bên trong <code>RefCell&lt;T&gt;</code> ngay cả khi <code>RefCell&lt;T&gt;</code>
+immutable.</li>
+</ul>
+<p>Mutate giá trị bên trong một giá trị immutable chính là pattern interior
+mutability. Hãy xem một tình huống mà interior mutability hữu ích và
+xem xét nó khả thi thế nào.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="interior-mutability-a-mutable-borrow-to-an-immutable-value"></a></p>
+<h3 id="using-interior-mutability"><a class="header" href="#using-interior-mutability">Dùng interior mutability</a></h3>
+<p>Một hệ quả của các quy tắc borrowing là khi có một giá trị immutable,
+bạn không thể mượn nó mutable. Ví dụ, code này sẽ không biên dịch được:</p>
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let x = 5;
+    let y = &amp;mut x;
+}</code></pre>
+<p>Nếu thử biên dịch code này, bạn sẽ nhận lỗi sau:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling borrowing v0.1.0 (file:///projects/borrowing)
+error[E0596]: cannot borrow `x` as mutable, as it is not declared as mutable
+ --&gt; src/main.rs:3:13
+  |
+3 |     let y = &amp;mut x;
+  |             ^^^^^^ cannot borrow as mutable
+  |
+help: consider changing this to be mutable
+  |
+2 |     let mut x = 5;
+  |         +++
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `borrowing` (bin "borrowing") due to 1 previous error
+</code></pre>
+<p>Tuy nhiên, có những tình huống mà sẽ hữu ích nếu một giá trị tự mutate
+trong các method của nó nhưng trông immutable với code khác. Code bên ngoài
+các method của giá trị sẽ không mutate được giá trị. Dùng <code>RefCell&lt;T&gt;</code> là
+một cách để có khả năng interior mutability, nhưng <code>RefCell&lt;T&gt;</code>
+không vượt qua hoàn toàn các quy tắc borrowing: Borrow checker trong
+trình biên dịch cho phép interior mutability này, và các quy tắc borrowing được kiểm tra
+lúc runtime. Nếu vi phạm các quy tắc, bạn sẽ nhận <code>panic!</code> thay vì
+lỗi biên dịch.</p>
+<p>Hãy làm một ví dụ thực tế nơi ta có thể dùng <code>RefCell&lt;T&gt;</code> để mutate
+một giá trị immutable và xem vì sao điều đó hữu ích.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="a-use-case-for-interior-mutability-mock-objects"></a></p>
+<h4 id="testing-with-mock-objects"><a class="header" href="#testing-with-mock-objects">Test bằng mock object</a></h4>
+<p>Đôi khi trong lúc test, lập trình viên dùng một kiểu thay cho kiểu khác,
+để quan sát hành vi cụ thể và khẳng định nó được cài đặt
+đúng. Kiểu thế chỗ này được gọi là <em>test double</em>. Hãy nghĩ theo
+nghĩa diễn viên đóng thế (stunt double) trong làm phim, khi một người vào thế
+chỗ diễn viên để thực hiện một cảnh đặc biệt khó. Test double đứng thay cho các
+kiểu khác khi ta chạy test. <em>Mock object</em> là một loại test
+double cụ thể, ghi lại điều xảy ra trong test để bạn có thể khẳng định
+các hành động đúng đã diễn ra.</p>
+<p>Rust không có object theo cùng nghĩa các ngôn ngữ khác có object,
+và Rust không có chức năng mock object sẵn trong thư viện chuẩn
+như một số ngôn ngữ khác. Tuy nhiên, bạn hoàn toàn có thể tạo một struct
+phục vụ cùng mục đích như mock object.</p>
+<p>Đây là kịch bản ta sẽ test: Ta tạo một thư viện theo dõi một giá trị
+so với giá trị tối đa và gửi thông điệp dựa trên việc giá trị hiện tại gần
+giá trị tối đa đến đâu. Thư viện này có thể dùng để theo dõi
+hạn mức số lời gọi API một người dùng được phép thực hiện, chẳng hạn.</p>
+<p>Thư viện của ta chỉ cung cấp chức năng theo dõi một giá trị gần
+mức tối đa đến đâu và thông điệp nên là gì vào lúc nào. Các ứng dụng
+dùng thư viện sẽ được kỳ vọng cung cấp cơ chế gửi
+thông điệp: Ứng dụng có thể hiển thị thông điệp trực tiếp cho người dùng, gửi
+email, gửi tin nhắn, hoặc làm việc khác. Thư viện không cần
+biết chi tiết đó. Nó chỉ cần thứ gì đó cài đặt một trait ta
+cung cấp, tên là <code>Messenger</code>. Listing 15-20 là code thư viện.</p>
+<figure class="listing" id="listing-15-20">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub trait Messenger {
+    fn send(&amp;self, msg: &amp;str);
+}
+
+pub struct LimitTracker&lt;'a, T: Messenger&gt; {
+    messenger: &amp;'a T,
+    value: usize,
+    max: usize,
+}
+
+impl&lt;'a, T&gt; LimitTracker&lt;'a, T&gt;
+where
+    T: Messenger,
+{
+    pub fn new(messenger: &amp;'a T, max: usize) -&gt; LimitTracker&lt;'a, T&gt; {
+        LimitTracker {
+            messenger,
+            value: 0,
+            max,
+        }
+    }
+
+    pub fn set_value(&amp;mut self, value: usize) {
+        self.value = value;
+
+        let percentage_of_max = self.value as f64 / self.max as f64;
+
+        if percentage_of_max &gt;= 1.0 {
+            self.messenger.send("Error: You are over your quota!");
+        } else if percentage_of_max &gt;= 0.9 {
+            self.messenger
+                .send("Urgent warning: You've used up over 90% of your quota!");
+        } else if percentage_of_max &gt;= 0.75 {
+            self.messenger
+                .send("Warning: You've used up over 75% of your quota!");
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-15-20">Listing 15-20</a>: Một thư viện theo dõi một giá trị gần giá trị tối đa đến đâu và cảnh báo khi giá trị ở các mức nhất định</figcaption>
+</figure>
+<p>Một phần quan trọng của code này là trait <code>Messenger</code> có một method
+tên <code>send</code> nhận một immutable reference tới <code>self</code> và văn bản của
+thông điệp. Trait này là interface mà mock object cần cài đặt để
+mock có thể được dùng giống như object thật. Phần quan trọng khác
+là ta muốn test hành vi của method <code>set_value</code> trên
+<code>LimitTracker</code>. Ta có thể đổi thứ truyền vào tham số <code>value</code>, nhưng
+<code>set_value</code> không trả về gì để ta khẳng định. Ta muốn
+nói được rằng nếu ta tạo một <code>LimitTracker</code> với thứ gì đó cài đặt
+trait <code>Messenger</code> và một giá trị cụ thể cho <code>max</code>, messenger được bảo
+gửi các thông điệp phù hợp khi ta truyền các số khác nhau cho <code>value</code>.</p>
+<p>Ta cần một mock object mà, thay vì gửi email hay tin nhắn khi ta
+gọi <code>send</code>, chỉ ghi nhớ các thông điệp nó được bảo gửi. Ta có thể
+tạo một instance mới của mock object, tạo một <code>LimitTracker</code> dùng
+mock object, gọi method <code>set_value</code> trên <code>LimitTracker</code>, rồi kiểm tra
+mock object có các thông điệp ta mong đợi. Listing 15-21 là một lần thử
+cài đặt mock object để làm đúng việc đó, nhưng borrow checker không cho phép.</p>
+<figure class="listing" id="listing-15-21">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">pub trait Messenger {
+</span><span class="boring">    fn send(&amp;self, msg: &amp;str);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct LimitTracker&lt;'a, T: Messenger&gt; {
+</span><span class="boring">    messenger: &amp;'a T,
+</span><span class="boring">    value: usize,
+</span><span class="boring">    max: usize,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl&lt;'a, T&gt; LimitTracker&lt;'a, T&gt;
+</span><span class="boring">where
+</span><span class="boring">    T: Messenger,
+</span><span class="boring">{
+</span><span class="boring">    pub fn new(messenger: &amp;'a T, max: usize) -&gt; LimitTracker&lt;'a, T&gt; {
+</span><span class="boring">        LimitTracker {
+</span><span class="boring">            messenger,
+</span><span class="boring">            value: 0,
+</span><span class="boring">            max,
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn set_value(&amp;mut self, value: usize) {
+</span><span class="boring">        self.value = value;
+</span><span class="boring">
+</span><span class="boring">        let percentage_of_max = self.value as f64 / self.max as f64;
+</span><span class="boring">
+</span><span class="boring">        if percentage_of_max &gt;= 1.0 {
+</span><span class="boring">            self.messenger.send("Error: You are over your quota!");
+</span><span class="boring">        } else if percentage_of_max &gt;= 0.9 {
+</span><span class="boring">            self.messenger
+</span><span class="boring">                .send("Urgent warning: You've used up over 90% of your quota!");
+</span><span class="boring">        } else if percentage_of_max &gt;= 0.75 {
+</span><span class="boring">            self.messenger
+</span><span class="boring">                .send("Warning: You've used up over 75% of your quota!");
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct MockMessenger {
+        sent_messages: Vec&lt;String&gt;,
+    }
+
+    impl MockMessenger {
+        fn new() -&gt; MockMessenger {
+            MockMessenger {
+                sent_messages: vec![],
+            }
+        }
+    }
+
+    impl Messenger for MockMessenger {
+        fn send(&amp;self, message: &amp;str) {
+            self.sent_messages.push(String::from(message));
+        }
+    }
+
+    #[test]
+    fn it_sends_an_over_75_percent_warning_message() {
+        let mock_messenger = MockMessenger::new();
+        let mut limit_tracker = LimitTracker::new(&amp;mock_messenger, 100);
+
+        limit_tracker.set_value(80);
+
+        assert_eq!(mock_messenger.sent_messages.len(), 1);
+    }
+}</code></pre>
+<figcaption><a href="#listing-15-21">Listing 15-21</a>: Một lần thử cài đặt <code>MockMessenger</code> không được borrow checker cho phép</figcaption>
+</figure>
+<p>Code test này định nghĩa struct <code>MockMessenger</code> có field <code>sent_messages</code>
+với một <code>Vec</code> các giá trị <code>String</code> để ghi nhớ các thông điệp nó được bảo
+gửi. Ta cũng định nghĩa associated function <code>new</code> để tiện
+tạo các giá trị <code>MockMessenger</code> mới bắt đầu với danh sách thông điệp rỗng. Sau đó
+ta cài đặt trait <code>Messenger</code> cho <code>MockMessenger</code> để có thể đưa một
+<code>MockMessenger</code> cho <code>LimitTracker</code>. Trong định nghĩa method <code>send</code>, ta
+lấy thông điệp được truyền làm tham số và lưu nó vào danh sách
+<code>sent_messages</code> của <code>MockMessenger</code>.</p>
+<p>Trong test, ta test điều xảy ra khi <code>LimitTracker</code> được bảo đặt
+<code>value</code> thành giá trị lớn hơn 75 phần trăm giá trị <code>max</code>. Trước tiên, ta
+tạo một <code>MockMessenger</code> mới, bắt đầu với danh sách thông điệp rỗng.
+Sau đó, ta tạo một <code>LimitTracker</code> mới và đưa cho nó một reference tới
+<code>MockMessenger</code> mới và giá trị <code>max</code> là <code>100</code>. Ta gọi method <code>set_value</code> trên
+<code>LimitTracker</code> với giá trị <code>80</code>, lớn hơn 75 phần trăm của 100.
+Rồi ta khẳng định danh sách thông điệp mà <code>MockMessenger</code> đang ghi
+nhớ giờ phải có một thông điệp.</p>
+<p>Tuy nhiên, test này có một vấn đề, như sau:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling limit-tracker v0.1.0 (file:///projects/limit-tracker)
+error[E0596]: cannot borrow `self.sent_messages` as mutable, as it is behind a `&amp;` reference
+  --&gt; src/lib.rs:58:13
+   |
+58 |             self.sent_messages.push(String::from(message));
+   |             ^^^^^^^^^^^^^^^^^^ `self` is a `&amp;` reference, so it cannot be borrowed as mutable
+   |
+help: consider changing this to be a mutable reference in the `impl` method and the `trait` definition
+   |
+ 2 ~     fn send(&amp;mut self, msg: &amp;str);
+ 3 | }
+...
+56 |     impl Messenger for MockMessenger {
+57 ~         fn send(&amp;mut self, message: &amp;str) {
+   |
+
+For more information about this error, try `rustc --explain E0596`.
+error: could not compile `limit-tracker` (lib test) due to 1 previous error
+</code></pre>
+<p>Ta không thể sửa <code>MockMessenger</code> để ghi nhớ các thông điệp, vì
+method <code>send</code> nhận một immutable reference tới <code>self</code>. Ta cũng không thể theo
+gợi ý từ văn bản lỗi là dùng <code>&amp;mut self</code> trong cả method của <code>impl</code> lẫn
+định nghĩa trait. Ta không muốn thay đổi trait <code>Messenger</code> chỉ vì
+việc test. Thay vào đó, ta cần tìm cách để code test hoạt động
+đúng với thiết kế hiện có.</p>
+<p>Đây là tình huống mà interior mutability có thể giúp! Ta sẽ lưu
+<code>sent_messages</code> trong một <code>RefCell&lt;T&gt;</code>, và khi đó method <code>send</code> sẽ có thể
+sửa <code>sent_messages</code> để lưu các thông điệp ta đã thấy. Listing 15-22 cho thấy
+nó trông thế nào.</p>
+<figure class="listing" id="listing-15-22">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub trait Messenger {
+</span><span class="boring">    fn send(&amp;self, msg: &amp;str);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct LimitTracker&lt;'a, T: Messenger&gt; {
+</span><span class="boring">    messenger: &amp;'a T,
+</span><span class="boring">    value: usize,
+</span><span class="boring">    max: usize,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl&lt;'a, T&gt; LimitTracker&lt;'a, T&gt;
+</span><span class="boring">where
+</span><span class="boring">    T: Messenger,
+</span><span class="boring">{
+</span><span class="boring">    pub fn new(messenger: &amp;'a T, max: usize) -&gt; LimitTracker&lt;'a, T&gt; {
+</span><span class="boring">        LimitTracker {
+</span><span class="boring">            messenger,
+</span><span class="boring">            value: 0,
+</span><span class="boring">            max,
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn set_value(&amp;mut self, value: usize) {
+</span><span class="boring">        self.value = value;
+</span><span class="boring">
+</span><span class="boring">        let percentage_of_max = self.value as f64 / self.max as f64;
+</span><span class="boring">
+</span><span class="boring">        if percentage_of_max &gt;= 1.0 {
+</span><span class="boring">            self.messenger.send("Error: You are over your quota!");
+</span><span class="boring">        } else if percentage_of_max &gt;= 0.9 {
+</span><span class="boring">            self.messenger
+</span><span class="boring">                .send("Urgent warning: You've used up over 90% of your quota!");
+</span><span class="boring">        } else if percentage_of_max &gt;= 0.75 {
+</span><span class="boring">            self.messenger
+</span><span class="boring">                .send("Warning: You've used up over 75% of your quota!");
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::RefCell;
+
+    struct MockMessenger {
+        sent_messages: RefCell&lt;Vec&lt;String&gt;&gt;,
+    }
+
+    impl MockMessenger {
+        fn new() -&gt; MockMessenger {
+            MockMessenger {
+                sent_messages: RefCell::new(vec![]),
+            }
+        }
+    }
+
+    impl Messenger for MockMessenger {
+        fn send(&amp;self, message: &amp;str) {
+            self.sent_messages.borrow_mut().push(String::from(message));
+        }
+    }
+
+    #[test]
+    fn it_sends_an_over_75_percent_warning_message() {
+        // --snip--
+<span class="boring">        let mock_messenger = MockMessenger::new();
+</span><span class="boring">        let mut limit_tracker = LimitTracker::new(&amp;mock_messenger, 100);
+</span><span class="boring">
+</span><span class="boring">        limit_tracker.set_value(80);
+</span>
+        assert_eq!(mock_messenger.sent_messages.borrow().len(), 1);
+    }
+}</code></pre>
+<figcaption><a href="#listing-15-22">Listing 15-22</a>: Dùng <code>RefCell&lt;T&gt;</code> để mutate giá trị bên trong trong khi giá trị bên ngoài được coi là immutable</figcaption>
+</figure>
+<p>Field <code>sent_messages</code> giờ có kiểu <code>RefCell&lt;Vec&lt;String&gt;&gt;</code> thay vì
+<code>Vec&lt;String&gt;</code>. Trong hàm <code>new</code>, ta tạo một instance <code>RefCell&lt;Vec&lt;String&gt;&gt;</code>
+mới bọc quanh vector rỗng.</p>
+<p>Với phần cài đặt method <code>send</code>, tham số đầu tiên vẫn là một
+immutable borrow của <code>self</code>, khớp với định nghĩa trait. Ta gọi
+<code>borrow_mut</code> trên <code>RefCell&lt;Vec&lt;String&gt;&gt;</code> trong <code>self.sent_messages</code> để lấy một
+mutable reference tới giá trị bên trong <code>RefCell&lt;Vec&lt;String&gt;&gt;</code>, tức
+vector. Sau đó, ta có thể gọi <code>push</code> trên mutable reference tới vector để ghi
+nhớ các thông điệp được gửi trong test.</p>
+<p>Thay đổi cuối cùng ta phải làm là ở khẳng định: Để xem có bao nhiêu phần tử
+trong vector bên trong, ta gọi <code>borrow</code> trên <code>RefCell&lt;Vec&lt;String&gt;&gt;</code> để lấy một
+immutable reference tới vector.</p>
+<p>Giờ bạn đã thấy cách dùng <code>RefCell&lt;T&gt;</code>, hãy đào sâu vào cách nó hoạt động!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="keeping-track-of-borrows-at-runtime-with-refcellt"></a></p>
+<h4 id="tracking-borrows-at-runtime"><a class="header" href="#tracking-borrows-at-runtime">Theo dõi borrow lúc runtime</a></h4>
+<p>Khi tạo immutable và mutable reference, ta dùng cú pháp <code>&amp;</code> và <code>&amp;mut</code>
+tương ứng. Với <code>RefCell&lt;T&gt;</code>, ta dùng các method <code>borrow</code> và <code>borrow_mut</code>,
+thuộc API an toàn của <code>RefCell&lt;T&gt;</code>. Method
+<code>borrow</code> trả về kiểu smart pointer <code>Ref&lt;T&gt;</code>, và <code>borrow_mut</code>
+trả về kiểu smart pointer <code>RefMut&lt;T&gt;</code>. Cả hai kiểu đều cài đặt <code>Deref</code>, nên ta
+có thể xử lý chúng như reference thông thường.</p>
+<p><code>RefCell&lt;T&gt;</code> theo dõi có bao nhiêu smart pointer <code>Ref&lt;T&gt;</code> và <code>RefMut&lt;T&gt;</code>
+hiện đang hoạt động. Mỗi lần ta gọi <code>borrow</code>, <code>RefCell&lt;T&gt;</code>
+tăng số đếm immutable borrow đang hoạt động. Khi một giá trị <code>Ref&lt;T&gt;</code>
+ra khỏi scope, số đếm immutable borrow giảm 1. Giống
+như các quy tắc borrowing lúc biên dịch, <code>RefCell&lt;T&gt;</code> cho ta có nhiều immutable
+borrow hoặc một mutable borrow tại bất kỳ thời điểm nào.</p>
+<p>Nếu ta thử vi phạm các quy tắc này, thay vì nhận lỗi biên dịch như
+với reference, phần cài đặt của <code>RefCell&lt;T&gt;</code> sẽ panic lúc
+runtime. Listing 15-23 là một bản sửa phần cài đặt <code>send</code> trong
+Listing 15-22. Ta cố ý tạo hai mutable borrow hoạt động
+trong cùng scope để minh họa rằng <code>RefCell&lt;T&gt;</code> ngăn ta làm việc này
+lúc runtime.</p>
+<figure class="listing" id="listing-15-23">
+<span class="file-name">Tên file: src/lib.rs</span>
+<pre><code class="language-rust ignore panics"><span class="boring">pub trait Messenger {
+</span><span class="boring">    fn send(&amp;self, msg: &amp;str);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct LimitTracker&lt;'a, T: Messenger&gt; {
+</span><span class="boring">    messenger: &amp;'a T,
+</span><span class="boring">    value: usize,
+</span><span class="boring">    max: usize,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl&lt;'a, T&gt; LimitTracker&lt;'a, T&gt;
+</span><span class="boring">where
+</span><span class="boring">    T: Messenger,
+</span><span class="boring">{
+</span><span class="boring">    pub fn new(messenger: &amp;'a T, max: usize) -&gt; LimitTracker&lt;'a, T&gt; {
+</span><span class="boring">        LimitTracker {
+</span><span class="boring">            messenger,
+</span><span class="boring">            value: 0,
+</span><span class="boring">            max,
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn set_value(&amp;mut self, value: usize) {
+</span><span class="boring">        self.value = value;
+</span><span class="boring">
+</span><span class="boring">        let percentage_of_max = self.value as f64 / self.max as f64;
+</span><span class="boring">
+</span><span class="boring">        if percentage_of_max &gt;= 1.0 {
+</span><span class="boring">            self.messenger.send("Error: You are over your quota!");
+</span><span class="boring">        } else if percentage_of_max &gt;= 0.9 {
+</span><span class="boring">            self.messenger
+</span><span class="boring">                .send("Urgent warning: You've used up over 90% of your quota!");
+</span><span class="boring">        } else if percentage_of_max &gt;= 0.75 {
+</span><span class="boring">            self.messenger
+</span><span class="boring">                .send("Warning: You've used up over 75% of your quota!");
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">#[cfg(test)]
+</span><span class="boring">mod tests {
+</span><span class="boring">    use super::*;
+</span><span class="boring">    use std::cell::RefCell;
+</span><span class="boring">
+</span><span class="boring">    struct MockMessenger {
+</span><span class="boring">        sent_messages: RefCell&lt;Vec&lt;String&gt;&gt;,
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    impl MockMessenger {
+</span><span class="boring">        fn new() -&gt; MockMessenger {
+</span><span class="boring">            MockMessenger {
+</span><span class="boring">                sent_messages: RefCell::new(vec![]),
+</span><span class="boring">            }
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    impl Messenger for MockMessenger {
+        fn send(&amp;self, message: &amp;str) {
+            let mut one_borrow = self.sent_messages.borrow_mut();
+            let mut two_borrow = self.sent_messages.borrow_mut();
+
+            one_borrow.push(String::from(message));
+            two_borrow.push(String::from(message));
+        }
+    }
+<span class="boring">
+</span><span class="boring">    #[test]
+</span><span class="boring">    fn it_sends_an_over_75_percent_warning_message() {
+</span><span class="boring">        let mock_messenger = MockMessenger::new();
+</span><span class="boring">        let mut limit_tracker = LimitTracker::new(&amp;mock_messenger, 100);
+</span><span class="boring">
+</span><span class="boring">        limit_tracker.set_value(80);
+</span><span class="boring">
+</span><span class="boring">        assert_eq!(mock_messenger.sent_messages.borrow().len(), 1);
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-15-23">Listing 15-23</a>: Tạo hai mutable reference trong cùng scope để thấy <code>RefCell&lt;T&gt;</code> sẽ panic</figcaption>
+</figure>
+<p>Ta tạo biến <code>one_borrow</code> cho smart pointer <code>RefMut&lt;T&gt;</code> trả về
+từ <code>borrow_mut</code>. Sau đó, ta tạo một mutable borrow khác theo cùng cách trong
+biến <code>two_borrow</code>. Việc này tạo hai mutable reference trong cùng scope,
+điều không được phép. Khi chạy test cho thư viện, code trong Listing
+15-23 sẽ biên dịch không lỗi, nhưng test sẽ fail:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling limit-tracker v0.1.0 (file:///projects/limit-tracker)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.91s
+     Running unittests src/lib.rs (target/debug/deps/limit_tracker-e599811fa246dbde)
+
+running 1 test
+test tests::it_sends_an_over_75_percent_warning_message ... FAILED
+
+failures:
+
+---- tests::it_sends_an_over_75_percent_warning_message stdout ----
+
+thread 'tests::it_sends_an_over_75_percent_warning_message' (6028024) panicked at src/lib.rs:60:53:
+RefCell already borrowed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::it_sends_an_over_75_percent_warning_message
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<p>Để ý rằng code đã panic với thông điệp <code>already borrowed: BorrowMutError</code>. Đây là cách <code>RefCell&lt;T&gt;</code> xử lý vi phạm quy tắc borrowing
+lúc runtime.</p>
+<p>Chọn bắt lỗi borrowing lúc runtime thay vì lúc biên dịch, như
+ta đã làm ở đây, nghĩa là bạn có thể tìm ra sai sót trong code muộn hơn
+trong quá trình phát triển: có thể không cho đến khi code được triển khai lên
+production. Ngoài ra, code sẽ chịu một tổn thất nhỏ về hiệu năng runtime do
+theo dõi borrow lúc runtime thay vì lúc biên dịch.
+Tuy nhiên, dùng <code>RefCell&lt;T&gt;</code> giúp có thể viết một mock object
+tự sửa đổi chính nó để ghi nhớ các thông điệp nó đã thấy trong khi bạn dùng nó
+trong ngữ cảnh chỉ cho phép giá trị immutable. Bạn có thể dùng <code>RefCell&lt;T&gt;</code>
+bất chấp các đánh đổi của nó để có nhiều chức năng hơn reference thông thường
+cung cấp.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="having-multiple-owners-of-mutable-data-by-combining-rc-t-and-ref-cell-t"></a>
+<a id="allowing-multiple-owners-of-mutable-data-with-rct-and-refcellt"></a></p>
+<h3 id="allowing-multiple-owners-of-mutable-data"><a class="header" href="#allowing-multiple-owners-of-mutable-data">Cho phép nhiều owner của dữ liệu mutable</a></h3>
+<p>Một cách dùng <code>RefCell&lt;T&gt;</code> phổ biến là kết hợp với <code>Rc&lt;T&gt;</code>. Nhớ rằng
+<code>Rc&lt;T&gt;</code> cho bạn có nhiều owner của dữ liệu, nhưng nó chỉ cho quyền truy cập
+immutable tới dữ liệu đó. Nếu bạn có một <code>Rc&lt;T&gt;</code> giữ một <code>RefCell&lt;T&gt;</code>, bạn có thể
+có một giá trị có nhiều owner <em>và</em> mutate được!</p>
+<p>Ví dụ, nhớ lại ví dụ cons list trong Listing 15-18 nơi ta dùng
+<code>Rc&lt;T&gt;</code> để cho phép nhiều danh sách chia sẻ ownership của một danh sách khác. Vì
+<code>Rc&lt;T&gt;</code> chỉ giữ giá trị immutable, ta không thể thay đổi giá trị nào trong
+danh sách sau khi đã tạo. Hãy thêm <code>RefCell&lt;T&gt;</code> để có khả năng
+thay đổi các giá trị trong danh sách. Listing 15-24 cho thấy bằng cách dùng một
+<code>RefCell&lt;T&gt;</code> trong định nghĩa <code>Cons</code>, ta có thể sửa giá trị lưu trong mọi
+danh sách.</p>
+<figure class="listing" id="listing-15-24">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)]
+enum List {
+    Cons(Rc&lt;RefCell&lt;i32&gt;&gt;, Rc&lt;List&gt;),
+    Nil,
+}
+
+use crate::List::{Cons, Nil};
+use std::cell::RefCell;
+use std::rc::Rc;
+
+fn main() {
+    let value = Rc::new(RefCell::new(5));
+
+    let a = Rc::new(Cons(Rc::clone(&amp;value), Rc::new(Nil)));
+
+    let b = Cons(Rc::new(RefCell::new(3)), Rc::clone(&amp;a));
+    let c = Cons(Rc::new(RefCell::new(4)), Rc::clone(&amp;a));
+
+    *value.borrow_mut() += 10;
+
+    println!("a after = {a:?}");
+    println!("b after = {b:?}");
+    println!("c after = {c:?}");
+}</code></pre>
+<figcaption><a href="#listing-15-24">Listing 15-24</a>: Dùng <code>Rc&lt;RefCell&lt;i32&gt;&gt;</code> để tạo một <code>List</code> ta có thể mutate</figcaption>
+</figure>
+<p>Ta tạo một giá trị là instance của <code>Rc&lt;RefCell&lt;i32&gt;&gt;</code> và lưu nó vào
+biến tên <code>value</code> để có thể truy cập trực tiếp sau này. Sau đó, ta tạo
+một <code>List</code> trong <code>a</code> với variant <code>Cons</code> giữ <code>value</code>. Ta cần clone
+<code>value</code> để cả <code>a</code> lẫn <code>value</code> có ownership của giá trị <code>5</code> bên trong
+thay vì chuyển ownership từ <code>value</code> sang <code>a</code> hay để <code>a</code> mượn
+từ <code>value</code>.</p>
+<p>Ta bọc danh sách <code>a</code> trong một <code>Rc&lt;T&gt;</code> để khi tạo các danh sách <code>b</code> và <code>c</code>,
+cả hai có thể tham chiếu tới <code>a</code>, như ta đã làm trong Listing 15-18.</p>
+<p>Sau khi tạo các danh sách trong <code>a</code>, <code>b</code>, và <code>c</code>, ta muốn cộng 10 vào
+giá trị trong <code>value</code>. Ta làm vậy bằng cách gọi <code>borrow_mut</code> trên <code>value</code>, dùng
+tính năng dereference tự động ta đã bàn ở <a href="ch05-03-method-syntax.html#wheres-the---operator">“Toán tử <code>-&gt;</code>
+ở đâu?”</a><!-- ignore --> trong Chương 5 để dereference
+<code>Rc&lt;T&gt;</code> tới giá trị <code>RefCell&lt;T&gt;</code> bên trong. Method <code>borrow_mut</code> trả về một
+smart pointer <code>RefMut&lt;T&gt;</code>, và ta dùng toán tử dereference trên nó và đổi
+giá trị bên trong.</p>
+<p>Khi in <code>a</code>, <code>b</code>, và <code>c</code>, ta thấy tất cả đều có giá trị đã sửa
+là <code>15</code> thay vì <code>5</code>:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling cons-list v0.1.0 (file:///projects/cons-list)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running `target/debug/cons-list`
+a after = Cons(RefCell { value: 15 }, Nil)
+b after = Cons(RefCell { value: 3 }, Cons(RefCell { value: 15 }, Nil))
+c after = Cons(RefCell { value: 4 }, Cons(RefCell { value: 15 }, Nil))
+</code></pre>
+<p>Kỹ thuật này khá hay! Bằng cách dùng <code>RefCell&lt;T&gt;</code>, ta có một giá trị <code>List</code>
+bề ngoài immutable. Nhưng ta có thể dùng các method trên <code>RefCell&lt;T&gt;</code> cung cấp
+quyền truy cập vào interior mutability của nó để sửa dữ liệu khi
+cần. Các kiểm tra quy tắc borrowing lúc runtime bảo vệ ta khỏi data race, và
+đôi khi đáng đánh đổi chút tốc độ lấy sự linh hoạt này trong cấu trúc
+dữ liệu. Lưu ý rằng <code>RefCell&lt;T&gt;</code> không hoạt động với code đa thread!
+<code>Mutex&lt;T&gt;</code> là phiên bản thread-safe của <code>RefCell&lt;T&gt;</code>, và ta sẽ bàn về
+<code>Mutex&lt;T&gt;</code> ở Chương 16.</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch15-04-rc.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch15-06-reference-cycles.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch15-04-rc.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch15-06-reference-cycles.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

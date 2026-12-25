@@ -1,0 +1,486 @@
+<!DOCTYPE HTML>
+<html lang="vi" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Dùng Box&lt;T&gt; để trỏ tới dữ liệu trên heap - Ngôn ngữ lập trình Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-52b0e2b4.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0e4ce700.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Ngôn ngữ lập trình Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+<h2 id="using-boxt-to-point-to-data-on-the-heap"><a class="header" href="#using-boxt-to-point-to-data-on-the-heap">Dùng <code>Box&lt;T&gt;</code> để trỏ tới dữ liệu trên heap</a></h2>
+<p>Smart pointer đơn giản nhất là box, có kiểu được viết là
+<code>Box&lt;T&gt;</code>. <em>Box</em> cho phép bạn lưu dữ liệu trên heap thay vì stack.
+Thứ còn lại trên stack là pointer tới dữ liệu trên heap. Xem lại Chương 4
+để ôn khác biệt giữa stack và heap.</p>
+<p>Box không có overhead về hiệu năng, ngoài việc lưu dữ liệu trên
+heap thay vì stack. Nhưng chúng cũng không có nhiều khả năng bổ
+sung. Bạn sẽ dùng chúng thường nhất trong các tình huống sau:</p>
+<ul>
+<li>Khi bạn có một kiểu mà kích thước không biết được lúc biên dịch, và bạn muốn
+dùng giá trị kiểu đó trong ngữ cảnh đòi hỏi kích thước chính xác</li>
+<li>Khi bạn có lượng dữ liệu lớn, và muốn chuyển ownership nhưng
+đảm bảo dữ liệu không bị sao chép khi làm vậy</li>
+<li>Khi bạn muốn sở hữu một giá trị, và chỉ quan tâm nó là kiểu
+cài đặt một trait cụ thể chứ không phải thuộc một kiểu cụ thể</li>
+</ul>
+<p>Ta sẽ minh họa tình huống đầu ở <a href="#enabling-recursive-types-with-boxes">“Cho phép kiểu đệ quy bằng
+box”</a><!-- ignore -->. Trong trường hợp
+thứ hai, chuyển ownership của lượng dữ liệu lớn có thể mất nhiều thời gian
+vì dữ liệu bị sao chép qua lại trên stack. Để cải thiện hiệu năng trong
+tình huống này, ta có thể lưu lượng dữ liệu lớn trên heap trong một box. Khi đó,
+chỉ lượng nhỏ dữ liệu pointer bị sao chép qua lại trên stack, còn
+dữ liệu nó tham chiếu tới ở yên một chỗ trên heap. Trường hợp thứ ba được gọi là
+<em>trait object</em>, và phần <a href="ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior">“Dùng trait object để trừu tượng hóa hành vi
+chung”</a><!-- ignore --> ở Chương 18 dành riêng cho chủ đề
+đó. Vậy nên điều bạn học ở đây sẽ được áp dụng lại ở phần đó!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-boxt-to-store-data-on-the-heap"></a></p>
+<h3 id="storing-data-on-the-heap"><a class="header" href="#storing-data-on-the-heap">Lưu dữ liệu trên heap</a></h3>
+<p>Trước khi bàn về trường hợp dùng <code>Box&lt;T&gt;</code> để lưu trên heap, ta sẽ trình bày
+cú pháp và cách tương tác với các giá trị lưu trong <code>Box&lt;T&gt;</code>.</p>
+<p>Listing 15-1 cho thấy cách dùng box để lưu một giá trị <code>i32</code> trên heap.</p>
+<figure class="listing" id="listing-15-1">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let b = Box::new(5);
+    println!("b = {b}");
+}</code></pre>
+<figcaption><a href="#listing-15-1">Listing 15-1</a>: Lưu một giá trị <code>i32</code> trên heap bằng box</figcaption>
+</figure>
+<p>Ta định nghĩa biến <code>b</code> có giá trị là một <code>Box</code> trỏ tới
+giá trị <code>5</code>, được cấp phát trên heap. Chương trình này sẽ in <code>b = 5</code>; trong
+trường hợp này, ta có thể truy cập dữ liệu trong box tương tự như khi
+dữ liệu nằm trên stack. Giống mọi giá trị owned, khi box ra khỏi
+scope, như <code>b</code> ở cuối <code>main</code>, nó sẽ được giải phóng. Việc
+giải phóng xảy ra cho cả box (lưu trên stack) lẫn dữ liệu nó
+trỏ tới (lưu trên heap).</p>
+<p>Đặt một giá trị đơn lẻ lên heap không hữu ích lắm, nên bạn sẽ không thường dùng box
+riêng lẻ theo cách này. Để các giá trị như một <code>i32</code> đơn lẻ trên
+stack, nơi chúng được lưu mặc định, phù hợp hơn trong đa số
+tình huống. Hãy xem một trường hợp mà box cho phép ta định nghĩa các kiểu
+ta không được phép định nghĩa nếu không có box.</p>
+<h3 id="enabling-recursive-types-with-boxes"><a class="header" href="#enabling-recursive-types-with-boxes">Cho phép kiểu đệ quy bằng box</a></h3>
+<p>Một giá trị thuộc <em>kiểu đệ quy</em> (recursive type) có thể có một giá trị khác cùng kiểu làm một phần của
+chính nó. Kiểu đệ quy gây vấn đề vì Rust cần biết lúc biên dịch
+một kiểu chiếm bao nhiêu không gian. Tuy nhiên, việc lồng các giá trị của kiểu
+đệ quy về lý thuyết có thể tiếp diễn vô hạn, nên Rust không thể biết
+giá trị cần bao nhiêu không gian. Vì box có kích thước đã biết, ta có thể cho phép kiểu đệ quy
+bằng cách chèn một box vào định nghĩa kiểu đệ quy.</p>
+<p>Làm ví dụ về kiểu đệ quy, hãy khám phá cons list. Đây là một kiểu
+dữ liệu thường gặp trong các ngôn ngữ lập trình hàm. Kiểu cons list
+ta sẽ định nghĩa khá đơn giản ngoại trừ phần đệ quy; do đó, các
+khái niệm trong ví dụ ta làm sẽ hữu ích bất cứ khi nào bạn gặp
+các tình huống phức tạp hơn liên quan đến kiểu đệ quy.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="more-information-about-the-cons-list"></a></p>
+<h4 id="understanding-the-cons-list"><a class="header" href="#understanding-the-cons-list">Tìm hiểu cons list</a></h4>
+<p><em>Cons list</em> là một cấu trúc dữ liệu đến từ ngôn ngữ lập trình Lisp
+và các phương ngữ của nó, được tạo từ các cặp lồng nhau, và là phiên bản Lisp của
+linked list. Tên của nó đến từ hàm <code>cons</code> (viết tắt của <em>construct
+function</em>) trong Lisp, hàm tạo một cặp mới từ hai đối số của nó. Bằng cách
+gọi <code>cons</code> trên một cặp gồm một giá trị và một cặp khác, ta có thể
+tạo các cons list từ những cặp đệ quy.</p>
+<p>Ví dụ, đây là biểu diễn bằng mã giả của một cons list chứa
+danh sách <code>1, 2, 3</code> với mỗi cặp trong ngoặc đơn:</p>
+<pre><code class="language-text">(1, (2, (3, Nil)))
+</code></pre>
+<p>Mỗi item trong cons list chứa hai phần tử: giá trị của item hiện tại
+và item tiếp theo. Item cuối trong danh sách chỉ chứa một giá trị gọi là
+<code>Nil</code>, không có item tiếp theo. Một cons list được tạo bằng cách gọi đệ quy
+hàm <code>cons</code>. Tên chuẩn để chỉ trường hợp cơ sở của đệ quy là
+<code>Nil</code>. Lưu ý rằng nó không giống khái niệm “null” hay “nil” đã bàn
+ở Chương 6, vốn là giá trị không hợp lệ hoặc vắng mặt.</p>
+<p>Cons list không phải cấu trúc dữ liệu thường dùng trong Rust. Phần lớn trường hợp
+khi bạn có một danh sách item trong Rust, <code>Vec&lt;T&gt;</code> là lựa chọn tốt hơn.
+Các kiểu dữ liệu đệ quy khác, phức tạp hơn <em>thì</em> hữu ích trong nhiều tình huống,
+nhưng bằng cách bắt đầu với cons list trong chương này, ta có thể khám phá cách box
+cho phép định nghĩa kiểu dữ liệu đệ quy mà không bị phân tâm nhiều.</p>
+<p>Listing 15-2 chứa định nghĩa enum cho một cons list. Lưu ý rằng code này
+chưa biên dịch được, vì kiểu <code>List</code> không có kích thước đã biết, điều
+ta sẽ minh họa.</p>
+<figure class="listing" id="listing-15-2">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">enum List {
+    Cons(i32, List),
+    Nil,
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-15-2">Listing 15-2</a>: Lần thử đầu tiên định nghĩa một enum biểu diễn cấu trúc dữ liệu cons list chứa các giá trị <code>i32</code></figcaption>
+</figure>
+<section class="note" aria-role="note">
+<p>Lưu ý: Ta cài đặt một cons list chỉ chứa giá trị <code>i32</code> cho
+mục đích của ví dụ này. Ta có thể cài đặt nó bằng generic, như đã
+bàn ở Chương 10, để định nghĩa một kiểu cons list lưu được giá trị thuộc
+kiểu bất kỳ.</p>
+</section>
+<p>Dùng kiểu <code>List</code> để lưu danh sách <code>1, 2, 3</code> sẽ trông như code trong
+Listing 15-3.</p>
+<figure class="listing" id="listing-15-3">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">enum List {
+</span><span class="boring">    Cons(i32, List),
+</span><span class="boring">    Nil,
+</span><span class="boring">}
+</span><span class="boring">
+</span>// --snip--
+
+use crate::List::{Cons, Nil};
+
+fn main() {
+    let list = Cons(1, Cons(2, Cons(3, Nil)));
+}</code></pre>
+<figcaption><a href="#listing-15-3">Listing 15-3</a>: Dùng enum <code>List</code> để lưu danh sách <code>1, 2, 3</code></figcaption>
+</figure>
+<p>Giá trị <code>Cons</code> đầu tiên giữ <code>1</code> và một giá trị <code>List</code> khác. Giá trị <code>List</code> này là
+một giá trị <code>Cons</code> khác giữ <code>2</code> và một giá trị <code>List</code> khác. Giá trị <code>List</code> này
+lại là một giá trị <code>Cons</code> nữa giữ <code>3</code> và một giá trị <code>List</code>, cuối cùng là
+<code>Nil</code>, variant không đệ quy báo hiệu kết thúc danh sách.</p>
+<p>Nếu thử biên dịch code trong Listing 15-3, ta nhận lỗi như trong
+Listing 15-4.</p>
+<figure class="listing" id="listing-15-4">
+<pre><code class="language-console">$ cargo run
+   Compiling cons-list v0.1.0 (file:///projects/cons-list)
+error[E0072]: recursive type `List` has infinite size
+ --&gt; src/main.rs:1:1
+  |
+1 | enum List {
+  | ^^^^^^^^^
+2 |     Cons(i32, List),
+  |               ---- recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&amp;`) to break the cycle
+  |
+2 |     Cons(i32, Box&lt;List&gt;),
+  |               ++++    +
+
+For more information about this error, try `rustc --explain E0072`.
+error: could not compile `cons-list` (bin "cons-list") due to 1 previous error
+</code></pre>
+<figcaption><a href="#listing-15-4">Listing 15-4</a>: Lỗi ta nhận khi thử định nghĩa một enum đệ quy</figcaption>
+</figure>
+<p>Lỗi cho biết kiểu này “has infinite size” (có kích thước vô hạn). Lý do là ta đã định nghĩa
+<code>List</code> với một variant đệ quy: Nó trực tiếp giữ một giá trị khác của chính
+nó. Kết quả là Rust không thể xác định cần bao nhiêu không gian để lưu một
+giá trị <code>List</code>. Hãy phân tích vì sao ta nhận lỗi này. Trước tiên, ta xem cách
+Rust quyết định cần bao nhiêu không gian để lưu một giá trị thuộc kiểu không đệ quy.</p>
+<h4 id="computing-the-size-of-a-non-recursive-type"><a class="header" href="#computing-the-size-of-a-non-recursive-type">Tính kích thước của một kiểu không đệ quy</a></h4>
+<p>Nhớ lại enum <code>Message</code> ta định nghĩa trong Listing 6-2 khi bàn về định nghĩa
+enum ở Chương 6:</p>
+<pre class="playground"><code class="language-rust edition2024">enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(i32, i32, i32),
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<p>Để xác định cần cấp phát bao nhiêu không gian cho một giá trị <code>Message</code>, Rust đi
+qua từng variant để xem variant nào cần nhiều không gian nhất. Rust
+thấy <code>Message::Quit</code> không cần không gian nào, <code>Message::Move</code> cần đủ
+không gian để lưu hai giá trị <code>i32</code>, vân vân. Vì chỉ một variant được
+dùng, không gian nhiều nhất một giá trị <code>Message</code> cần là không gian để
+lưu variant lớn nhất của nó.</p>
+<p>Hãy đối chiếu với điều xảy ra khi Rust cố xác định một kiểu
+đệ quy như enum <code>List</code> trong Listing 15-2 cần bao nhiêu không gian. Trình biên dịch bắt đầu
+bằng việc xem variant <code>Cons</code>, giữ một giá trị kiểu <code>i32</code> và một giá trị
+kiểu <code>List</code>. Do đó, <code>Cons</code> cần lượng không gian bằng kích thước của
+một <code>i32</code> cộng kích thước của một <code>List</code>. Để biết kiểu <code>List</code>
+cần bao nhiêu bộ nhớ, trình biên dịch xem các variant, bắt đầu với variant
+<code>Cons</code>. Variant <code>Cons</code> giữ một giá trị kiểu <code>i32</code> và một giá trị kiểu
+<code>List</code>, và quá trình này tiếp diễn vô hạn, như trong Hình 15-1.</p>
+<img alt="Một cons list vô hạn: một hình chữ nhật ghi nhãn 'Cons' chia thành hai hình chữ nhật nhỏ hơn. Hình nhỏ thứ nhất ghi nhãn 'i32', hình nhỏ thứ hai ghi nhãn 'Cons' và chứa một phiên bản nhỏ hơn của hình 'Cons' bên ngoài. Các hình 'Cons' tiếp tục chứa các phiên bản ngày càng nhỏ của chính chúng cho đến khi hình nhỏ nhất còn vừa mắt chứa ký hiệu vô cực, cho thấy sự lặp lại này kéo dài mãi mãi." src="img/trpl15-01.svg" class="center" style="width: 50%;" />
+<p><span class="caption">Hình 15-1: Một <code>List</code> vô hạn gồm vô hạn
+variant <code>Cons</code></span></p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-boxt-to-get-a-recursive-type-with-a-known-size"></a></p>
+<h4 id="getting-a-recursive-type-with-a-known-size"><a class="header" href="#getting-a-recursive-type-with-a-known-size">Có được kiểu đệ quy với kích thước đã biết</a></h4>
+<p>Vì Rust không thể xác định cần cấp phát bao nhiêu không gian cho các kiểu định nghĩa
+đệ quy, trình biên dịch báo lỗi kèm gợi ý hữu ích này:</p>
+<pre><code class="language-text">help: insert some indirection (e.g., a `Box`, `Rc`, or `&amp;`) to break the cycle
+  |
+2 |     Cons(i32, Box&lt;List&gt;),
+  |               ++++    +
+</code></pre>
+<p>Trong gợi ý này, <em>indirection</em> nghĩa là thay vì lưu trực tiếp một
+giá trị, ta nên đổi cấu trúc dữ liệu để lưu giá trị gián tiếp bằng cách
+lưu một pointer tới giá trị.</p>
+<p>Vì <code>Box&lt;T&gt;</code> là pointer, Rust luôn biết một <code>Box&lt;T&gt;</code> cần bao nhiêu
+không gian: Kích thước của pointer không thay đổi theo lượng dữ liệu nó
+trỏ tới. Nghĩa là ta có thể đặt một <code>Box&lt;T&gt;</code> trong variant <code>Cons</code> thay
+vì trực tiếp một giá trị <code>List</code> khác. <code>Box&lt;T&gt;</code> sẽ trỏ tới giá trị <code>List</code>
+tiếp theo, nằm trên heap chứ không nằm trong variant <code>Cons</code>.
+Về khái niệm, ta vẫn có một danh sách, tạo từ các danh sách chứa danh sách khác, nhưng
+cách cài đặt này giờ giống đặt các item cạnh nhau hơn
+là lồng trong nhau.</p>
+<p>Ta có thể đổi định nghĩa enum <code>List</code> trong Listing 15-2 và cách dùng
+<code>List</code> trong Listing 15-3 thành code trong Listing 15-5, sẽ biên dịch được.</p>
+<figure class="listing" id="listing-15-5">
+<span class="file-name">Tên file: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">enum List {
+    Cons(i32, Box&lt;List&gt;),
+    Nil,
+}
+
+use crate::List::{Cons, Nil};
+
+fn main() {
+    let list = Cons(1, Box::new(Cons(2, Box::new(Cons(3, Box::new(Nil))))));
+}</code></pre>
+<figcaption><a href="#listing-15-5">Listing 15-5</a>: Định nghĩa <code>List</code> dùng <code>Box&lt;T&gt;</code> để có kích thước đã biết</figcaption>
+</figure>
+<p>Variant <code>Cons</code> cần kích thước của một <code>i32</code> cộng không gian lưu dữ liệu
+pointer của box. Variant <code>Nil</code> không lưu giá trị nào, nên nó cần ít không gian trên
+stack hơn variant <code>Cons</code>. Giờ ta biết mọi giá trị <code>List</code> sẽ chiếm
+kích thước của một <code>i32</code> cộng kích thước dữ liệu pointer của một box. Bằng cách dùng box,
+ta đã phá vỡ chuỗi đệ quy vô hạn, nên trình biên dịch xác định được
+kích thước cần để lưu một giá trị <code>List</code>. Hình 15-2 cho thấy variant <code>Cons</code>
+giờ trông thế nào.</p>
+<img alt="Một hình chữ nhật ghi nhãn 'Cons' chia thành hai hình chữ nhật nhỏ hơn. Hình nhỏ thứ nhất ghi nhãn 'i32', hình nhỏ thứ hai ghi nhãn 'Box' với một hình chữ nhật bên trong ghi nhãn 'usize', biểu diễn kích thước hữu hạn của pointer của box." src="img/trpl15-02.svg" class="center" />
+<p><span class="caption">Hình 15-2: Một <code>List</code> không có kích thước vô hạn,
+vì <code>Cons</code> giữ một <code>Box</code></span></p>
+<p>Box chỉ cung cấp indirection và cấp phát trên heap; chúng không có
+khả năng đặc biệt nào khác, như những khả năng ta sẽ thấy ở các kiểu smart pointer
+khác. Chúng cũng không có overhead hiệu năng mà các khả năng đặc biệt
+này gây ra, nên chúng hữu ích trong các trường hợp như cons list, nơi
+indirection là tính năng duy nhất ta cần. Ta sẽ xem thêm các trường hợp dùng box
+ở Chương 18.</p>
+<p>Kiểu <code>Box&lt;T&gt;</code> là smart pointer vì nó cài đặt trait <code>Deref</code>,
+cho phép các giá trị <code>Box&lt;T&gt;</code> được xử lý như reference. Khi một giá trị
+<code>Box&lt;T&gt;</code> ra khỏi scope, dữ liệu trên heap mà box trỏ tới cũng được dọn
+dẹp nhờ phần cài đặt trait <code>Drop</code>. Hai trait này sẽ còn
+quan trọng hơn với chức năng do các kiểu smart pointer khác cung cấp,
+những kiểu ta sẽ bàn trong phần còn lại của chương. Hãy khám phá hai trait này
+chi tiết hơn.</p>
+</main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch15-00-smart-pointers.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch15-02-deref.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch15-00-smart-pointers.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch15-02-deref.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
