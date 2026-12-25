@@ -317,7 +317,7 @@ các giá trị thay vì dùng các chỉ số tuple <code>0</code> và <code>1<
 <h3 id="adding-functionality-with-derived-traits"><a class="header" href="#adding-functionality-with-derived-traits">Thêm chức năng bằng derived trait</a></h3>
 <p>Sẽ rất hữu ích nếu in được một instance của <code>Rectangle</code> trong lúc
 debug chương trình và thấy giá trị của mọi field. Listing 5-11 thử
-dùng <a href="../std/macro.println.html">macro <code>println!</code></a><!-- ignore --> như ta đã dùng ở
+dùng <a href="https://doc.rust-lang.org/std/macro.println.html">macro <code>println!</code></a><!-- ignore --> như ta đã dùng ở
 các chương trước. Tuy nhiên, cách này không chạy.</p>
 <figure class="listing" id="listing-5-11">
 <span class="file-name">Tên file: src/main.rs</span>
@@ -408,7 +408,7 @@ rect1 is Rectangle {
     height: 50,
 }
 </code></pre>
-<p>Một cách khác để in một giá trị theo định dạng <code>Debug</code> là dùng <a href="../std/macro.dbg.html">macro
+<p>Một cách khác để in một giá trị theo định dạng <code>Debug</code> là dùng <a href="https://doc.rust-lang.org/std/macro.dbg.html">macro
 <code>dbg!</code></a><!-- ignore -->, macro này lấy ownership của một expression (khác
 với <code>println!</code>, vốn nhận một reference), in ra tên file và số dòng
 nơi lời gọi macro <code>dbg!</code> đó xuất hiện trong code cùng với giá trị kết quả
@@ -464,7 +464,7 @@ dùng với attribute <code>derive</code>, có thể thêm hành vi hữu ích c
 tùy biến. Các trait đó và hành vi của chúng được liệt kê trong <a href="appendix-03-derivable-traits.html">Phụ lục C</a><!--
 ignore -->. Ta sẽ trình bày cách implement các trait này với hành vi tùy biến
 cũng như cách tạo trait của riêng bạn ở Chương 10. Ngoài <code>derive</code> còn có nhiều
-attribute khác; để biết thêm, xem <a href="../reference/attributes.html">mục “Attributes”
+attribute khác; để biết thêm, xem <a href="https://doc.rust-lang.org/reference/attributes.html">mục “Attributes”
 của Rust Reference</a>.</p>
 <p>Hàm <code>area</code> của ta rất cụ thể: Nó chỉ tính diện tích hình chữ nhật.
 Sẽ hữu ích nếu gắn hành vi này chặt hơn với struct <code>Rectangle</code>,

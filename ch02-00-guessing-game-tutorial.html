@@ -274,7 +274,7 @@ chuẩn, được gọi là <code>std</code>:</p>
 </span><span class="boring">}</span></code></pre>
 <p>Mặc định, Rust có một tập các item được định nghĩa trong thư viện chuẩn mà nó
 đưa vào scope của mọi chương trình. Tập này được gọi là <em>prelude</em>, và
-bạn có thể xem mọi thứ trong đó <a href="../std/prelude/index.html">ở tài liệu thư viện chuẩn</a>.</p>
+bạn có thể xem mọi thứ trong đó <a href="https://doc.rust-lang.org/std/prelude/index.html">ở tài liệu thư viện chuẩn</a>.</p>
 <p>Nếu kiểu bạn muốn dùng không nằm trong prelude, bạn phải đưa kiểu đó
 vào scope một cách tường minh bằng câu lệnh <code>use</code>. Dùng thư viện <code>std::io</code>
 đem lại cho bạn một số tính năng hữu ích, trong đó có khả năng nhận
@@ -355,7 +355,7 @@ tạo ra một biến mutable tên <code>guess</code>. Dấu bằng (<code>=</co
 muốn bind thứ gì đó vào biến ngay bây giờ. Bên phải dấu bằng là
 giá trị mà <code>guess</code> được bind tới, chính là kết quả của lời gọi
 <code>String::new</code>, một hàm trả về một instance mới của <code>String</code>.
-<a href="../std/string/struct.String.html"><code>String</code></a><!-- ignore --> là kiểu chuỗi do thư viện chuẩn
+<a href="https://doc.rust-lang.org/std/string/struct.String.html"><code>String</code></a><!-- ignore --> là kiểu chuỗi do thư viện chuẩn
 cung cấp, là một đoạn văn bản mã hóa UTF-8 có thể tăng kích thước.</p>
 <p>Cú pháp <code>::</code> trong <code>::new</code> cho biết <code>new</code> là một associated
 function của kiểu <code>String</code>. Một <em>associated function</em> là hàm được
@@ -387,9 +387,9 @@ người dùng nhập:</p>
 <p>Nếu ta không import module <code>io</code> bằng <code>use std::io;</code> ở đầu
 chương trình, ta vẫn có thể dùng hàm này bằng cách viết lời gọi hàm là
 <code>std::io::stdin</code>. Hàm <code>stdin</code> trả về một instance của
-<a href="../std/io/struct.Stdin.html"><code>std::io::Stdin</code></a><!-- ignore -->, là kiểu đại diện cho một
+<a href="https://doc.rust-lang.org/std/io/struct.Stdin.html"><code>std::io::Stdin</code></a><!-- ignore -->, là kiểu đại diện cho một
 handle tới standard input của terminal.</p>
-<p>Tiếp theo, dòng <code>.read_line(&amp;mut guess)</code> gọi method <a href="../std/io/struct.Stdin.html#method.read_line"><code>read_line</code></a><!--
+<p>Tiếp theo, dòng <code>.read_line(&amp;mut guess)</code> gọi method <a href="https://doc.rust-lang.org/std/io/struct.Stdin.html#method.read_line"><code>read_line</code></a><!--
 ignore --> trên handle của standard input để lấy dữ liệu từ người dùng.
 Ta cũng truyền <code>&amp;mut guess</code> làm đối số cho <code>read_line</code> để cho nó biết
 cần lưu dữ liệu người dùng nhập vào chuỗi nào. Toàn bộ nhiệm vụ của <code>read_line</code> là lấy
@@ -434,7 +434,7 @@ nên thêm xuống dòng và khoảng trắng khác để ngắt các dòng dài
 khi bạn gọi method bằng cú pháp <code>.method_name()</code>. Giờ hãy
 bàn xem dòng này làm gì.</p>
 <p>Như đã nói ở trên, <code>read_line</code> đưa bất cứ thứ gì người dùng nhập vào chuỗi
-ta truyền cho nó, nhưng nó còn trả về một giá trị <code>Result</code>. <a href="../std/result/enum.Result.html"><code>Result</code></a><!--
+ta truyền cho nó, nhưng nó còn trả về một giá trị <code>Result</code>. <a href="https://doc.rust-lang.org/std/result/enum.Result.html"><code>Result</code></a><!--
 ignore --> là một <a href="ch06-00-enums.html"><em>enumeration</em></a><!-- ignore -->, thường gọi là <em>enum</em>,
 tức là một kiểu có thể ở một trong nhiều trạng thái khả dĩ. Ta gọi mỗi
 trạng thái khả dĩ là một <em>variant</em>.</p>
@@ -445,7 +445,7 @@ thao tác đã thành công, và nó chứa giá trị được tạo ra thành 
 Variant <code>Err</code> nghĩa là thao tác thất bại, và nó chứa thông tin
 về việc thao tác thất bại như thế nào hoặc vì sao.</p>
 <p>Giá trị của kiểu <code>Result</code>, cũng như giá trị của bất kỳ kiểu nào, có các method được định nghĩa trên
-chúng. Một instance của <code>Result</code> có <a href="../std/result/enum.Result.html#method.expect">method <code>expect</code></a><!-- ignore -->
+chúng. Một instance của <code>Result</code> có <a href="https://doc.rust-lang.org/std/result/enum.Result.html#method.expect">method <code>expect</code></a><!-- ignore -->
 mà bạn có thể gọi. Nếu instance <code>Result</code> này là một giá trị <code>Err</code>, <code>expect</code>
 sẽ làm chương trình crash và hiển thị thông điệp mà bạn đã truyền làm
 đối số cho <code>expect</code>. Nếu method <code>read_line</code> trả về <code>Err</code>, nhiều khả năng
@@ -900,7 +900,7 @@ nhấn <kbd>enter</kbd>, <code>guess</code> sẽ trông như sau: <code>5\n</cod
 “newline” (xuống dòng). (Trên Windows, nhấn <kbd>enter</kbd> tạo ra một carriage return
 và một newline, <code>\r\n</code>.) Method <code>trim</code> loại bỏ <code>\n</code> hoặc <code>\r\n</code>, kết quả
 chỉ còn <code>5</code>.</p>
-<p><a href="../std/primitive.str.html#method.parse">Method <code>parse</code> trên chuỗi</a><!-- ignore --> chuyển một chuỗi thành
+<p><a href="https://doc.rust-lang.org/std/primitive.str.html#method.parse">Method <code>parse</code> trên chuỗi</a><!-- ignore --> chuyển một chuỗi thành
 kiểu khác. Ở đây, ta dùng nó để chuyển từ chuỗi sang số. Ta cần
 cho Rust biết chính xác kiểu số ta muốn bằng cách dùng <code>let guess: u32</code>. Dấu hai chấm
 (<code>:</code>) sau <code>guess</code> báo cho Rust rằng ta sẽ chú thích kiểu của biến. Rust có

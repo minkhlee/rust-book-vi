@@ -416,7 +416,7 @@ các thay đổi tới reference count theo cách thread-safe.</p>
 tình huống concurrent. Chữ <em>a</em> là viết tắt của <em>atomic</em>, nghĩa là nó là kiểu <em>atomically
 reference-counted</em> (đếm tham chiếu một cách atomic). Atomic là một loại concurrency
 primitive nữa mà ta sẽ không trình bày chi tiết ở đây: Xem tài liệu
-thư viện chuẩn cho <a href="../std/sync/atomic/index.html"><code>std::sync::atomic</code></a><!-- ignore --> để biết thêm
+thư viện chuẩn cho <a href="https://doc.rust-lang.org/std/sync/atomic/index.html"><code>std::sync::atomic</code></a><!-- ignore --> để biết thêm
 chi tiết. Lúc này, bạn chỉ cần biết rằng atomic hoạt động như kiểu
 nguyên thủy nhưng an toàn để chia sẻ giữa các thread.</p>
 <p>Khi đó bạn có thể thắc mắc vì sao mọi kiểu nguyên thủy không atomic và vì sao các kiểu
@@ -465,7 +465,7 @@ bộ đếm. Với chiến lược này, bạn có thể chia một phép tính 
 độc lập, phân các phần đó cho các thread, rồi dùng <code>Mutex&lt;T&gt;</code> để mỗi
 thread cập nhật kết quả cuối cùng bằng phần của nó.</p>
 <p>Lưu ý rằng nếu bạn làm các phép toán số đơn giản, có những kiểu đơn giản
-hơn <code>Mutex&lt;T&gt;</code> do <a href="../std/sync/atomic/index.html">module <code>std::sync::atomic</code> của
+hơn <code>Mutex&lt;T&gt;</code> do <a href="https://doc.rust-lang.org/std/sync/atomic/index.html">module <code>std::sync::atomic</code> của
 thư viện chuẩn</a><!-- ignore --> cung cấp. Các kiểu này cung cấp quyền truy cập an toàn, concurrent,
 atomic tới các kiểu nguyên thủy. Ta chọn dùng <code>Mutex&lt;T&gt;</code> với một kiểu
 nguyên thủy cho ví dụ này để tập trung vào cách <code>Mutex&lt;T&gt;</code> hoạt động.</p>

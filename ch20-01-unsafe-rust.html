@@ -538,7 +538,7 @@ các hàm bên ngoài từ ngôn ngữ khác mà ta muốn gọi. Phần <code>"
 định nghĩa hàm bên ngoài dùng <em>application binary interface (ABI)</em> nào:
 ABI định nghĩa cách gọi hàm ở cấp assembly. ABI <code>"C"</code>
 là phổ biến nhất và theo ABI của ngôn ngữ lập trình C. Thông tin
-về mọi ABI Rust hỗ trợ có trong <a href="../reference/items/external-blocks.html#abi">Rust Reference</a>.</p>
+về mọi ABI Rust hỗ trợ có trong <a href="https://doc.rust-lang.org/reference/items/external-blocks.html#abi">Rust Reference</a>.</p>
 <p>Mọi item khai báo trong một khối <code>unsafe extern</code> đều ngầm định là unsafe.
 Tuy nhiên, một số hàm FFI <em>là</em> an toàn để gọi. Ví dụ, hàm <code>abs</code>
 từ thư viện chuẩn của C không có cân nhắc an toàn bộ nhớ nào, và ta
@@ -698,7 +698,7 @@ Một <em>union</em> tương tự <code>struct</code>, nhưng chỉ một field 
 instance cụ thể tại một thời điểm. Union chủ yếu dùng để giao tiếp với
 union trong code C. Truy cập field của union là unsafe vì Rust không thể đảm bảo
 kiểu của dữ liệu đang được lưu trong instance union. Bạn có thể
-tìm hiểu thêm về union trong <a href="../reference/items/unions.html">Rust Reference</a>.</p>
+tìm hiểu thêm về union trong <a href="https://doc.rust-lang.org/reference/items/unions.html">Rust Reference</a>.</p>
 <h3 id="using-miri-to-check-unsafe-code"><a class="header" href="#using-miri-to-check-unsafe-code">Dùng Miri để kiểm tra code unsafe</a></h3>
 <p>Khi viết code unsafe, bạn có thể muốn kiểm tra rằng thứ mình viết
 thực sự an toàn và đúng. Một trong những cách tốt nhất là dùng Miri,

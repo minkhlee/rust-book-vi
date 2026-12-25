@@ -4,17 +4,21 @@ Bản dịch tiếng Việt (không chính thức) của [The Rust Programming L
 
 ## Cách đọc
 
+Đọc online: https://minkhlee.github.io/rust-book-vi/
+
+Hoặc tải về để đọc khi không có mạng:
+
 ```
 git clone https://github.com/minkhlee/rust-book-vi.git
 ```
 
-Mở `index.html` bằng trình duyệt. Không cần cài gì thêm, đọc được khi không có mạng.
+Mở `index.html` bằng trình duyệt. Không cần cài gì thêm.
 
 ## Phần còn là tiếng Anh
 
 - Code, comment trong code và output của trình biên dịch
 - `print.html` và chỉ mục tìm kiếm (tìm từ tiếng Việt sẽ không ra kết quả)
-- Link dạng `../std/...` trỏ tới tài liệu Rust gốc, không nằm trong repo này. Xem bằng `rustup doc --std` hoặc https://doc.rust-lang.org/std/
+- Tài liệu Rust được dẫn link (thư viện chuẩn, Reference, Nomicon…): mở bản online tại https://doc.rust-lang.org, cần có mạng
 
 ## Giấy phép
 

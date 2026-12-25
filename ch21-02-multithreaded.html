@@ -844,8 +844,8 @@ nên ta để struct <code>Worker</code> và hàm <code>new</code> của nó là
 cả server panic, dù việc tạo một số thread có thể
 thành công. Để đơn giản, hành vi này chấp nhận được, nhưng trong một cài đặt
 thread pool production, bạn hẳn sẽ muốn dùng
-<a href="../std/thread/struct.Builder.html"><code>std::thread::Builder</code></a><!-- ignore --> và method
-<a href="../std/thread/struct.Builder.html#method.spawn"><code>spawn</code></a><!-- ignore --> của nó, vốn trả về <code>Result</code>.</p>
+<a href="https://doc.rust-lang.org/std/thread/struct.Builder.html"><code>std::thread::Builder</code></a><!-- ignore --> và method
+<a href="https://doc.rust-lang.org/std/thread/struct.Builder.html#method.spawn"><code>spawn</code></a><!-- ignore --> của nó, vốn trả về <code>Result</code>.</p>
 </section>
 <p>Code này sẽ biên dịch được và sẽ lưu số instance <code>Worker</code> ta
 chỉ định làm đối số cho <code>ThreadPool::new</code>. Nhưng ta <em>vẫn</em> chưa xử lý
