@@ -6,6 +6,8 @@ Bản dịch tiếng Việt (không chính thức) của [The Rust Programming L
 
 Đọc online: https://minkhlee.github.io/rust-book-vi/
 
+Trang tự nhớ chỗ đang đọc: mở lại địa chỉ trên sẽ chuyển thẳng tới đó. Vị trí lưu riêng trong từng trình duyệt, không đồng bộ giữa các máy. Trang bìa: `title-page.html`.
+
 Hoặc tải về để đọc khi không có mạng:
 
 ```
